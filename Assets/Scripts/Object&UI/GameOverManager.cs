@@ -1,11 +1,14 @@
+
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class GameOverManager : MonoBehaviour
 {
     [Header("Экран поражения")]
     [SerializeField] private GameObject gameOverPanel;
     [SerializeField] private GameObject gameplayHUD;
+
+    [Header("Управление меню")]
+    [SerializeField] private MainMenuController mainMenuController;
 
     private bool gameEnded = false;
 
@@ -15,28 +18,27 @@ public class GameOverManager : MonoBehaviour
 
         if (gameOverPanel == null)
         {
-            Debug.LogError("GameOverPanel не назначена! ", this);
+            Debug.LogError("GameOverPanel не назначена!", this);
             return;
         }
 
         gameOverPanel.SetActive(false);
-        
+
         if (gameplayHUD == null)
         {
             Debug.LogError("GameplayHUD не назначен!", this);
+        }
+
+        if (mainMenuController == null)
+        {
+            Debug.LogError("MainMenuController не назначен!", this);
         }
     }
 
     public void ShowGameOver()
     {
-        if (gameEnded)
+        if (gameEnded || gameOverPanel == null)
             return;
-
-        if (gameOverPanel == null)
-        {
-            Debug.LogError("GameOverPanel не назначена!", this);
-            return;
-        }
 
         gameEnded = true;
 
@@ -44,23 +46,40 @@ public class GameOverManager : MonoBehaviour
             gameplayHUD.SetActive(false);
 
         gameOverPanel.SetActive(true);
+
         Time.timeScale = 0f;
 
         Debug.Log("Game Over");
     }
 
+    // Кнопка «Новая попытка»
+
     public void RestartGame()
     {
-        Time.timeScale = 1f;
-        SceneManager.LoadScene(
-            SceneManager.GetActiveScene().buildIndex
-        );
+        if (mainMenuController == null)
+        {
+            Debug.LogError("Не назначен MainMenuController!", this);
+            return;
+        }
+
+        mainMenuController.RestartFromGameOver();
     }
 
-    public void ExitGame()
+    // Кнопка «Главное меню»
+
+    public void ReturnToMainMenu()
     {
-        Time.timeScale = 1f;
-        Debug.Log("Выход из игры");
-        Application.Quit();
+        gameEnded = false;
+
+        if (gameOverPanel != null)
+            gameOverPanel.SetActive(false);
+
+        if (gameplayHUD != null)
+            gameplayHUD.SetActive(false);
+
+        if (mainMenuController != null)
+            mainMenuController.ReturnToMainMenu();
+
+        Time.timeScale = 0f;
     }
 }

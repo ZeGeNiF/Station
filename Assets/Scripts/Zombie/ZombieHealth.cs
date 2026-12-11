@@ -24,7 +24,6 @@ public class ZombieHealth : MonoBehaviour
     private ZombieChase zombieChase;
     private ZombieAttack zombieAttack;
     private Coroutine knockbackCoroutine;
-    private PhysicsExperimentRecorder experimentRecorder;
 
     public bool IsDead { get; private set; }
     public bool IsKnockedBack { get; private set; }
@@ -38,7 +37,6 @@ public class ZombieHealth : MonoBehaviour
         rb = GetComponent<Rigidbody>();
         zombieChase = GetComponent<ZombieChase>();
         zombieAttack = GetComponent<ZombieAttack>();
-        experimentRecorder = GetComponent<PhysicsExperimentRecorder>();
     }
 
     public void TakeDamage(float damage)
@@ -49,7 +47,9 @@ public class ZombieHealth : MonoBehaviour
         currentHealth -= damage;
         currentHealth = Mathf.Max(currentHealth, 0f);
 
-        Debug.Log($"Зомби получил {damage} урона. HP: {currentHealth}/{maxHealth}");
+        Debug.Log(
+            $"Зомби получил {damage} урона. HP: {currentHealth}/{maxHealth}"
+        );
 
         if (currentHealth <= 0f)
             Die();
@@ -72,8 +72,6 @@ public class ZombieHealth : MonoBehaviour
     private IEnumerator KnockbackRoutine(Vector3 direction)
     {
         IsKnockedBack = true;
-        if (experimentRecorder != null)
-            experimentRecorder.StartRecording();
 
         // Останавливаем управление движением через NavMesh.
         if (agent != null && agent.enabled)
@@ -101,6 +99,7 @@ public class ZombieHealth : MonoBehaviour
         if (direction.sqrMagnitude > 0.001f)
         {
             direction.Normalize();
+
             rb.AddForce(
                 direction * knockbackImpulse,
                 ForceMode.Impulse
@@ -111,8 +110,6 @@ public class ZombieHealth : MonoBehaviour
             animator.SetFloat("Speed", 0f);
 
         yield return new WaitForSeconds(knockbackDuration);
-        if (experimentRecorder != null)
-            experimentRecorder.StartRecording();
 
         if (IsDead)
             yield break;
@@ -165,8 +162,6 @@ public class ZombieHealth : MonoBehaviour
             return;
 
         IsDead = true;
-        if (experimentRecorder != null)
-            experimentRecorder.StartRecording();
         IsKnockedBack = false;
 
         if (knockbackCoroutine != null)

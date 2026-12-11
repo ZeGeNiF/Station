@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 87f2b803658625249860d9cd0d0f049b
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - mainMenuPanel: {instanceID: 0}
+  - settingsPanel: {instanceID: 0}
+  - resolutionDropdown: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

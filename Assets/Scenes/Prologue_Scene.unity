@@ -1,0 +1,3553 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!29 &1
+OcclusionCullingSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_OcclusionBakeSettings:
+    smallestOccluder: 5
+    smallestHole: 0.25
+    backfaceThreshold: 100
+  m_SceneGUID: 00000000000000000000000000000000
+  m_OcclusionCullingData: {fileID: 0}
+--- !u!104 &2
+RenderSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 10
+  m_Fog: 0
+  m_FogColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+  m_FogMode: 3
+  m_FogDensity: 0.01
+  m_LinearFogStart: 0
+  m_LinearFogEnd: 300
+  m_AmbientSkyColor: {r: 0.212, g: 0.227, b: 0.259, a: 1}
+  m_AmbientEquatorColor: {r: 0.114, g: 0.125, b: 0.133, a: 1}
+  m_AmbientGroundColor: {r: 0.047, g: 0.043, b: 0.035, a: 1}
+  m_AmbientIntensity: 1
+  m_AmbientMode: 0
+  m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
+  m_SkyboxMaterial: {fileID: 10304, guid: 0000000000000000f000000000000000, type: 0}
+  m_HaloStrength: 0.5
+  m_FlareStrength: 1
+  m_FlareFadeSpeed: 3
+  m_HaloTexture: {fileID: 0}
+  m_SpotCookie: {fileID: 10001, guid: 0000000000000000e000000000000000, type: 0}
+  m_DefaultReflectionMode: 0
+  m_DefaultReflectionResolution: 128
+  m_ReflectionBounces: 1
+  m_ReflectionIntensity: 1
+  m_CustomReflection: {fileID: 0}
+  m_Sun: {fileID: 0}
+  m_UseRadianceAmbientProbe: 0
+--- !u!157 &3
+LightmapSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 13
+  m_BakeOnSceneLoad: 0
+  m_GISettings:
+    serializedVersion: 2
+    m_BounceScale: 1
+    m_IndirectOutputScale: 1
+    m_AlbedoBoost: 1
+    m_EnvironmentLightingMode: 0
+    m_EnableBakedLightmaps: 1
+    m_EnableRealtimeLightmaps: 0
+  m_LightmapEditorSettings:
+    serializedVersion: 12
+    m_Resolution: 2
+    m_BakeResolution: 40
+    m_AtlasSize: 1024
+    m_AO: 0
+    m_AOMaxDistance: 1
+    m_CompAOExponent: 1
+    m_CompAOExponentDirect: 0
+    m_ExtractAmbientOcclusion: 0
+    m_Padding: 2
+    m_LightmapParameters: {fileID: 0}
+    m_LightmapsBakeMode: 1
+    m_TextureCompression: 1
+    m_ReflectionCompression: 2
+    m_MixedBakeMode: 2
+    m_BakeBackend: 2
+    m_PVRSampling: 1
+    m_PVRDirectSampleCount: 32
+    m_PVRSampleCount: 512
+    m_PVRBounces: 2
+    m_PVREnvironmentSampleCount: 256
+    m_PVREnvironmentReferencePointCount: 2048
+    m_PVRFilteringMode: 1
+    m_PVRDenoiserTypeDirect: 1
+    m_PVRDenoiserTypeIndirect: 1
+    m_PVRDenoiserTypeAO: 1
+    m_PVRFilterTypeDirect: 0
+    m_PVRFilterTypeIndirect: 0
+    m_PVRFilterTypeAO: 0
+    m_PVREnvironmentMIS: 1
+    m_PVRCulling: 1
+    m_PVRFilteringGaussRadiusDirect: 1
+    m_PVRFilteringGaussRadiusIndirect: 1
+    m_PVRFilteringGaussRadiusAO: 1
+    m_PVRFilteringAtrousPositionSigmaDirect: 0.5
+    m_PVRFilteringAtrousPositionSigmaIndirect: 2
+    m_PVRFilteringAtrousPositionSigmaAO: 1
+    m_ExportTrainingData: 0
+    m_TrainingDataDestination: TrainingData
+    m_LightProbeSampleCountMultiplier: 4
+  m_LightingDataAsset: {fileID: 20201, guid: 0000000000000000f000000000000000, type: 0}
+  m_LightingSettings: {fileID: 0}
+--- !u!196 &4
+NavMeshSettings:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_BuildSettings:
+    serializedVersion: 3
+    agentTypeID: 0
+    agentRadius: 0.5
+    agentHeight: 2
+    agentSlope: 45
+    agentClimb: 0.4
+    ledgeDropHeight: 0
+    maxJumpAcrossDistance: 0
+    minRegionArea: 2
+    manualCellSize: 0
+    cellSize: 0.16666667
+    manualTileSize: 0
+    tileSize: 256
+    buildHeightMesh: 0
+    maxJobWorkers: 0
+    preserveTilesOutsideBounds: 0
+    debug:
+      m_Flags: 0
+  m_NavMeshData: {fileID: 0}
+--- !u!1 &23796146
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 23796150}
+  - component: {fileID: 23796149}
+  - component: {fileID: 23796148}
+  - component: {fileID: 23796147}
+  m_Layer: 0
+  m_Name: Main Camera
+  m_TagString: MainCamera
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &23796147
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 23796146}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a79441f348de89743a2939f4d699eac1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalCameraData
+  m_RenderShadows: 1
+  m_RequiresDepthTextureOption: 2
+  m_RequiresOpaqueTextureOption: 2
+  m_CameraType: 0
+  m_Cameras: []
+  m_RendererIndex: -1
+  m_VolumeLayerMask:
+    serializedVersion: 2
+    m_Bits: 1
+  m_VolumeTrigger: {fileID: 0}
+  m_VolumeFrameworkUpdateModeOption: 2
+  m_RenderPostProcessing: 0
+  m_Antialiasing: 0
+  m_AntialiasingQuality: 2
+  m_StopNaN: 0
+  m_Dithering: 0
+  m_ClearDepth: 1
+  m_AllowXRRendering: 1
+  m_AllowHDROutput: 1
+  m_UseScreenCoordOverride: 0
+  m_ScreenSizeOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_ScreenCoordScaleBias: {x: 0, y: 0, z: 0, w: 0}
+  m_RequiresDepthTexture: 0
+  m_RequiresColorTexture: 0
+  m_TaaSettings:
+    m_Quality: 3
+    m_FrameInfluence: 0.1
+    m_JitterScale: 1
+    m_MipBias: 0
+    m_VarianceClampScale: 0.9
+    m_ContrastAdaptiveSharpening: 0
+  m_Version: 2
+--- !u!81 &23796148
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 23796146}
+  m_Enabled: 1
+--- !u!20 &23796149
+Camera:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 23796146}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_ClearFlags: 1
+  m_BackGroundColor: {r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}
+  m_projectionMatrixMode: 1
+  m_GateFitMode: 2
+  m_FOVAxisMode: 0
+  m_Iso: 200
+  m_ShutterSpeed: 0.005
+  m_Aperture: 16
+  m_FocusDistance: 10
+  m_FocalLength: 50
+  m_BladeCount: 5
+  m_Curvature: {x: 2, y: 11}
+  m_BarrelClipping: 0.25
+  m_Anamorphism: 0
+  m_SensorSize: {x: 36, y: 24}
+  m_LensShift: {x: 0, y: 0}
+  m_NormalizedViewPortRect:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 1
+    height: 1
+  near clip plane: 0.3
+  far clip plane: 1000
+  field of view: 60
+  orthographic: 0
+  orthographic size: 5
+  m_Depth: -1
+  m_CullingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_RenderingPath: -1
+  m_TargetTexture: {fileID: 0}
+  m_TargetDisplay: 0
+  m_TargetEye: 3
+  m_HDR: 1
+  m_AllowMSAA: 1
+  m_AllowDynamicResolution: 0
+  m_ForceIntoRT: 0
+  m_OcclusionCulling: 1
+  m_StereoConvergence: 10
+  m_StereoSeparation: 0.022
+--- !u!4 &23796150
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 23796146}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 1, z: -10}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!43 &97871295
+Mesh:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: pb_Mesh-58612
+  serializedVersion: 12
+  m_SubMeshes:
+  - serializedVersion: 2
+    firstByte: 0
+    indexCount: 36
+    topology: 0
+    baseVertex: 0
+    firstVertex: 0
+    vertexCount: 24
+    localAABB:
+      m_Center: {x: -0.25, y: 1.25, z: 6.5}
+      m_Extent: {x: 0.25, y: 1.75, z: 7.5}
+  m_Shapes:
+    vertices: []
+    shapes: []
+    channels: []
+    fullWeights: []
+  m_BindPose: []
+  m_BoneNameHashes: 
+  m_RootBoneNameHash: 0
+  m_BonesAABB: []
+  m_VariableBoneCountWeights:
+    m_Data: 
+  m_MeshCompression: 0
+  m_IsReadable: 1
+  m_KeepVertices: 1
+  m_KeepIndices: 1
+  m_IndexFormat: 0
+  m_IndexBuffer: 000001000200010003000200040005000600050007000600080009000a0009000b000a000c000d000e000d000f000e00100011001200110013001200140015001600150017001600
+  m_VertexData:
+    serializedVersion: 3
+    m_VertexCount: 24
+    m_Channels:
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 3
+    - stream: 0
+      offset: 12
+      format: 0
+      dimension: 3
+    - stream: 0
+      offset: 24
+      format: 0
+      dimension: 4
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 40
+      format: 0
+      dimension: 2
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    m_DataSize: 1152
+    _typelessdata: 000000bf000000bf0000604100000000000000000000803f000080bf0000000000000000000080bf0000003f000020c000000000000000bf0000604100000000000000000000803f000080bf0000000000000000000080bf00000000000020c0000000bf000040400000604100000000000000000000803f000080bf0000000000000000000080bf0000003f0000803f00000000000040400000604100000000000000000000803f000080bf0000000000000000000080bf000000000000803f00000000000000bf000060410000803f000000000000000000000000000000000000803f000080bf00007041000020c000000000000000bf000080bf0000803f000000000000000000000000000000000000803f000080bf00000000000020c00000000000004040000060410000803f000000000000000000000000000000000000803f000080bf000070410000803f0000000000004040000080bf0000803f000000000000000000000000000000000000803f000080bf000000000000803f00000000000000bf000080bf0000000000000000000080bf0000803f0000000000000000000080bf0000003f000020c0000000bf000000bf000080bf0000000000000000000080bf0000803f0000000000000000000080bf00000000000020c00000000000004040000080bf0000000000000000000080bf0000803f0000000000000000000080bf0000003f0000803f000000bf00004040000080bf0000000000000000000080bf0000803f0000000000000000000080bf000000000000803f000000bf000000bf000080bf000080bf00000000000000000000000000000000000080bf000080bf00007041000020c0000000bf000000bf00006041000080bf00000000000000000000000000000000000080bf000080bf00000000000020c0000000bf00004040000080bf000080bf00000000000000000000000000000000000080bf000080bf000070410000803f000000bf0000404000006041000080bf00000000000000000000000000000000000080bf000080bf000000000000803f000000bf0000404000006041000000000000803f000000000000803f0000000000000000000080bf000000000000803f000000000000404000006041000000000000803f000000000000803f0000000000000000000080bf0000003f0000803f000000bf00004040000080bf000000000000803f000000000000803f0000000000000000000080bf00000000000060c10000000000004040000080bf000000000000803f000000000000803f0000000000000000000080bf0000003f000060c1000000bf000000bf000080bf00000000000080bf00000000000080bf0000000000000000000080bf0000003f000060c100000000000000bf000080bf00000000000080bf00000000000080bf0000000000000000000080bf00000000000060c1000000bf000000bf0000604100000000000080bf00000000000080bf0000000000000000000080bf0000003f0000803f00000000000000bf0000604100000000000080bf00000000000080bf0000000000000000000080bf000000000000803f
+  m_CompressedMesh:
+    m_Vertices:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_UV:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Normals:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Tangents:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Weights:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_NormalSigns:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_TangentSigns:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_FloatColors:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_BoneIndices:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Triangles:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_UVInfo: 0
+  m_LocalAABB:
+    m_Center: {x: -0.25, y: 1.25, z: 6.5}
+    m_Extent: {x: 0.25, y: 1.75, z: 7.5}
+  m_MeshUsageFlags: 0
+  m_CookingOptions: 30
+  m_BakedConvexCollisionMesh: 
+  m_BakedTriangleCollisionMesh: 
+  'm_MeshMetrics[0]': 1
+  'm_MeshMetrics[1]': 1
+  m_MeshOptimizationFlags: 1
+  m_StreamData:
+    serializedVersion: 2
+    offset: 0
+    size: 0
+    path: 
+  m_MeshLodInfo:
+    serializedVersion: 2
+    m_LodSelectionCurve:
+      serializedVersion: 1
+      m_LodSlope: 0
+      m_LodBias: 0
+    m_NumLevels: 1
+    m_SubMeshes:
+    - serializedVersion: 2
+      m_Levels:
+      - serializedVersion: 1
+        m_IndexStart: 0
+        m_IndexCount: 0
+--- !u!43 &127582529
+Mesh:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: pb_Mesh-53904
+  serializedVersion: 12
+  m_SubMeshes:
+  - serializedVersion: 2
+    firstByte: 0
+    indexCount: 36
+    topology: 0
+    baseVertex: 0
+    firstVertex: 0
+    vertexCount: 24
+    localAABB:
+      m_Center: {x: -0.25, y: 1.25, z: -7}
+      m_Extent: {x: 0.25, y: 1.75, z: 8}
+  m_Shapes:
+    vertices: []
+    shapes: []
+    channels: []
+    fullWeights: []
+  m_BindPose: []
+  m_BoneNameHashes: 
+  m_RootBoneNameHash: 0
+  m_BonesAABB: []
+  m_VariableBoneCountWeights:
+    m_Data: 
+  m_MeshCompression: 0
+  m_IsReadable: 1
+  m_KeepVertices: 1
+  m_KeepIndices: 1
+  m_IndexFormat: 0
+  m_IndexBuffer: 000001000200010003000200040005000600050007000600080009000a0009000b000a000c000d000e000d000f000e00100011001200110013001200140015001600150017001600
+  m_VertexData:
+    serializedVersion: 3
+    m_VertexCount: 24
+    m_Channels:
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 3
+    - stream: 0
+      offset: 12
+      format: 0
+      dimension: 3
+    - stream: 0
+      offset: 24
+      format: 0
+      dimension: 4
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 40
+      format: 0
+      dimension: 2
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    m_DataSize: 1152
+    _typelessdata: 000000bf000000bf0000803f00000000000000000000803f000080bf0000000000000000000080bf0000003f000020c000000000000000bf0000803f00000000000000000000803f000080bf0000000000000000000080bf00000000000020c0000000bf000040400000803f00000000000000000000803f000080bf0000000000000000000080bf0000003f0000803f00000000000040400000803f00000000000000000000803f000080bf0000000000000000000080bf000000000000803f00000000000000bf0000803f0000803f000000000000000000000000000000000000803f000080bf00008041000020c000000000000000bf000070c10000803f000000000000000000000000000000000000803f000080bf00000000000020c000000000000040400000803f0000803f000000000000000000000000000000000000803f000080bf000080410000803f0000000000004040000070c10000803f000000000000000000000000000000000000803f000080bf000000000000803f00000000000000bf000070c10000000000000000000080bf0000803f0000000000000000000080bf0000003f000020c0000000bf000000bf000070c10000000000000000000080bf0000803f0000000000000000000080bf00000000000020c00000000000004040000070c10000000000000000000080bf0000803f0000000000000000000080bf0000003f0000803f000000bf00004040000070c10000000000000000000080bf0000803f0000000000000000000080bf000000000000803f000000bf000000bf000070c1000080bf00000000000000000000000000000000000080bf000080bf00008041000020c0000000bf000000bf0000803f000080bf00000000000000000000000000000000000080bf000080bf00000000000020c0000000bf00004040000070c1000080bf00000000000000000000000000000000000080bf000080bf000080410000803f000000bf000040400000803f000080bf00000000000000000000000000000000000080bf000080bf000000000000803f000000bf000040400000803f000000000000803f000000000000803f0000000000000000000080bf000000000000803f00000000000040400000803f000000000000803f000000000000803f0000000000000000000080bf0000003f0000803f000000bf00004040000070c1000000000000803f000000000000803f0000000000000000000080bf00000000000070c10000000000004040000070c1000000000000803f000000000000803f0000000000000000000080bf0000003f000070c1000000bf000000bf000070c100000000000080bf00000000000080bf0000000000000000000080bf0000003f000070c100000000000000bf000070c100000000000080bf00000000000080bf0000000000000000000080bf00000000000070c1000000bf000000bf0000803f00000000000080bf00000000000080bf0000000000000000000080bf0000003f0000803f00000000000000bf0000803f00000000000080bf00000000000080bf0000000000000000000080bf000000000000803f
+  m_CompressedMesh:
+    m_Vertices:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_UV:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Normals:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Tangents:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Weights:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_NormalSigns:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_TangentSigns:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_FloatColors:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_BoneIndices:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Triangles:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_UVInfo: 0
+  m_LocalAABB:
+    m_Center: {x: -0.25, y: 1.25, z: -7}
+    m_Extent: {x: 0.25, y: 1.75, z: 8}
+  m_MeshUsageFlags: 0
+  m_CookingOptions: 30
+  m_BakedConvexCollisionMesh: 
+  m_BakedTriangleCollisionMesh: 
+  'm_MeshMetrics[0]': 1
+  'm_MeshMetrics[1]': 1
+  m_MeshOptimizationFlags: 1
+  m_StreamData:
+    serializedVersion: 2
+    offset: 0
+    size: 0
+    path: 
+  m_MeshLodInfo:
+    serializedVersion: 2
+    m_LodSelectionCurve:
+      serializedVersion: 1
+      m_LodSlope: 0
+      m_LodBias: 0
+    m_NumLevels: 1
+    m_SubMeshes:
+    - serializedVersion: 2
+      m_Levels:
+      - serializedVersion: 1
+        m_IndexStart: 0
+        m_IndexCount: 0
+--- !u!43 &144528556
+Mesh:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: pb_Mesh-41926
+  serializedVersion: 12
+  m_SubMeshes:
+  - serializedVersion: 2
+    firstByte: 0
+    indexCount: 36
+    topology: 0
+    baseVertex: 0
+    firstVertex: 0
+    vertexCount: 24
+    localAABB:
+      m_Center: {x: -20.75, y: 1.25, z: -0.25}
+      m_Extent: {x: 22.75, y: 1.75, z: 0.25}
+  m_Shapes:
+    vertices: []
+    shapes: []
+    channels: []
+    fullWeights: []
+  m_BindPose: []
+  m_BoneNameHashes: 
+  m_RootBoneNameHash: 0
+  m_BonesAABB: []
+  m_VariableBoneCountWeights:
+    m_Data: 
+  m_MeshCompression: 0
+  m_IsReadable: 1
+  m_KeepVertices: 1
+  m_KeepIndices: 1
+  m_IndexFormat: 0
+  m_IndexBuffer: 000001000200010003000200040005000600050007000600080009000a0009000b000a000c000d000e000d000f000e00100011001200110013001200140015001600150017001600
+  m_VertexData:
+    serializedVersion: 3
+    m_VertexCount: 24
+    m_Channels:
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 3
+    - stream: 0
+      offset: 12
+      format: 0
+      dimension: 3
+    - stream: 0
+      offset: 24
+      format: 0
+      dimension: 4
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 40
+      format: 0
+      dimension: 2
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    m_DataSize: 1152
+    _typelessdata: 00002ec2000000bf0000000000000000000000000000803f000080bf0000000000000000000080bf00003642000020c000000040000000bf0000000000000000000000000000803f000080bf0000000000000000000080bf00000000000020c000002ec2000040400000000000000000000000000000803f000080bf0000000000000000000080bf000036420000803f00000040000040400000000000000000000000000000803f000080bf0000000000000000000080bf000000000000803f00000040000000bf000000000000803f000000000000000000000000000000000000803f000080bf0000003f000020c000000040000000bf000000bf0000803f000000000000000000000000000000000000803f000080bf00000000000020c00000004000004040000000000000803f000000000000000000000000000000000000803f000080bf0000003f0000803f0000004000004040000000bf0000803f000000000000000000000000000000000000803f000080bf000000000000803f00000040000000bf000000bf0000000000000000000080bf0000803f0000000000000000000080bf00003642000020c000002ec2000000bf000000bf0000000000000000000080bf0000803f0000000000000000000080bf00000000000020c00000004000004040000000bf0000000000000000000080bf0000803f0000000000000000000080bf000036420000803f00002ec200004040000000bf0000000000000000000080bf0000803f0000000000000000000080bf000000000000803f00002ec2000000bf000000bf000080bf00000000000000000000000000000000000080bf000080bf0000003f000020c000002ec2000000bf00000000000080bf00000000000000000000000000000000000080bf000080bf00000000000020c000002ec200004040000000bf000080bf00000000000000000000000000000000000080bf000080bf0000003f0000803f00002ec20000404000000000000080bf00000000000000000000000000000000000080bf000080bf000000000000803f00002ec20000404000000000000000000000803f000000000000803f0000000000000000000080bf000000000000803f000000400000404000000000000000000000803f000000000000803f0000000000000000000080bf000036420000803f00002ec200004040000000bf000000000000803f000000000000803f0000000000000000000080bf000000000000003f0000004000004040000000bf000000000000803f000000000000803f0000000000000000000080bf000036420000003f00002ec2000000bf000000bf00000000000080bf00000000000080bf0000000000000000000080bf000036420000003f00000040000000bf000000bf00000000000080bf00000000000080bf0000000000000000000080bf000000000000003f00002ec2000000bf0000000000000000000080bf00000000000080bf0000000000000000000080bf000036420000803f00000040000000bf0000000000000000000080bf00000000000080bf0000000000000000000080bf000000000000803f
+  m_CompressedMesh:
+    m_Vertices:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_UV:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Normals:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Tangents:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Weights:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_NormalSigns:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_TangentSigns:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_FloatColors:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_BoneIndices:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Triangles:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_UVInfo: 0
+  m_LocalAABB:
+    m_Center: {x: -20.75, y: 1.25, z: -0.25}
+    m_Extent: {x: 22.75, y: 1.75, z: 0.25}
+  m_MeshUsageFlags: 0
+  m_CookingOptions: 30
+  m_BakedConvexCollisionMesh: 
+  m_BakedTriangleCollisionMesh: 
+  'm_MeshMetrics[0]': 1
+  'm_MeshMetrics[1]': 1
+  m_MeshOptimizationFlags: 1
+  m_StreamData:
+    serializedVersion: 2
+    offset: 0
+    size: 0
+    path: 
+  m_MeshLodInfo:
+    serializedVersion: 2
+    m_LodSelectionCurve:
+      serializedVersion: 1
+      m_LodSlope: 0
+      m_LodBias: 0
+    m_NumLevels: 1
+    m_SubMeshes:
+    - serializedVersion: 2
+      m_Levels:
+      - serializedVersion: 1
+        m_IndexStart: 0
+        m_IndexCount: 0
+--- !u!43 &783826941
+Mesh:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: pb_Mesh-20254
+  serializedVersion: 12
+  m_SubMeshes:
+  - serializedVersion: 2
+    firstByte: 0
+    indexCount: 36
+    topology: 0
+    baseVertex: 0
+    firstVertex: 0
+    vertexCount: 24
+    localAABB:
+      m_Center: {x: -0.25, y: 0.25, z: -0.25}
+      m_Extent: {x: 75, y: 0.25, z: 50}
+  m_Shapes:
+    vertices: []
+    shapes: []
+    channels: []
+    fullWeights: []
+  m_BindPose: []
+  m_BoneNameHashes: 
+  m_RootBoneNameHash: 0
+  m_BonesAABB: []
+  m_VariableBoneCountWeights:
+    m_Data: 
+  m_MeshCompression: 0
+  m_IsReadable: 1
+  m_KeepVertices: 1
+  m_KeepIndices: 1
+  m_IndexFormat: 0
+  m_IndexBuffer: 000001000200010003000200040005000600050007000600080009000a0009000b000a000c000d000e000d000f000e00100011001200110013001200140015001600150017001600
+  m_VertexData:
+    serializedVersion: 3
+    m_VertexCount: 24
+    m_Channels:
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 3
+    - stream: 0
+      offset: 12
+      format: 0
+      dimension: 3
+    - stream: 0
+      offset: 24
+      format: 0
+      dimension: 4
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 40
+      format: 0
+      dimension: 2
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    m_DataSize: 1152
+    _typelessdata: 008096c2000000000000474200000000000000000000803f000080bf0000000000000000000080bf000016430000003f00809542000000000000474200000000000000000000803f000080bf0000000000000000000080bf000000000000003f008096c20000003f0000474200000000000000000000803f000080bf0000000000000000000080bf000016430000803f008095420000003f0000474200000000000000000000803f000080bf0000000000000000000080bf000000000000803f0080954200000000000047420000803f000000000000000000000000000000000000803f000080bf0000c8420000003f0080954200000000000049c20000803f000000000000000000000000000000000000803f000080bf000000000000003f008095420000003f000047420000803f000000000000000000000000000000000000803f000080bf0000c8420000803f008095420000003f000049c20000803f000000000000000000000000000000000000803f000080bf000000000000803f0080954200000000000049c20000000000000000000080bf0000803f0000000000000000000080bf000016430000003f008096c200000000000049c20000000000000000000080bf0000803f0000000000000000000080bf000000000000003f008095420000003f000049c20000000000000000000080bf0000803f0000000000000000000080bf000016430000803f008096c20000003f000049c20000000000000000000080bf0000803f0000000000000000000080bf000000000000803f008096c200000000000049c2000080bf00000000000000000000000000000000000080bf000080bf0000c8420000003f008096c20000000000004742000080bf00000000000000000000000000000000000080bf000080bf000000000000003f008096c20000003f000049c2000080bf00000000000000000000000000000000000080bf000080bf0000c8420000803f008096c20000003f00004742000080bf00000000000000000000000000000000000080bf000080bf000000000000803f008096c20000003f00004742000000000000803f000000000000803f0000000000000000000080bf000000000000803f008095420000003f00004742000000000000803f000000000000803f0000000000000000000080bf000016430000803f008096c20000003f000049c2000000000000803f000000000000803f0000000000000000000080bf000000000000c6c2008095420000003f000049c2000000000000803f000000000000803f0000000000000000000080bf000016430000c6c2008096c200000000000049c200000000000080bf00000000000080bf0000000000000000000080bf000016430000c6c20080954200000000000049c200000000000080bf00000000000080bf0000000000000000000080bf000000000000c6c2008096c2000000000000474200000000000080bf00000000000080bf0000000000000000000080bf000016430000803f00809542000000000000474200000000000080bf00000000000080bf0000000000000000000080bf000000000000803f
+  m_CompressedMesh:
+    m_Vertices:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_UV:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Normals:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Tangents:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Weights:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_NormalSigns:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_TangentSigns:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_FloatColors:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_BoneIndices:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Triangles:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_UVInfo: 0
+  m_LocalAABB:
+    m_Center: {x: -0.25, y: 0.25, z: -0.25}
+    m_Extent: {x: 75, y: 0.25, z: 50}
+  m_MeshUsageFlags: 0
+  m_CookingOptions: 30
+  m_BakedConvexCollisionMesh: 
+  m_BakedTriangleCollisionMesh: 
+  'm_MeshMetrics[0]': 1
+  'm_MeshMetrics[1]': 1
+  m_MeshOptimizationFlags: 1
+  m_StreamData:
+    serializedVersion: 2
+    offset: 0
+    size: 0
+    path: 
+  m_MeshLodInfo:
+    serializedVersion: 2
+    m_LodSelectionCurve:
+      serializedVersion: 1
+      m_LodSlope: 0
+      m_LodBias: 0
+    m_NumLevels: 1
+    m_SubMeshes:
+    - serializedVersion: 2
+      m_Levels:
+      - serializedVersion: 1
+        m_IndexStart: 0
+        m_IndexCount: 0
+--- !u!43 &795579827
+Mesh:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: pb_Mesh-73102
+  serializedVersion: 12
+  m_SubMeshes:
+  - serializedVersion: 2
+    firstByte: 0
+    indexCount: 36
+    topology: 0
+    baseVertex: 0
+    firstVertex: 0
+    vertexCount: 24
+    localAABB:
+      m_Center: {x: 0, y: 1.25, z: 48.5}
+      m_Extent: {x: 0.25, y: 1.75, z: 49.5}
+  m_Shapes:
+    vertices: []
+    shapes: []
+    channels: []
+    fullWeights: []
+  m_BindPose: []
+  m_BoneNameHashes: 
+  m_RootBoneNameHash: 0
+  m_BonesAABB: []
+  m_VariableBoneCountWeights:
+    m_Data: 
+  m_MeshCompression: 0
+  m_IsReadable: 1
+  m_KeepVertices: 1
+  m_KeepIndices: 1
+  m_IndexFormat: 0
+  m_IndexBuffer: 000001000200010003000200040005000600050007000600080009000a0009000b000a000c000d000e000d000f000e00100011001200110013001200140015001600150017001600
+  m_VertexData:
+    serializedVersion: 3
+    m_VertexCount: 24
+    m_Channels:
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 3
+    - stream: 0
+      offset: 12
+      format: 0
+      dimension: 3
+    - stream: 0
+      offset: 24
+      format: 0
+      dimension: 4
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 40
+      format: 0
+      dimension: 2
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    m_DataSize: 1152
+    _typelessdata: 000080be000000bf0000c44200000000000000000000803f000080bf0000000000000000000080bf0000003f000020c00000803e000000bf0000c44200000000000000000000803f000080bf0000000000000000000080bf00000000000020c0000080be000040400000c44200000000000000000000803f000080bf0000000000000000000080bf0000003f0000803f0000803e000040400000c44200000000000000000000803f000080bf0000000000000000000080bf000000000000803f0000803e000000bf0000c4420000803f000000000000000000000000000000000000803f000080bf0000c642000020c00000803e000000bf000080bf0000803f000000000000000000000000000000000000803f000080bf00000000000020c00000803e000040400000c4420000803f000000000000000000000000000000000000803f000080bf0000c6420000803f0000803e00004040000080bf0000803f000000000000000000000000000000000000803f000080bf000000000000803f0000803e000000bf000080bf0000000000000000000080bf0000803f0000000000000000000080bf0000003f000020c0000080be000000bf000080bf0000000000000000000080bf0000803f0000000000000000000080bf00000000000020c00000803e00004040000080bf0000000000000000000080bf0000803f0000000000000000000080bf0000003f0000803f000080be00004040000080bf0000000000000000000080bf0000803f0000000000000000000080bf000000000000803f000080be000000bf000080bf000080bf00000000000000000000000000000000000080bf000080bf0000c642000020c0000080be000000bf0000c442000080bf00000000000000000000000000000000000080bf000080bf00000000000020c0000080be00004040000080bf000080bf00000000000000000000000000000000000080bf000080bf0000c6420000803f000080be000040400000c442000080bf00000000000000000000000000000000000080bf000080bf000000000000803f000080be000040400000c442000000000000803f000000000000803f0000000000000000000080bf000000000000803f0000803e000040400000c442000000000000803f000000000000803f0000000000000000000080bf0000003f0000803f000080be00004040000080bf000000000000803f000000000000803f0000000000000000000080bf000000000000c4c20000803e00004040000080bf000000000000803f000000000000803f0000000000000000000080bf0000003f0000c4c2000080be000000bf000080bf00000000000080bf00000000000080bf0000000000000000000080bf0000003f0000c4c20000803e000000bf000080bf00000000000080bf00000000000080bf0000000000000000000080bf000000000000c4c2000080be000000bf0000c44200000000000080bf00000000000080bf0000000000000000000080bf0000003f0000803f0000803e000000bf0000c44200000000000080bf00000000000080bf0000000000000000000080bf000000000000803f
+  m_CompressedMesh:
+    m_Vertices:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_UV:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Normals:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Tangents:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Weights:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_NormalSigns:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_TangentSigns:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_FloatColors:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_BoneIndices:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Triangles:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_UVInfo: 0
+  m_LocalAABB:
+    m_Center: {x: 0, y: 1.25, z: 48.5}
+    m_Extent: {x: 0.25, y: 1.75, z: 49.5}
+  m_MeshUsageFlags: 0
+  m_CookingOptions: 30
+  m_BakedConvexCollisionMesh: 
+  m_BakedTriangleCollisionMesh: 
+  'm_MeshMetrics[0]': 1
+  'm_MeshMetrics[1]': 1
+  m_MeshOptimizationFlags: 1
+  m_StreamData:
+    serializedVersion: 2
+    offset: 0
+    size: 0
+    path: 
+  m_MeshLodInfo:
+    serializedVersion: 2
+    m_LodSelectionCurve:
+      serializedVersion: 1
+      m_LodSlope: 0
+      m_LodBias: 0
+    m_NumLevels: 1
+    m_SubMeshes:
+    - serializedVersion: 2
+      m_Levels:
+      - serializedVersion: 1
+        m_IndexStart: 0
+        m_IndexCount: 0
+--- !u!43 &965776050
+Mesh:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: pb_Mesh-46914
+  serializedVersion: 12
+  m_SubMeshes:
+  - serializedVersion: 2
+    firstByte: 0
+    indexCount: 216
+    topology: 0
+    baseVertex: 0
+    firstVertex: 0
+    vertexCount: 96
+    localAABB:
+      m_Center: {x: 34.75, y: 1.25, z: -0.25}
+      m_Extent: {x: 36.25, y: 1.75, z: 0.25}
+  m_Shapes:
+    vertices: []
+    shapes: []
+    channels: []
+    fullWeights: []
+  m_BindPose: []
+  m_BoneNameHashes: 
+  m_RootBoneNameHash: 0
+  m_BonesAABB: []
+  m_VariableBoneCountWeights:
+    m_Data: 
+  m_MeshCompression: 0
+  m_IsReadable: 1
+  m_KeepVertices: 1
+  m_KeepIndices: 1
+  m_IndexFormat: 0
+  m_IndexBuffer: 0000010002000300000002000400050006000400070005000100080009000200010009000a00070004000a000b0007000c000d000e000f000c000e000f000e00100011000f001000120013001400120015001300160014001700160012001400180019001a001b0018001a001b001a001c001d001b001c001e001f0020001e0021001f0022002000230022001e00200024001b001d00250024001d00230026002700230020002600280029002a0028002b0029002c002d002e002c002f002d0030003100320030003300310008003400350009000800350036000b000a00360037000b003800390024003a00380024003a00240025003b003a00250026003c003d0026003e003c0027003d003f00270026003d00340040004100350034004100400042004300410040004300440037003600440045003700460045004400460047004500480049004a004b0048004a004b004a004c004d004b004c004a003a003b004c004a003b004e004f0050004e0051004f0052005000530052004e0050003f004e0052003f003d004e00540055005600540057005500580059005a0058005b0059005c005d005e005c005f005d00
+  m_VertexData:
+    serializedVersion: 3
+    m_VertexCount: 96
+    m_Channels:
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 3
+    - stream: 0
+      offset: 12
+      format: 0
+      dimension: 3
+    - stream: 0
+      offset: 24
+      format: 0
+      dimension: 4
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 40
+      format: 0
+      dimension: 2
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 48
+      format: 0
+      dimension: 4
+    - stream: 0
+      offset: 64
+      format: 0
+      dimension: 4
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    m_DataSize: 7680
+    _typelessdata: 00008e4200004040000000bf000000000000803f000000000000803f0000000000000000000080bf000091420000003f00000000000000000000000000000000000000000000000000000000000000000000f84100004040000000bf000000000000803f000000000000803f0000000000000000000080bf000002420000003f00000000000000000000000000000000000000000000000000000000000000000000f8410000404000000000000000000000803f000000000000803f0000000000000000000080bf000002420000803f000000000000000000000000000000000000000000000000000000000000000000008e420000404000000000000000000000803f000000000000803f0000000000000000000080bf000091420000803f00000000000000000000000000000000000000000000000000000000000000000000f841000000bf0000000000000000000080bf00000000000080bf0000000000000000000080bf000020420000803f000000000000000000000000000000000000000000000000000000000000000000008e42000000bf000000bf00000000000080bf00000000000080bf0000000000000000000080bf000000000000003f000000000000000000000000000000000000000000000000000000000000000000008e42000000bf0000000000000000000080bf00000000000080bf0000000000000000000080bf000000000000803f00000000000000000000000000000000000000000000000000000000000000000000f841000000bf000000bf00000000000080bf00000000000080bf0000000000000000000080bf000020420000003f00000000000000000000000000000000000000000000000000000000000000000000e04100004040000000bf000000000000803f000000000000803f0000000000000000000080bf0000ec410000003f00000000000000000000000000000000000000000000000000000000000000000000e0410000404000000000000000000000803f000000000000803f0000000000000000000080bf0000ec410000803f00000000000000000000000000000000000000000000000000000000000000000000e041000000bf0000000000000000000080bf00000000000080bf0000000000000000000080bf00002c420000803f00000000000000000000000000000000000000000000000000000000000000000000e041000000bf000000bf00000000000080bf00000000000080bf0000000000000000000080bf00002c420000003f000000000000000000000000000000000000000000000000000000000000000000008e42000000bf000000000000803f000000000000000000000000000000000000803f000080bf0000003f000020c0000000000000000000000000000000000000000000000000000000000000000000008e42000000bf000000bf0000803f000000000000000000000000000000000000803f000080bf00000000000020c0000000000000000000000000000000000000000000000000000000000000000000008e4200002040000000bf0000803f000000000000000000000000000000000000803f000080bf000000000000003f000000000000000000000000000000000000000000000000000000000000000000008e4200002040000000000000803f000000000000000000000000000000000000803f000080bf0000003f0000003f000000000000000000000000000000000000000000000000000000000000000000008e4200004040000000bf0000803f000000000000000000000000000000000000803f000080bf000000000000803f000000000000000000000000000000000000000000000000000000000000000000008e4200004040000000000000803f000000000000000000000000000000000000803f000080bf0000003f0000803f00000000000000000000000000000000000000000000000000000000000000000000c0bf00002040000000bf000080bf00000000000000000000000000000000000080bf000080bf0000003f0000003f00000000000000000000000000000000000000000000000000000000000000000000c0bf000000bf00000000000080bf00000000000000000000000000000000000080bf000080bf00000000000020c000000000000000000000000000000000000000000000000000000000000000000000c0bf0000204000000000000080bf00000000000000000000000000000000000080bf000080bf000000000000003f00000000000000000000000000000000000000000000000000000000000000000000c0bf000000bf000000bf000080bf00000000000000000000000000000000000080bf000080bf0000003f000020c000000000000000000000000000000000000000000000000000000000000000000000c0bf00004040000000bf000080bf00000000000000000000000000000000000080bf000080bf0000003f0000803f00000000000000000000000000000000000000000000000000000000000000000000c0bf0000404000000000000080bf00000000000000000000000000000000000080bf000080bf000000000000803f00000000000000000000000000000000000000000000000000000000000000000000f841000000bf0000000000000000000000000000803f000080bf0000000000000000000080bf00002042000020c0000000000000000000000000000000000000000000000000000000000000000000008e42000000bf0000000000000000000000000000803f000080bf0000000000000000000080bf00000000000020c0000000000000000000000000000000000000000000000000000000000000000000008e42000020400000000000000000000000000000803f000080bf0000000000000000000080bf000000000000003f00000000000000000000000000000000000000000000000000000000000000000000f841000020400000000000000000000000000000803f000080bf0000000000000000000080bf000020420000003f000000000000000000000000000000000000000000000000000000000000000000008e42000040400000000000000000000000000000803f000080bf0000000000000000000080bf000000000000803f00000000000000000000000000000000000000000000000000000000000000000000f841000040400000000000000000000000000000803f000080bf0000000000000000000080bf000020420000803f000000000000000000000000000000000000000000000000000000000000000000008e4200002040000000bf0000000000000000000080bf0000803f0000000000000000000080bf000091420000003f00000000000000000000000000000000000000000000000000000000000000000000f841000000bf000000bf0000000000000000000080bf0000803f0000000000000000000080bf00000242000020c000000000000000000000000000000000000000000000000000000000000000000000f84100002040000000bf0000000000000000000080bf0000803f0000000000000000000080bf000002420000003f000000000000000000000000000000000000000000000000000000000000000000008e42000000bf000000bf0000000000000000000080bf0000803f0000000000000000000080bf00009142000020c0000000000000000000000000000000000000000000000000000000000000000000008e4200004040000000bf0000000000000000000080bf0000803f0000000000000000000080bf000091420000803f00000000000000000000000000000000000000000000000000000000000000000000f84100004040000000bf0000000000000000000080bf0000803f0000000000000000000080bf000002420000803f00000000000000000000000000000000000000000000000000000000000000000000e041000020400000000000000000000000000000803f000080bf0000000000000000000080bf00002c420000003f00000000000000000000000000000000000000000000000000000000000000000000e041000040400000000000000000000000000000803f000080bf0000000000000000000080bf00002c420000803f00000000000000000000000000000000000000000000000000000000000000000000e04100002040000000bf0000000000000000000080bf0000803f0000000000000000000080bf0000ec410000003f00000000000000000000000000000000000000000000000000000000000000000000e04100004040000000bf0000000000000000000080bf0000803f0000000000000000000080bf0000ec410000803f00000000000000000000000000000000000000000000000000000000000000000000e04100002040000000000000803f000000000000000000000000000000000000803f000080bf0000003f0000803f00000000000000000000000000000000000000000000000000000000000000000000e041000000bf000000bf0000803f000000000000000000000000000000000000803f000080bf00000000000000c000000000000000000000000000000000000000000000000000000000000000000000e04100002040000000bf0000803f000000000000000000000000000000000000803f000080bf000000000000803f00000000000000000000000000000000000000000000000000000000000000000000e041000000bf000000000000803f000000000000000000000000000000000000803f000080bf0000003f000000c000000000000000000000000000000000000000000000000000000000000000000000f841000000bf00000000000080bf00000000000000000000000000000000000080bf000080bf00000000000000c000000000000000000000000000000000000000000000000000000000000000000000f84100002040000000bf000080bf00000000000000000000000000000000000080bf000080bf0000003f0000803f00000000000000000000000000000000000000000000000000000000000000000000f841000000bf000000bf000080bf00000000000000000000000000000000000080bf000080bf0000003f000000c000000000000000000000000000000000000000000000000000000000000000000000f8410000204000000000000080bf00000000000000000000000000000000000080bf000080bf000000000000803f00000000000000000000000000000000000000000000000000000000000000000000f841000020400000000000000000000080bf00000000000080bf0000000000000000000080bf000000000000803f00000000000000000000000000000000000000000000000000000000000000000000e04100002040000000bf00000000000080bf00000000000080bf0000000000000000000080bf000040400000003f00000000000000000000000000000000000000000000000000000000000000000000f84100002040000000bf00000000000080bf00000000000080bf0000000000000000000080bf000000000000003f00000000000000000000000000000000000000000000000000000000000000000000e041000020400000000000000000000080bf00000000000080bf0000000000000000000080bf000040400000803f00000000000000000000000000000000000000000000000000000000000000000000284100004040000000bf000000000000803f000000000000803f0000000000000000000080bf000040410000003f0000000000000000000000000000000000000000000000000000000000000000000028410000404000000000000000000000803f000000000000803f0000000000000000000080bf000040410000803f000000000000000000000000000000000000000000000000000000000000000000002841000000bf0000000000000000000080bf00000000000080bf0000000000000000000080bf000072420000803f000000000000000000000000000000000000000000000000000000000000000000002841000000bf000000bf00000000000080bf00000000000080bf0000000000000000000080bf000072420000003f000000000000000000000000000000000000000000000000000000000000000000002841000000bf0000000000000000000000000000803f000080bf0000000000000000000080bf00007242000020c000000000000000000000000000000000000000000000000000000000000000000000e041000000bf0000000000000000000000000000803f000080bf0000000000000000000080bf00002c42000020c0000000000000000000000000000000000000000000000000000000000000000000002841000020400000000000000000000000000000803f000080bf0000000000000000000080bf000072420000003f000000000000000000000000000000000000000000000000000000000000000000002841000040400000000000000000000000000000803f000080bf0000000000000000000080bf000072420000803f000000000000000000000000000000000000000000000000000000000000000000002841000000bf000000bf0000000000000000000080bf0000803f0000000000000000000080bf00004041000020c000000000000000000000000000000000000000000000000000000000000000000000284100002040000000bf0000000000000000000080bf0000803f0000000000000000000080bf000040410000003f00000000000000000000000000000000000000000000000000000000000000000000e041000000bf000000bf0000000000000000000080bf0000803f0000000000000000000080bf0000ec41000020c000000000000000000000000000000000000000000000000000000000000000000000284100004040000000bf0000000000000000000080bf0000803f0000000000000000000080bf000040410000803f00000000000000000000000000000000000000000000000000000000000000000000d04000004040000000bf000000000000803f000000000000803f0000000000000000000080bf000000410000003f00000000000000000000000000000000000000000000000000000000000000000000d0400000404000000000000000000000803f000000000000803f0000000000000000000080bf000000410000803f00000000000000000000000000000000000000000000000000000000000000000000c0bf00004040000000bf000000000000803f000000000000803f0000000000000000000080bf000000000000003f00000000000000000000000000000000000000000000000000000000000000000000c0bf0000404000000000000000000000803f000000000000803f0000000000000000000080bf000000000000803f00000000000000000000000000000000000000000000000000000000000000000000d040000000bf0000000000000000000080bf00000000000080bf0000000000000000000080bf000081420000803f00000000000000000000000000000000000000000000000000000000000000000000d040000000bf000000bf00000000000080bf00000000000080bf0000000000000000000080bf000081420000003f00000000000000000000000000000000000000000000000000000000000000000000c0bf000000bf0000000000000000000080bf00000000000080bf0000000000000000000080bf000091420000803f00000000000000000000000000000000000000000000000000000000000000000000c0bf000000bf000000bf00000000000080bf00000000000080bf0000000000000000000080bf000091420000003f00000000000000000000000000000000000000000000000000000000000000000000c0bf000000bf0000000000000000000000000000803f000080bf0000000000000000000080bf00009142000020c000000000000000000000000000000000000000000000000000000000000000000000d040000000bf0000000000000000000000000000803f000080bf0000000000000000000080bf00008142000020c000000000000000000000000000000000000000000000000000000000000000000000d040000020400000000000000000000000000000803f000080bf0000000000000000000080bf000081420000003f00000000000000000000000000000000000000000000000000000000000000000000c0bf000020400000000000000000000000000000803f000080bf0000000000000000000080bf000091420000003f00000000000000000000000000000000000000000000000000000000000000000000d040000040400000000000000000000000000000803f000080bf0000000000000000000080bf000081420000803f00000000000000000000000000000000000000000000000000000000000000000000c0bf000040400000000000000000000000000000803f000080bf0000000000000000000080bf000091420000803f00000000000000000000000000000000000000000000000000000000000000000000d04000002040000000bf0000000000000000000080bf0000803f0000000000000000000080bf000000410000003f00000000000000000000000000000000000000000000000000000000000000000000c0bf000000bf000000bf0000000000000000000080bf0000803f0000000000000000000080bf00000000000020c000000000000000000000000000000000000000000000000000000000000000000000c0bf00002040000000bf0000000000000000000080bf0000803f0000000000000000000080bf000000000000003f00000000000000000000000000000000000000000000000000000000000000000000d040000000bf000000bf0000000000000000000080bf0000803f0000000000000000000080bf00000041000020c000000000000000000000000000000000000000000000000000000000000000000000d04000004040000000bf0000000000000000000080bf0000803f0000000000000000000080bf000000410000803f00000000000000000000000000000000000000000000000000000000000000000000c0bf00004040000000bf0000000000000000000080bf0000803f0000000000000000000080bf000000000000803f00000000000000000000000000000000000000000000000000000000000000000000d04000002040000000000000803f000000000000000000000000000000000000803f000080bf0000003f0000803f00000000000000000000000000000000000000000000000000000000000000000000d040000000bf000000bf0000803f000000000000000000000000000000000000803f000080bf00000000000000c000000000000000000000000000000000000000000000000000000000000000000000d04000002040000000bf0000803f000000000000000000000000000000000000803f000080bf000000000000803f00000000000000000000000000000000000000000000000000000000000000000000d040000000bf000000000000803f000000000000000000000000000000000000803f000080bf0000003f000000c0000000000000000000000000000000000000000000000000000000000000000000002841000000bf00000000000080bf00000000000000000000000000000000000080bf000080bf00000000000000c000000000000000000000000000000000000000000000000000000000000000000000284100002040000000bf000080bf00000000000000000000000000000000000080bf000080bf0000003f0000803f000000000000000000000000000000000000000000000000000000000000000000002841000000bf000000bf000080bf00000000000000000000000000000000000080bf000080bf0000003f000000c00000000000000000000000000000000000000000000000000000000000000000000028410000204000000000000080bf00000000000000000000000000000000000080bf000080bf000000000000803f00000000000000000000000000000000000000000000000000000000000000000000d04000002040000000bf00000000000080bf00000000000080bf0000000000000000000080bf000080400000003f000000000000000000000000000000000000000000000000000000000000000000002841000020400000000000000000000080bf00000000000080bf0000000000000000000080bf000000000000803f00000000000000000000000000000000000000000000000000000000000000000000d040000020400000000000000000000080bf00000000000080bf0000000000000000000080bf000080400000803f00000000000000000000000000000000000000000000000000000000000000000000284100002040000000bf00000000000080bf00000000000080bf0000000000000000000080bf000000000000003f0000000000000000000000000000000000000000000000000000000000000000
+  m_CompressedMesh:
+    m_Vertices:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_UV:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Normals:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Tangents:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Weights:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_NormalSigns:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_TangentSigns:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_FloatColors:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_BoneIndices:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Triangles:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_UVInfo: 0
+  m_LocalAABB:
+    m_Center: {x: 34.75, y: 1.25, z: -0.25}
+    m_Extent: {x: 36.25, y: 1.75, z: 0.25}
+  m_MeshUsageFlags: 0
+  m_CookingOptions: 30
+  m_BakedConvexCollisionMesh: 
+  m_BakedTriangleCollisionMesh: 
+  'm_MeshMetrics[0]': 1
+  'm_MeshMetrics[1]': 1
+  m_MeshOptimizationFlags: 1
+  m_StreamData:
+    serializedVersion: 2
+    offset: 0
+    size: 0
+    path: 
+  m_MeshLodInfo:
+    serializedVersion: 2
+    m_LodSelectionCurve:
+      serializedVersion: 1
+      m_LodSlope: 0
+      m_LodBias: 0
+    m_NumLevels: 1
+    m_SubMeshes:
+    - serializedVersion: 2
+      m_Levels:
+      - serializedVersion: 1
+        m_IndexStart: 0
+        m_IndexCount: 0
+--- !u!43 &1029278300
+Mesh:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: pb_Mesh-71292
+  serializedVersion: 12
+  m_SubMeshes:
+  - serializedVersion: 2
+    firstByte: 0
+    indexCount: 36
+    topology: 0
+    baseVertex: 0
+    firstVertex: 0
+    vertexCount: 24
+    localAABB:
+      m_Center: {x: -74.5, y: 1.25, z: 0}
+      m_Extent: {x: 75, y: 1.75, z: 0.25}
+  m_Shapes:
+    vertices: []
+    shapes: []
+    channels: []
+    fullWeights: []
+  m_BindPose: []
+  m_BoneNameHashes: 
+  m_RootBoneNameHash: 0
+  m_BonesAABB: []
+  m_VariableBoneCountWeights:
+    m_Data: 
+  m_MeshCompression: 0
+  m_IsReadable: 1
+  m_KeepVertices: 1
+  m_KeepIndices: 1
+  m_IndexFormat: 0
+  m_IndexBuffer: 000001000200010003000200040005000600050007000600080009000a0009000b000a000c000d000e000d000f000e00100011001200110013001200140015001600150017001600
+  m_VertexData:
+    serializedVersion: 3
+    m_VertexCount: 24
+    m_Channels:
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 3
+    - stream: 0
+      offset: 12
+      format: 0
+      dimension: 3
+    - stream: 0
+      offset: 24
+      format: 0
+      dimension: 4
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 40
+      format: 0
+      dimension: 2
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    m_DataSize: 1152
+    _typelessdata: 008015c3000000bf0000803e00000000000000000000803f000080bf0000000000000000000080bf00001643000020c00000003f000000bf0000803e00000000000000000000803f000080bf0000000000000000000080bf00000000000020c0008015c3000040400000803e00000000000000000000803f000080bf0000000000000000000080bf000016430000803f0000003f000040400000803e00000000000000000000803f000080bf0000000000000000000080bf000000000000803f0000003f000000bf0000803e0000803f000000000000000000000000000000000000803f000080bf0000003f000020c00000003f000000bf000080be0000803f000000000000000000000000000000000000803f000080bf00000000000020c00000003f000040400000803e0000803f000000000000000000000000000000000000803f000080bf0000003f0000803f0000003f00004040000080be0000803f000000000000000000000000000000000000803f000080bf000000000000803f0000003f000000bf000080be0000000000000000000080bf0000803f0000000000000000000080bf00001643000020c0008015c3000000bf000080be0000000000000000000080bf0000803f0000000000000000000080bf00000000000020c00000003f00004040000080be0000000000000000000080bf0000803f0000000000000000000080bf000016430000803f008015c300004040000080be0000000000000000000080bf0000803f0000000000000000000080bf000000000000803f008015c3000000bf000080be000080bf00000000000000000000000000000000000080bf000080bf0000003f000020c0008015c3000000bf0000803e000080bf00000000000000000000000000000000000080bf000080bf00000000000020c0008015c300004040000080be000080bf00000000000000000000000000000000000080bf000080bf0000003f0000803f008015c3000040400000803e000080bf00000000000000000000000000000000000080bf000080bf000000000000803f008015c3000040400000803e000000000000803f000000000000803f0000000000000000000080bf000000000000803f0000003f000040400000803e000000000000803f000000000000803f0000000000000000000080bf000016430000803f008015c300004040000080be000000000000803f000000000000803f0000000000000000000080bf000000000000003f0000003f00004040000080be000000000000803f000000000000803f0000000000000000000080bf000016430000003f008015c3000000bf000080be00000000000080bf00000000000080bf0000000000000000000080bf000016430000003f0000003f000000bf000080be00000000000080bf00000000000080bf0000000000000000000080bf000000000000003f008015c3000000bf0000803e00000000000080bf00000000000080bf0000000000000000000080bf000016430000803f0000003f000000bf0000803e00000000000080bf00000000000080bf0000000000000000000080bf000000000000803f
+  m_CompressedMesh:
+    m_Vertices:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_UV:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Normals:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Tangents:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Weights:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_NormalSigns:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_TangentSigns:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_FloatColors:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_BoneIndices:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Triangles:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_UVInfo: 0
+  m_LocalAABB:
+    m_Center: {x: -74.5, y: 1.25, z: 0}
+    m_Extent: {x: 75, y: 1.75, z: 0.25}
+  m_MeshUsageFlags: 0
+  m_CookingOptions: 30
+  m_BakedConvexCollisionMesh: 
+  m_BakedTriangleCollisionMesh: 
+  'm_MeshMetrics[0]': 1
+  'm_MeshMetrics[1]': 1
+  m_MeshOptimizationFlags: 1
+  m_StreamData:
+    serializedVersion: 2
+    offset: 0
+    size: 0
+    path: 
+  m_MeshLodInfo:
+    serializedVersion: 2
+    m_LodSelectionCurve:
+      serializedVersion: 1
+      m_LodSlope: 0
+      m_LodBias: 0
+    m_NumLevels: 1
+    m_SubMeshes:
+    - serializedVersion: 2
+      m_Levels:
+      - serializedVersion: 1
+        m_IndexStart: 0
+        m_IndexCount: 0
+--- !u!43 &1147186181
+Mesh:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: pb_Mesh-74946
+  serializedVersion: 12
+  m_SubMeshes:
+  - serializedVersion: 2
+    firstByte: 0
+    indexCount: 36
+    topology: 0
+    baseVertex: 0
+    firstVertex: 0
+    vertexCount: 24
+    localAABB:
+      m_Center: {x: 0, y: 1.25, z: 48.5}
+      m_Extent: {x: 0.25, y: 1.75, z: 49.5}
+  m_Shapes:
+    vertices: []
+    shapes: []
+    channels: []
+    fullWeights: []
+  m_BindPose: []
+  m_BoneNameHashes: 
+  m_RootBoneNameHash: 0
+  m_BonesAABB: []
+  m_VariableBoneCountWeights:
+    m_Data: 
+  m_MeshCompression: 0
+  m_IsReadable: 1
+  m_KeepVertices: 1
+  m_KeepIndices: 1
+  m_IndexFormat: 0
+  m_IndexBuffer: 000001000200010003000200040005000600050007000600080009000a0009000b000a000c000d000e000d000f000e00100011001200110013001200140015001600150017001600
+  m_VertexData:
+    serializedVersion: 3
+    m_VertexCount: 24
+    m_Channels:
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 3
+    - stream: 0
+      offset: 12
+      format: 0
+      dimension: 3
+    - stream: 0
+      offset: 24
+      format: 0
+      dimension: 4
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 40
+      format: 0
+      dimension: 2
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    m_DataSize: 1152
+    _typelessdata: 000080be000000bf0000c44200000000000000000000803f000080bf0000000000000000000080bf0000003f000020c00000803e000000bf0000c44200000000000000000000803f000080bf0000000000000000000080bf00000000000020c0000080be000040400000c44200000000000000000000803f000080bf0000000000000000000080bf0000003f0000803f0000803e000040400000c44200000000000000000000803f000080bf0000000000000000000080bf000000000000803f0000803e000000bf0000c4420000803f000000000000000000000000000000000000803f000080bf0000c642000020c00000803e000000bf000080bf0000803f000000000000000000000000000000000000803f000080bf00000000000020c00000803e000040400000c4420000803f000000000000000000000000000000000000803f000080bf0000c6420000803f0000803e00004040000080bf0000803f000000000000000000000000000000000000803f000080bf000000000000803f0000803e000000bf000080bf0000000000000000000080bf0000803f0000000000000000000080bf0000003f000020c0000080be000000bf000080bf0000000000000000000080bf0000803f0000000000000000000080bf00000000000020c00000803e00004040000080bf0000000000000000000080bf0000803f0000000000000000000080bf0000003f0000803f000080be00004040000080bf0000000000000000000080bf0000803f0000000000000000000080bf000000000000803f000080be000000bf000080bf000080bf00000000000000000000000000000000000080bf000080bf0000c642000020c0000080be000000bf0000c442000080bf00000000000000000000000000000000000080bf000080bf00000000000020c0000080be00004040000080bf000080bf00000000000000000000000000000000000080bf000080bf0000c6420000803f000080be000040400000c442000080bf00000000000000000000000000000000000080bf000080bf000000000000803f000080be000040400000c442000000000000803f000000000000803f0000000000000000000080bf000000000000803f0000803e000040400000c442000000000000803f000000000000803f0000000000000000000080bf0000003f0000803f000080be00004040000080bf000000000000803f000000000000803f0000000000000000000080bf000000000000c4c20000803e00004040000080bf000000000000803f000000000000803f0000000000000000000080bf0000003f0000c4c2000080be000000bf000080bf00000000000080bf00000000000080bf0000000000000000000080bf0000003f0000c4c20000803e000000bf000080bf00000000000080bf00000000000080bf0000000000000000000080bf000000000000c4c2000080be000000bf0000c44200000000000080bf00000000000080bf0000000000000000000080bf0000003f0000803f0000803e000000bf0000c44200000000000080bf00000000000080bf0000000000000000000080bf000000000000803f
+  m_CompressedMesh:
+    m_Vertices:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_UV:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Normals:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Tangents:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Weights:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_NormalSigns:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_TangentSigns:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_FloatColors:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_BoneIndices:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Triangles:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_UVInfo: 0
+  m_LocalAABB:
+    m_Center: {x: 0, y: 1.25, z: 48.5}
+    m_Extent: {x: 0.25, y: 1.75, z: 49.5}
+  m_MeshUsageFlags: 0
+  m_CookingOptions: 30
+  m_BakedConvexCollisionMesh: 
+  m_BakedTriangleCollisionMesh: 
+  'm_MeshMetrics[0]': 1
+  'm_MeshMetrics[1]': 1
+  m_MeshOptimizationFlags: 1
+  m_StreamData:
+    serializedVersion: 2
+    offset: 0
+    size: 0
+    path: 
+  m_MeshLodInfo:
+    serializedVersion: 2
+    m_LodSelectionCurve:
+      serializedVersion: 1
+      m_LodSlope: 0
+      m_LodBias: 0
+    m_NumLevels: 1
+    m_SubMeshes:
+    - serializedVersion: 2
+      m_Levels:
+      - serializedVersion: 1
+        m_IndexStart: 0
+        m_IndexCount: 0
+--- !u!43 &1150609836
+Mesh:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: pb_Mesh-60704
+  serializedVersion: 12
+  m_SubMeshes:
+  - serializedVersion: 2
+    firstByte: 0
+    indexCount: 138
+    topology: 0
+    baseVertex: 0
+    firstVertex: 0
+    vertexCount: 64
+    localAABB:
+      m_Center: {x: -1.25, y: 26.25, z: -0.25}
+      m_Extent: {x: 1.75, y: 26.75, z: 0.25}
+  m_Shapes:
+    vertices: []
+    shapes: []
+    channels: []
+    fullWeights: []
+  m_BindPose: []
+  m_BoneNameHashes: 
+  m_RootBoneNameHash: 0
+  m_BonesAABB: []
+  m_VariableBoneCountWeights:
+    m_Data: 
+  m_MeshCompression: 0
+  m_IsReadable: 1
+  m_KeepVertices: 1
+  m_KeepIndices: 1
+  m_IndexFormat: 0
+  m_IndexBuffer: 000001000200030000000200040005000600040007000500030002000800090003000800090008000a000b0009000a000c0006000d000c00040006000e000d000f000e000c000d0010001100120013001000120014001000130015001400130016001700180016001900170018001a001b00180017001a001c001d001e001f001c001e001d00200021001e001d0021002200230024002200250023002600250022002600270025001f001e00280029001f002800290028002a002b0029002a0028002c002d002a0028002d002e0024002f002e002200240030002f00310030002e002f0032002e003000320033002e00340035003600340037003500380039003a0038003b0039003c003d003e003c003f003d00
+  m_VertexData:
+    serializedVersion: 3
+    m_VertexCount: 64
+    m_Channels:
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 3
+    - stream: 0
+      offset: 12
+      format: 0
+      dimension: 3
+    - stream: 0
+      offset: 24
+      format: 0
+      dimension: 4
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 40
+      format: 0
+      dimension: 2
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 48
+      format: 0
+      dimension: 4
+    - stream: 0
+      offset: 64
+      format: 0
+      dimension: 4
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    m_DataSize: 5120
+    _typelessdata: 0000003f000000bf000000000000803f000000000000000000000000000000000000803f000080bf0000003f000052c200000000000000000000000000000000000000000000000000000000000000000000003f000000bf000000bf0000803f000000000000000000000000000000000000803f000080bf00000000000052c200000000000000000000000000000000000000000000000000000000000000000000003f00001c42000000bf0000803f000000000000000000000000000000000000803f000080bf00000000000050c100000000000000000000000000000000000000000000000000000000000000000000003f00001c42000000000000803f000000000000000000000000000000000000803f000080bf0000003f000050c10000000000000000000000000000000000000000000000000000000000000000000040c000001c42000000bf000080bf00000000000000000000000000000000000080bf000080bf0000003f000050c10000000000000000000000000000000000000000000000000000000000000000000040c0000000bf00000000000080bf00000000000000000000000000000000000080bf000080bf00000000000052c20000000000000000000000000000000000000000000000000000000000000000000040c000001c4200000000000080bf00000000000000000000000000000000000080bf000080bf00000000000050c10000000000000000000000000000000000000000000000000000000000000000000040c0000000bf000000bf000080bf00000000000000000000000000000000000080bf000080bf0000003f000052c200000000000000000000000000000000000000000000000000000000000000000000003f00002842000000bf0000803f000000000000000000000000000000000000803f000080bf00000000000020c100000000000000000000000000000000000000000000000000000000000000000000003f00002842000000000000803f000000000000000000000000000000000000803f000080bf0000003f000020c100000000000000000000000000000000000000000000000000000000000000000000003f00005442000000bf0000803f000000000000000000000000000000000000803f000080bf000000000000803f00000000000000000000000000000000000000000000000000000000000000000000003f00005442000000000000803f000000000000000000000000000000000000803f000080bf0000003f0000803f0000000000000000000000000000000000000000000000000000000000000000000040c000002842000000bf000080bf00000000000000000000000000000000000080bf000080bf0000003f000020c10000000000000000000000000000000000000000000000000000000000000000000040c00000284200000000000080bf00000000000000000000000000000000000080bf000080bf00000000000020c10000000000000000000000000000000000000000000000000000000000000000000040c000005442000000bf000080bf00000000000000000000000000000000000080bf000080bf0000003f0000803f0000000000000000000000000000000000000000000000000000000000000000000040c00000544200000000000080bf00000000000000000000000000000000000080bf000080bf000000000000803f00000000000000000000000000000000000000000000000000000000000000000000a0bf00005442000000bf000000000000803f000000000000803f0000000000000000000080bf0000e03f0000003f0000000000000000000000000000000000000000000000000000000000000000000040c000005442000000bf000000000000803f000000000000803f0000000000000000000080bf000000000000003f0000000000000000000000000000000000000000000000000000000000000000000040c00000544200000000000000000000803f000000000000803f0000000000000000000080bf000000000000803f00000000000000000000000000000000000000000000000000000000000000000000a0bf0000544200000000000000000000803f000000000000803f0000000000000000000080bf0000e03f0000803f00000000000000000000000000000000000000000000000000000000000000000000003f00005442000000bf000000000000803f000000000000803f0000000000000000000080bf000060400000003f00000000000000000000000000000000000000000000000000000000000000000000003f0000544200000000000000000000803f000000000000803f0000000000000000000080bf000060400000803f0000000000000000000000000000000000000000000000000000000000000000000040c0000000bf0000000000000000000080bf00000000000080bf0000000000000000000080bf000060400000803f00000000000000000000000000000000000000000000000000000000000000000000a0bf000000bf000000bf00000000000080bf00000000000080bf0000000000000000000080bf0000e03f0000003f00000000000000000000000000000000000000000000000000000000000000000000a0bf000000bf0000000000000000000080bf00000000000080bf0000000000000000000080bf0000e03f0000803f0000000000000000000000000000000000000000000000000000000000000000000040c0000000bf000000bf00000000000080bf00000000000080bf0000000000000000000080bf000060400000003f00000000000000000000000000000000000000000000000000000000000000000000003f000000bf000000bf00000000000080bf00000000000080bf0000000000000000000080bf000000000000003f00000000000000000000000000000000000000000000000000000000000000000000003f000000bf0000000000000000000080bf00000000000080bf0000000000000000000080bf000000000000803f0000000000000000000000000000000000000000000000000000000000000000000040c0000000bf0000000000000000000000000000803f000080bf0000000000000000000080bf00006040000052c200000000000000000000000000000000000000000000000000000000000000000000a0bf000000bf0000000000000000000000000000803f000080bf0000000000000000000080bf0000e03f000052c20000000000000000000000000000000000000000000000000000000000000000000020c000001c420000000000000000000000000000803f000080bf0000000000000000000080bf00004040000050c10000000000000000000000000000000000000000000000000000000000000000000040c000001c420000000000000000000000000000803f000080bf0000000000000000000080bf00006040000050c100000000000000000000000000000000000000000000000000000000000000000000003f000000bf0000000000000000000000000000803f000080bf0000000000000000000080bf00000000000052c200000000000000000000000000000000000000000000000000000000000000000000003f00001c420000000000000000000000000000803f000080bf0000000000000000000080bf00000000000050c10000000000000000000000000000000000000000000000000000000000000000000020c000001c42000000bf0000000000000000000080bf0000803f0000000000000000000080bf0000003f000050c10000000000000000000000000000000000000000000000000000000000000000000040c0000000bf000000bf0000000000000000000080bf0000803f0000000000000000000080bf00000000000052c20000000000000000000000000000000000000000000000000000000000000000000040c000001c42000000bf0000000000000000000080bf0000803f0000000000000000000080bf00000000000050c100000000000000000000000000000000000000000000000000000000000000000000a0bf000000bf000000bf0000000000000000000080bf0000803f0000000000000000000080bf0000e03f000052c200000000000000000000000000000000000000000000000000000000000000000000003f00001c42000000bf0000000000000000000080bf0000803f0000000000000000000080bf00006040000050c100000000000000000000000000000000000000000000000000000000000000000000003f000000bf000000bf0000000000000000000080bf0000803f0000000000000000000080bf00006040000052c20000000000000000000000000000000000000000000000000000000000000000000020c0000028420000000000000000000000000000803f000080bf0000000000000000000080bf00004040000020c10000000000000000000000000000000000000000000000000000000000000000000040c0000028420000000000000000000000000000803f000080bf0000000000000000000080bf00006040000020c100000000000000000000000000000000000000000000000000000000000000000000a0bf000054420000000000000000000000000000803f000080bf0000000000000000000080bf0000e03f0000803f0000000000000000000000000000000000000000000000000000000000000000000040c0000054420000000000000000000000000000803f000080bf0000000000000000000080bf000060400000803f00000000000000000000000000000000000000000000000000000000000000000000003f000028420000000000000000000000000000803f000080bf0000000000000000000080bf00000000000020c100000000000000000000000000000000000000000000000000000000000000000000003f000054420000000000000000000000000000803f000080bf0000000000000000000080bf000000000000803f0000000000000000000000000000000000000000000000000000000000000000000020c000002842000000bf0000000000000000000080bf0000803f0000000000000000000080bf0000003f000020c10000000000000000000000000000000000000000000000000000000000000000000040c000002842000000bf0000000000000000000080bf0000803f0000000000000000000080bf00000000000020c100000000000000000000000000000000000000000000000000000000000000000000a0bf00005442000000bf0000000000000000000080bf0000803f0000000000000000000080bf0000e03f0000803f0000000000000000000000000000000000000000000000000000000000000000000040c000005442000000bf0000000000000000000080bf0000803f0000000000000000000080bf000000000000803f00000000000000000000000000000000000000000000000000000000000000000000003f00005442000000bf0000000000000000000080bf0000803f0000000000000000000080bf000060400000803f00000000000000000000000000000000000000000000000000000000000000000000003f00002842000000bf0000000000000000000080bf0000803f0000000000000000000080bf00006040000020c10000000000000000000000000000000000000000000000000000000000000000000020c000001c4200000000000000000000803f000000000000803f0000000000000000000080bf000000000000803f00000000000000000000000000000000000000000000000000000000000000000000003f00001c42000000bf000000000000803f000000000000803f0000000000000000000080bf000040400000003f0000000000000000000000000000000000000000000000000000000000000000000020c000001c42000000bf000000000000803f000000000000803f0000000000000000000080bf000000000000003f00000000000000000000000000000000000000000000000000000000000000000000003f00001c4200000000000000000000803f000000000000803f0000000000000000000080bf000040400000803f0000000000000000000000000000000000000000000000000000000000000000000020c000002842000000bf00000000000080bf00000000000080bf0000000000000000000080bf000040400000003f00000000000000000000000000000000000000000000000000000000000000000000003f000028420000000000000000000080bf00000000000080bf0000000000000000000080bf000000000000803f0000000000000000000000000000000000000000000000000000000000000000000020c0000028420000000000000000000080bf00000000000080bf0000000000000000000080bf000040400000803f00000000000000000000000000000000000000000000000000000000000000000000003f00002842000000bf00000000000080bf00000000000080bf0000000000000000000080bf000000000000003f0000000000000000000000000000000000000000000000000000000000000000000020c000002842000000000000803f000000000000000000000000000000000000803f000080bf0000003f0000803f0000000000000000000000000000000000000000000000000000000000000000000020c000001c42000000bf0000803f000000000000000000000000000000000000803f000080bf00000000000000c00000000000000000000000000000000000000000000000000000000000000000000020c000002842000000bf0000803f000000000000000000000000000000000000803f000080bf000000000000803f0000000000000000000000000000000000000000000000000000000000000000000020c000001c42000000000000803f000000000000000000000000000000000000803f000080bf0000003f000000c00000000000000000000000000000000000000000000000000000000000000000
+  m_CompressedMesh:
+    m_Vertices:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_UV:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Normals:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Tangents:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Weights:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_NormalSigns:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_TangentSigns:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_FloatColors:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_BoneIndices:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Triangles:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_UVInfo: 0
+  m_LocalAABB:
+    m_Center: {x: -1.25, y: 26.25, z: -0.25}
+    m_Extent: {x: 1.75, y: 26.75, z: 0.25}
+  m_MeshUsageFlags: 0
+  m_CookingOptions: 30
+  m_BakedConvexCollisionMesh: 
+  m_BakedTriangleCollisionMesh: 
+  'm_MeshMetrics[0]': 1
+  'm_MeshMetrics[1]': 1
+  m_MeshOptimizationFlags: 1
+  m_StreamData:
+    serializedVersion: 2
+    offset: 0
+    size: 0
+    path: 
+  m_MeshLodInfo:
+    serializedVersion: 2
+    m_LodSelectionCurve:
+      serializedVersion: 1
+      m_LodSlope: 0
+      m_LodBias: 0
+    m_NumLevels: 1
+    m_SubMeshes:
+    - serializedVersion: 2
+      m_Levels:
+      - serializedVersion: 1
+        m_IndexStart: 0
+        m_IndexCount: 0
+--- !u!43 &1215236964
+Mesh:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: pb_Mesh-26032
+  serializedVersion: 12
+  m_SubMeshes:
+  - serializedVersion: 2
+    firstByte: 0
+    indexCount: 294
+    topology: 0
+    baseVertex: 0
+    firstVertex: 0
+    vertexCount: 128
+    localAABB:
+      m_Center: {x: 0.25, y: 1.25, z: 19.5}
+      m_Extent: {x: 0.25, y: 1.75, z: 49.5}
+  m_Shapes:
+    vertices: []
+    shapes: []
+    channels: []
+    fullWeights: []
+  m_BindPose: []
+  m_BoneNameHashes: 
+  m_RootBoneNameHash: 0
+  m_BonesAABB: []
+  m_VariableBoneCountWeights:
+    m_Data: 
+  m_MeshCompression: 0
+  m_IsReadable: 1
+  m_KeepVertices: 1
+  m_KeepIndices: 1
+  m_IndexFormat: 0
+  m_IndexBuffer: 0000010002000300000002000400050006000400070005000300020008000900030008000a0006000b000a00040006000c000d000e000f000c000e000f000e00100011000f001000120013001400120015001300160014001700160012001400180019001a001b0018001a001b001a001c001d001b001c001e001f0020001e0021001f0022002000230022001e00200024001b001d00250024001d00230026002700230020002600280029002a0028002b0029002c002d002e002c002f002d003000310032003000330031003400350036003700340036003700360038003900370038003a003b003c003a003d003b003e003c003f003e003a003c00400041004200430040004200440043004200440042004500420046004500450046004700480049004a0048004b0049004c004d004e004e004d0048004e0048004f0048004a004f00500051005200500053005100540055005600540057005500580059005a0058005b005900090008005c005d0009005c005e000b005f005e000a000b006000610024006200600024006200240063006300240025002600640065002600660064002700260067006700260065005d005c00680069005d0068006900680035003400690035006a005f006b006a005e005f003d006b003b003d006a006b006c006d006e0046006c006e0046006e00470047006e006f006e0062006f006f0062006300700071004d00700072007100670065007300730065007000730070004c004c0070004d00740075007600740077007500780079007a0078007b0079007c007d007e007c007f007d00
+  m_VertexData:
+    serializedVersion: 3
+    m_VertexCount: 128
+    m_Channels:
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 3
+    - stream: 0
+      offset: 12
+      format: 0
+      dimension: 3
+    - stream: 0
+      offset: 24
+      format: 0
+      dimension: 4
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 40
+      format: 0
+      dimension: 2
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 48
+      format: 0
+      dimension: 4
+    - stream: 0
+      offset: 64
+      format: 0
+      dimension: 4
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    m_DataSize: 10240
+    _typelessdata: 0000003f000040400000f0c1000000000000803f000000000000803f0000000000000000000080bf0000003f0000c4c2000000000000000000000000000000000000000000000000000000000000000000000000000040400000f0c1000000000000803f000000000000803f0000000000000000000080bf000000000000c4c2000000000000000000000000000000000000000000000000000000000000000000000000000040400000b0c1000000000000803f000000000000803f0000000000000000000080bf000000000000b4c200000000000000000000000000000000000000000000000000000000000000000000003f000040400000b0c1000000000000803f000000000000803f0000000000000000000080bf0000003f0000b4c2000000000000000000000000000000000000000000000000000000000000000000000000000000bf0000b0c100000000000080bf00000000000080bf0000000000000000000080bf0000003f0000b4c200000000000000000000000000000000000000000000000000000000000000000000003f000000bf0000f0c100000000000080bf00000000000080bf0000000000000000000080bf000000000000c4c200000000000000000000000000000000000000000000000000000000000000000000003f000000bf0000b0c100000000000080bf00000000000080bf0000000000000000000080bf000000000000b4c2000000000000000000000000000000000000000000000000000000000000000000000000000000bf0000f0c100000000000080bf00000000000080bf0000000000000000000080bf0000003f0000c4c200000000000000000000000000000000000000000000000000000000000000000000000000004040000098c1000000000000803f000000000000803f0000000000000000000080bf000000000000aec200000000000000000000000000000000000000000000000000000000000000000000003f00004040000098c1000000000000803f000000000000803f0000000000000000000080bf0000003f0000aec2000000000000000000000000000000000000000000000000000000000000000000000000000000bf000070c100000000000080bf00000000000080bf0000000000000000000080bf0000003f0000a6c200000000000000000000000000000000000000000000000000000000000000000000003f000000bf000070c100000000000080bf00000000000080bf0000000000000000000080bf000000000000a6c2000000000000000000000000000000000000000000000000000000000000000000000000000000bf00008a4200000000000000000000803f000080bf0000000000000000000080bf0000003f000020c000000000000000000000000000000000000000000000000000000000000000000000003f000000bf00008a4200000000000000000000803f000080bf0000000000000000000080bf00000000000020c000000000000000000000000000000000000000000000000000000000000000000000003f0000204000008a4200000000000000000000803f000080bf0000000000000000000080bf000000000000003f0000000000000000000000000000000000000000000000000000000000000000000000000000204000008a4200000000000000000000803f000080bf0000000000000000000080bf0000003f0000003f00000000000000000000000000000000000000000000000000000000000000000000003f0000404000008a4200000000000000000000803f000080bf0000000000000000000080bf000000000000803f0000000000000000000000000000000000000000000000000000000000000000000000000000404000008a4200000000000000000000803f000080bf0000000000000000000080bf0000003f0000803f00000000000000000000000000000000000000000000000000000000000000000000003f000020400000f0c10000000000000000000080bf0000803f0000000000000000000080bf0000003f0000003f000000000000000000000000000000000000000000000000000000000000000000000000000000bf0000f0c10000000000000000000080bf0000803f0000000000000000000080bf00000000000020c0000000000000000000000000000000000000000000000000000000000000000000000000000020400000f0c10000000000000000000080bf0000803f0000000000000000000080bf000000000000003f00000000000000000000000000000000000000000000000000000000000000000000003f000000bf0000f0c10000000000000000000080bf0000803f0000000000000000000080bf0000003f000020c000000000000000000000000000000000000000000000000000000000000000000000003f000040400000f0c10000000000000000000080bf0000803f0000000000000000000080bf0000003f0000803f000000000000000000000000000000000000000000000000000000000000000000000000000040400000f0c10000000000000000000080bf0000803f0000000000000000000080bf000000000000803f00000000000000000000000000000000000000000000000000000000000000000000003f000000bf0000b0c10000803f000000000000000000000000000000000000803f000080bf00000041000020c000000000000000000000000000000000000000000000000000000000000000000000003f000000bf0000f0c10000803f000000000000000000000000000000000000803f000080bf00000000000020c000000000000000000000000000000000000000000000000000000000000000000000003f000020400000f0c10000803f000000000000000000000000000000000000803f000080bf000000000000003f00000000000000000000000000000000000000000000000000000000000000000000003f000020400000b0c10000803f000000000000000000000000000000000000803f000080bf000000410000003f00000000000000000000000000000000000000000000000000000000000000000000003f000040400000f0c10000803f000000000000000000000000000000000000803f000080bf000000000000803f00000000000000000000000000000000000000000000000000000000000000000000003f000040400000b0c10000803f000000000000000000000000000000000000803f000080bf000000410000803f000000000000000000000000000000000000000000000000000000000000000000000000000020400000f0c1000080bf00000000000000000000000000000000000080bf000080bf0000c6420000003f000000000000000000000000000000000000000000000000000000000000000000000000000000bf0000b0c1000080bf00000000000000000000000000000000000080bf000080bf0000b642000020c0000000000000000000000000000000000000000000000000000000000000000000000000000020400000b0c1000080bf00000000000000000000000000000000000080bf000080bf0000b6420000003f000000000000000000000000000000000000000000000000000000000000000000000000000000bf0000f0c1000080bf00000000000000000000000000000000000080bf000080bf0000c642000020c0000000000000000000000000000000000000000000000000000000000000000000000000000040400000f0c1000080bf00000000000000000000000000000000000080bf000080bf0000c6420000803f000000000000000000000000000000000000000000000000000000000000000000000000000040400000b0c1000080bf00000000000000000000000000000000000080bf000080bf0000b6420000803f00000000000000000000000000000000000000000000000000000000000000000000003f00002040000070c10000803f000000000000000000000000000000000000803f000080bf000070410000003f00000000000000000000000000000000000000000000000000000000000000000000003f00004040000098c10000803f000000000000000000000000000000000000803f000080bf000030410000803f00000000000000000000000000000000000000000000000000000000000000000000000000002040000070c1000080bf00000000000000000000000000000000000080bf000080bf0000a8420000003f00000000000000000000000000000000000000000000000000000000000000000000000000004040000098c1000080bf00000000000000000000000000000000000080bf000080bf0000b0420000803f000000000000000000000000000000000000000000000000000000000000000000000000000020400000b0c100000000000000000000803f000080bf0000000000000000000080bf0000003f0000803f00000000000000000000000000000000000000000000000000000000000000000000003f000000bf0000b0c100000000000000000000803f000080bf0000000000000000000080bf00000000000000c000000000000000000000000000000000000000000000000000000000000000000000003f000020400000b0c100000000000000000000803f000080bf0000000000000000000080bf000000000000803f000000000000000000000000000000000000000000000000000000000000000000000000000000bf0000b0c100000000000000000000803f000080bf0000000000000000000080bf0000003f000000c000000000000000000000000000000000000000000000000000000000000000000000000000002040000070c100000000000080bf00000000000080bf0000000000000000000080bf0000003f0000803f00000000000000000000000000000000000000000000000000000000000000000000003f000020400000b0c100000000000080bf00000000000080bf0000000000000000000080bf000000000000c0c000000000000000000000000000000000000000000000000000000000000000000000003f00002040000070c100000000000080bf00000000000080bf0000000000000000000080bf000000000000803f000000000000000000000000000000000000000000000000000000000000000000000000000020400000b0c100000000000080bf00000000000080bf0000000000000000000080bf0000003f0000c0c0000000000000000000000000000000000000000000000000000000000000000000000000000000bf000070c10000000000000000000080bf0000803f0000000000000000000080bf00000000000000c000000000000000000000000000000000000000000000000000000000000000000000003f00002040000070c10000000000000000000080bf0000803f0000000000000000000080bf0000003f0000803f00000000000000000000000000000000000000000000000000000000000000000000003f000000bf000070c10000000000000000000080bf0000803f0000000000000000000080bf0000003f000000c000000000000000000000000000000000000000000000000000000000000000000000000000002040000070c10000000000000000000080bf0000803f0000000000000000000080bf000000000000803f00000000000000000000000000000000000000000000000000000000000000000000003f0000404000004c42000000000000803f000000000000803f0000000000000000000080bf0000003f000088c10000000000000000000000000000000000000000000000000000000000000000000000000000404000004c42000000000000803f000000000000803f0000000000000000000080bf00000000000088c10000000000000000000000000000000000000000000000000000000000000000000000000000404000005c42000000000000803f000000000000803f0000000000000000000080bf00000000000050c100000000000000000000000000000000000000000000000000000000000000000000003f0000404000005c42000000000000803f000000000000803f0000000000000000000080bf0000003f000050c10000000000000000000000000000000000000000000000000000000000000000000000000000404000008a42000000000000803f000000000000803f0000000000000000000080bf000000000000803f00000000000000000000000000000000000000000000000000000000000000000000003f0000404000008a42000000000000803f000000000000803f0000000000000000000080bf0000003f0000803f000000000000000000000000000000000000000000000000000000000000000000000000000000bf0000604200000000000080bf00000000000080bf0000000000000000000080bf0000003f000040c100000000000000000000000000000000000000000000000000000000000000000000003f000000bf0000544200000000000080bf00000000000080bf0000000000000000000080bf00000000000070c100000000000000000000000000000000000000000000000000000000000000000000003f000000bf0000604200000000000080bf00000000000080bf0000000000000000000080bf00000000000040c1000000000000000000000000000000000000000000000000000000000000000000000000000000bf0000544200000000000080bf00000000000080bf0000000000000000000080bf0000003f000070c1000000000000000000000000000000000000000000000000000000000000000000000000000000bf00008a4200000000000080bf00000000000080bf0000000000000000000080bf0000003f0000803f00000000000000000000000000000000000000000000000000000000000000000000003f000000bf00008a4200000000000080bf00000000000080bf0000000000000000000080bf000000000000803f00000000000000000000000000000000000000000000000000000000000000000000003f000000bf00008a420000803f000000000000000000000000000000000000803f000080bf0000c642000020c000000000000000000000000000000000000000000000000000000000000000000000003f000000bf000060420000803f000000000000000000000000000000000000803f000080bf0000ac42000020c000000000000000000000000000000000000000000000000000000000000000000000003f00002040000060420000803f000000000000000000000000000000000000803f000080bf0000ac420000003f00000000000000000000000000000000000000000000000000000000000000000000003f0000204000008a420000803f000000000000000000000000000000000000803f000080bf0000c6420000003f00000000000000000000000000000000000000000000000000000000000000000000003f0000404000008a420000803f000000000000000000000000000000000000803f000080bf0000c6420000803f00000000000000000000000000000000000000000000000000000000000000000000003f0000404000005c420000803f000000000000000000000000000000000000803f000080bf0000aa420000803f00000000000000000000000000000000000000000000000000000000000000000000003f00002040000054420000803f000000000000000000000000000000000000803f000080bf0000a6420000003f00000000000000000000000000000000000000000000000000000000000000000000003f0000404000004c420000803f000000000000000000000000000000000000803f000080bf0000a2420000803f0000000000000000000000000000000000000000000000000000000000000000000000000000204000006042000080bf00000000000000000000000000000000000080bf000080bf000050410000003f000000000000000000000000000000000000000000000000000000000000000000000000000000bf00008a42000080bf00000000000000000000000000000000000080bf000080bf00000000000020c00000000000000000000000000000000000000000000000000000000000000000000000000000204000008a42000080bf00000000000000000000000000000000000080bf000080bf000000000000003f000000000000000000000000000000000000000000000000000000000000000000000000000000bf00006042000080bf00000000000000000000000000000000000080bf000080bf00005041000020c00000000000000000000000000000000000000000000000000000000000000000000000000000404000004c42000080bf00000000000000000000000000000000000080bf000080bf000090410000803f0000000000000000000000000000000000000000000000000000000000000000000000000000204000005442000080bf00000000000000000000000000000000000080bf000080bf000080410000003f0000000000000000000000000000000000000000000000000000000000000000000000000000404000005c42000080bf00000000000000000000000000000000000080bf000080bf000060410000803f0000000000000000000000000000000000000000000000000000000000000000000000000000404000008a42000080bf00000000000000000000000000000000000080bf000080bf000000000000803f000000000000000000000000000000000000000000000000000000000000000000000000000020400000544200000000000000000000803f000080bf0000000000000000000080bf0000003f0000803f00000000000000000000000000000000000000000000000000000000000000000000003f000000bf0000544200000000000000000000803f000080bf0000000000000000000080bf00000000000000c000000000000000000000000000000000000000000000000000000000000000000000003f000020400000544200000000000000000000803f000080bf0000000000000000000080bf000000000000803f000000000000000000000000000000000000000000000000000000000000000000000000000000bf0000544200000000000000000000803f000080bf0000000000000000000080bf0000003f000000c0000000000000000000000000000000000000000000000000000000000000000000000000000000bf000060420000000000000000000080bf0000803f0000000000000000000080bf00000000000000c000000000000000000000000000000000000000000000000000000000000000000000003f00002040000060420000000000000000000080bf0000803f0000000000000000000080bf0000003f0000803f00000000000000000000000000000000000000000000000000000000000000000000003f000000bf000060420000000000000000000080bf0000803f0000000000000000000080bf0000003f000000c000000000000000000000000000000000000000000000000000000000000000000000000000002040000060420000000000000000000080bf0000803f0000000000000000000080bf000000000000803f00000000000000000000000000000000000000000000000000000000000000000000003f000020400000544200000000000080bf00000000000080bf0000000000000000000080bf00000000000000c0000000000000000000000000000000000000000000000000000000000000000000000000000020400000604200000000000080bf00000000000080bf0000000000000000000080bf0000003f0000803f000000000000000000000000000000000000000000000000000000000000000000000000000020400000544200000000000080bf00000000000080bf0000000000000000000080bf0000003f000000c000000000000000000000000000000000000000000000000000000000000000000000003f000020400000604200000000000080bf00000000000080bf0000000000000000000080bf000000000000803f000000000000000000000000000000000000000000000000000000000000000000000000000040400000d841000000000000803f000000000000803f0000000000000000000080bf00000000000024c200000000000000000000000000000000000000000000000000000000000000000000003f000040400000d841000000000000803f000000000000803f0000000000000000000080bf0000003f000024c2000000000000000000000000000000000000000000000000000000000000000000000000000000bf0000e84100000000000080bf00000000000080bf0000000000000000000080bf0000003f00001cc200000000000000000000000000000000000000000000000000000000000000000000003f000000bf0000e84100000000000080bf00000000000080bf0000000000000000000080bf0000000000001cc200000000000000000000000000000000000000000000000000000000000000000000003f000000bf0000e8410000803f000000000000000000000000000000000000803f000080bf00006c42000020c000000000000000000000000000000000000000000000000000000000000000000000003f000000bf000070c10000803f000000000000000000000000000000000000803f000080bf00007041000020c000000000000000000000000000000000000000000000000000000000000000000000003f000020400000e8410000803f000000000000000000000000000000000000803f000080bf00006c420000003f00000000000000000000000000000000000000000000000000000000000000000000003f000040400000d8410000803f000000000000000000000000000000000000803f000080bf000064420000803f000000000000000000000000000000000000000000000000000000000000000000000000000000bf0000e841000080bf00000000000000000000000000000000000080bf000080bf00002042000020c0000000000000000000000000000000000000000000000000000000000000000000000000000020400000e841000080bf00000000000000000000000000000000000080bf000080bf000020420000003f000000000000000000000000000000000000000000000000000000000000000000000000000000bf000070c1000080bf00000000000000000000000000000000000080bf000080bf0000a842000020c0000000000000000000000000000000000000000000000000000000000000000000000000000040400000d841000080bf00000000000000000000000000000000000080bf000080bf000028420000803f000000000000000000000000000000000000000000000000000000000000000000000000000040400000f241000000000000803f000000000000803f0000000000000000000080bf00000000000017c200000000000000000000000000000000000000000000000000000000000000000000003f000040400000f241000000000000803f000000000000803f0000000000000000000080bf0000003f000017c2000000000000000000000000000000000000000000000000000000000000000000000000000000bf0000004200000000000080bf00000000000080bf0000000000000000000080bf0000003f000010c200000000000000000000000000000000000000000000000000000000000000000000003f000000bf0000004200000000000080bf00000000000080bf0000000000000000000080bf00000000000010c200000000000000000000000000000000000000000000000000000000000000000000003f000000bf000054420000803f000000000000000000000000000000000000803f000080bf0000a642000020c000000000000000000000000000000000000000000000000000000000000000000000003f000000bf000000420000803f000000000000000000000000000000000000803f000080bf00007842000020c000000000000000000000000000000000000000000000000000000000000000000000003f00002040000000420000803f000000000000000000000000000000000000803f000080bf000078420000003f00000000000000000000000000000000000000000000000000000000000000000000003f000040400000f2410000803f000000000000000000000000000000000000803f000080bf000071420000803f0000000000000000000000000000000000000000000000000000000000000000000000000000204000000042000080bf00000000000000000000000000000000000080bf000080bf000014420000003f000000000000000000000000000000000000000000000000000000000000000000000000000000bf00005442000080bf00000000000000000000000000000000000080bf000080bf00008041000020c0000000000000000000000000000000000000000000000000000000000000000000000000000000bf00000042000080bf00000000000000000000000000000000000080bf000080bf00001442000020c0000000000000000000000000000000000000000000000000000000000000000000000000000040400000f241000080bf00000000000000000000000000000000000080bf000080bf00001b420000803f00000000000000000000000000000000000000000000000000000000000000000000003f000000bf0000e84100000000000000000000803f000080bf0000000000000000000080bf00000000000000c0000000000000000000000000000000000000000000000000000000000000000000000000000020400000e84100000000000000000000803f000080bf0000000000000000000080bf0000003f0000803f000000000000000000000000000000000000000000000000000000000000000000000000000000bf0000e84100000000000000000000803f000080bf0000000000000000000080bf0000003f000000c000000000000000000000000000000000000000000000000000000000000000000000003f000020400000e84100000000000000000000803f000080bf0000000000000000000080bf000000000000803f000000000000000000000000000000000000000000000000000000000000000000000000000020400000004200000000000080bf00000000000080bf0000000000000000000080bf0000003f0000803f00000000000000000000000000000000000000000000000000000000000000000000003f000020400000e84100000000000080bf00000000000080bf0000000000000000000080bf00000000000000c000000000000000000000000000000000000000000000000000000000000000000000003f000020400000004200000000000080bf00000000000080bf0000000000000000000080bf000000000000803f000000000000000000000000000000000000000000000000000000000000000000000000000020400000e84100000000000080bf00000000000080bf0000000000000000000080bf0000003f000000c000000000000000000000000000000000000000000000000000000000000000000000003f00002040000000420000000000000000000080bf0000803f0000000000000000000080bf0000003f0000803f000000000000000000000000000000000000000000000000000000000000000000000000000000bf000000420000000000000000000080bf0000803f0000000000000000000080bf00000000000000c000000000000000000000000000000000000000000000000000000000000000000000000000002040000000420000000000000000000080bf0000803f0000000000000000000080bf000000000000803f00000000000000000000000000000000000000000000000000000000000000000000003f000000bf000000420000000000000000000080bf0000803f0000000000000000000080bf0000003f000000c00000000000000000000000000000000000000000000000000000000000000000
+  m_CompressedMesh:
+    m_Vertices:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_UV:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Normals:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Tangents:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Weights:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_NormalSigns:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_TangentSigns:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_FloatColors:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_BoneIndices:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Triangles:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_UVInfo: 0
+  m_LocalAABB:
+    m_Center: {x: 0.25, y: 1.25, z: 19.5}
+    m_Extent: {x: 0.25, y: 1.75, z: 49.5}
+  m_MeshUsageFlags: 0
+  m_CookingOptions: 30
+  m_BakedConvexCollisionMesh: 
+  m_BakedTriangleCollisionMesh: 
+  'm_MeshMetrics[0]': 1
+  'm_MeshMetrics[1]': 1
+  m_MeshOptimizationFlags: 1
+  m_StreamData:
+    serializedVersion: 2
+    offset: 0
+    size: 0
+    path: 
+  m_MeshLodInfo:
+    serializedVersion: 2
+    m_LodSelectionCurve:
+      serializedVersion: 1
+      m_LodSlope: 0
+      m_LodBias: 0
+    m_NumLevels: 1
+    m_SubMeshes:
+    - serializedVersion: 2
+      m_Levels:
+      - serializedVersion: 1
+        m_IndexStart: 0
+        m_IndexCount: 0
+--- !u!43 &1257695265
+Mesh:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: pb_Mesh-50420
+  serializedVersion: 12
+  m_SubMeshes:
+  - serializedVersion: 2
+    firstByte: 0
+    indexCount: 36
+    topology: 0
+    baseVertex: 0
+    firstVertex: 0
+    vertexCount: 24
+    localAABB:
+      m_Center: {x: -0.25, y: 1.25, z: 20.5}
+      m_Extent: {x: 0.25, y: 1.75, z: 22.5}
+  m_Shapes:
+    vertices: []
+    shapes: []
+    channels: []
+    fullWeights: []
+  m_BindPose: []
+  m_BoneNameHashes: 
+  m_RootBoneNameHash: 0
+  m_BonesAABB: []
+  m_VariableBoneCountWeights:
+    m_Data: 
+  m_MeshCompression: 0
+  m_IsReadable: 1
+  m_KeepVertices: 1
+  m_KeepIndices: 1
+  m_IndexFormat: 0
+  m_IndexBuffer: 000001000200010003000200040005000600050007000600080009000a0009000b000a000c000d000e000d000f000e00100011001200110013001200140015001600150017001600
+  m_VertexData:
+    serializedVersion: 3
+    m_VertexCount: 24
+    m_Channels:
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 3
+    - stream: 0
+      offset: 12
+      format: 0
+      dimension: 3
+    - stream: 0
+      offset: 24
+      format: 0
+      dimension: 4
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 40
+      format: 0
+      dimension: 2
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    m_DataSize: 1152
+    _typelessdata: 000000bf000000bf00002c4200000000000000000000803f000080bf0000000000000000000080bf0000003f000020c000000000000000bf00002c4200000000000000000000803f000080bf0000000000000000000080bf00000000000020c0000000bf0000404000002c4200000000000000000000803f000080bf0000000000000000000080bf0000003f0000803f000000000000404000002c4200000000000000000000803f000080bf0000000000000000000080bf000000000000803f00000000000000bf00002c420000803f000000000000000000000000000000000000803f000080bf00003442000020c000000000000000bf000000c00000803f000000000000000000000000000000000000803f000080bf00000000000020c0000000000000404000002c420000803f000000000000000000000000000000000000803f000080bf000034420000803f0000000000004040000000c00000803f000000000000000000000000000000000000803f000080bf000000000000803f00000000000000bf000000c00000000000000000000080bf0000803f0000000000000000000080bf0000003f000020c0000000bf000000bf000000c00000000000000000000080bf0000803f0000000000000000000080bf00000000000020c00000000000004040000000c00000000000000000000080bf0000803f0000000000000000000080bf0000003f0000803f000000bf00004040000000c00000000000000000000080bf0000803f0000000000000000000080bf000000000000803f000000bf000000bf000000c0000080bf00000000000000000000000000000000000080bf000080bf00003442000020c0000000bf000000bf00002c42000080bf00000000000000000000000000000000000080bf000080bf00000000000020c0000000bf00004040000000c0000080bf00000000000000000000000000000000000080bf000080bf000034420000803f000000bf0000404000002c42000080bf00000000000000000000000000000000000080bf000080bf000000000000803f000000bf0000404000002c42000000000000803f000000000000803f0000000000000000000080bf000000000000803f000000000000404000002c42000000000000803f000000000000803f0000000000000000000080bf0000003f0000803f000000bf00004040000000c0000000000000803f000000000000803f0000000000000000000080bf00000000000030c20000000000004040000000c0000000000000803f000000000000803f0000000000000000000080bf0000003f000030c2000000bf000000bf000000c000000000000080bf00000000000080bf0000000000000000000080bf0000003f000030c200000000000000bf000000c000000000000080bf00000000000080bf0000000000000000000080bf00000000000030c2000000bf000000bf00002c4200000000000080bf00000000000080bf0000000000000000000080bf0000003f0000803f00000000000000bf00002c4200000000000080bf00000000000080bf0000000000000000000080bf000000000000803f
+  m_CompressedMesh:
+    m_Vertices:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_UV:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Normals:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Tangents:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Weights:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_NormalSigns:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_TangentSigns:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_FloatColors:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_BoneIndices:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Triangles:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_UVInfo: 0
+  m_LocalAABB:
+    m_Center: {x: -0.25, y: 1.25, z: 20.5}
+    m_Extent: {x: 0.25, y: 1.75, z: 22.5}
+  m_MeshUsageFlags: 0
+  m_CookingOptions: 30
+  m_BakedConvexCollisionMesh: 
+  m_BakedTriangleCollisionMesh: 
+  'm_MeshMetrics[0]': 1
+  'm_MeshMetrics[1]': 1
+  m_MeshOptimizationFlags: 1
+  m_StreamData:
+    serializedVersion: 2
+    offset: 0
+    size: 0
+    path: 
+  m_MeshLodInfo:
+    serializedVersion: 2
+    m_LodSelectionCurve:
+      serializedVersion: 1
+      m_LodSlope: 0
+      m_LodBias: 0
+    m_NumLevels: 1
+    m_SubMeshes:
+    - serializedVersion: 2
+      m_Levels:
+      - serializedVersion: 1
+        m_IndexStart: 0
+        m_IndexCount: 0
+--- !u!1 &1289889458
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1289889461}
+  - component: {fileID: 1289889460}
+  - component: {fileID: 1289889459}
+  m_Layer: 0
+  m_Name: Directional Light
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1289889459
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1289889458}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
+  m_UsePipelineSettings: 1
+  m_AdditionalLightsShadowResolutionTier: 2
+  m_CustomShadowLayers: 0
+  m_LightCookieSize: {x: 1, y: 1}
+  m_LightCookieOffset: {x: 0, y: 0}
+  m_SoftShadowQuality: 0
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_ShadowRenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_Version: 4
+  m_LightLayerMask: 1
+  m_ShadowLayerMask: 1
+  m_RenderingLayers: 1
+  m_ShadowRenderingLayers: 1
+--- !u!108 &1289889460
+Light:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1289889458}
+  m_Enabled: 1
+  serializedVersion: 12
+  m_Type: 1
+  m_Color: {r: 1, g: 0.95686275, b: 0.8392157, a: 1}
+  m_Intensity: 1
+  m_Range: 10
+  m_SpotAngle: 30
+  m_InnerSpotAngle: 21.80208
+  m_CookieSize2D: {x: 0.5, y: 0.5}
+  m_Shadows:
+    m_Type: 2
+    m_Resolution: -1
+    m_CustomResolution: -1
+    m_Strength: 1
+    m_Bias: 0.05
+    m_NormalBias: 0.4
+    m_NearPlane: 0.2
+    m_CullingMatrixOverride:
+      e00: 1
+      e01: 0
+      e02: 0
+      e03: 0
+      e10: 0
+      e11: 1
+      e12: 0
+      e13: 0
+      e20: 0
+      e21: 0
+      e22: 1
+      e23: 0
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    m_UseCullingMatrixOverride: 0
+  m_Cookie: {fileID: 0}
+  m_DrawHalo: 0
+  m_Flare: {fileID: 0}
+  m_RenderMode: 0
+  m_CullingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_RenderingLayerMask: 1
+  m_Lightmapping: 4
+  m_LightShadowCasterMode: 0
+  m_AreaSize: {x: 1, y: 1}
+  m_BounceIntensity: 1
+  m_ColorTemperature: 6570
+  m_UseColorTemperature: 0
+  m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_UseBoundingSphereOverride: 0
+  m_UseViewFrustumForShadowCasterCull: 1
+  m_ForceVisible: 0
+  m_ShadowRadius: 0
+  m_ShadowAngle: 0
+  m_LightUnit: 1
+  m_LuxAtDistance: 1
+  m_EnableSpotReflector: 1
+--- !u!4 &1289889461
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1289889458}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.40821788, y: -0.23456968, z: 0.10938163, w: 0.8754261}
+  m_LocalPosition: {x: 0, y: 3, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 50, y: -30, z: 0}
+--- !u!43 &1688240535
+Mesh:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: pb_Mesh-52212
+  serializedVersion: 12
+  m_SubMeshes:
+  - serializedVersion: 2
+    firstByte: 0
+    indexCount: 186
+    topology: 0
+    baseVertex: 0
+    firstVertex: 0
+    vertexCount: 78
+    localAABB:
+      m_Center: {x: -17.75, y: 1.25, z: 0.25}
+      m_Extent: {x: 17.75, y: 1.75, z: 0.25}
+  m_Shapes:
+    vertices: []
+    shapes: []
+    channels: []
+    fullWeights: []
+  m_BindPose: []
+  m_BoneNameHashes: 
+  m_RootBoneNameHash: 0
+  m_BonesAABB: []
+  m_VariableBoneCountWeights:
+    m_Data: 
+  m_MeshCompression: 0
+  m_IsReadable: 1
+  m_KeepVertices: 1
+  m_KeepIndices: 1
+  m_IndexFormat: 0
+  m_IndexBuffer: 00000100020003000000020004000500060004000700050001000800090002000100090008000a000b00090008000b000c00070004000c000d0007000e000d000c000e000f000d001000110012001300100012001300120014001500130014001600170018001600190017001a0018001b001a00160018001c001d001e001f001c001e001f001e00200021001f002000220023002400220025002300260024002700260022002400280029002a002b0028002a002b002a002c002d002b002c002a001f0021002c002a0021002e002f0030002e0031002f0032003000330032002e00300027002e003200270024002e00340035003600340037003500380039003a0038003b0039003c003d003e003c003f003d0040004100400041004100400042004300420043004300420044004500440045004500440045004600450046004600450047004800470048004800470049004a0049004a004a0049004b0047004b00470047004b004c004d004c004d004d004c00
+  m_VertexData:
+    serializedVersion: 3
+    m_VertexCount: 78
+    m_Channels:
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 3
+    - stream: 0
+      offset: 12
+      format: 0
+      dimension: 3
+    - stream: 0
+      offset: 24
+      format: 0
+      dimension: 4
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 40
+      format: 0
+      dimension: 2
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 48
+      format: 0
+      dimension: 4
+    - stream: 0
+      offset: 64
+      format: 0
+      dimension: 4
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    m_DataSize: 6240
+    _typelessdata: 000000000000404000000000000000000000803f000000000000803f0000000000000000000080bf00000e420000003f0000000000000000000000000000000000000000000000000000000000000000000000c00000404000000000000000000000803f000000000000803f0000000000000000000080bf000006420000003f0000000000000000000000000000000000000000000000000000000000000000000000c0000040400000003f000000000000803f000000000000803f0000000000000000000080bf000006420000803f000000000000000000000000000000000000000000000000000000000000000000000000000040400000003f000000000000803f000000000000803f0000000000000000000080bf00000e420000803f0000000000000000000000000000000000000000000000000000000000000000000000c0000000bf0000003f00000000000080bf00000000000080bf0000000000000000000080bf000000400000803f000000000000000000000000000000000000000000000000000000000000000000000000000000bf0000000000000000000080bf00000000000080bf0000000000000000000080bf000000000000003f000000000000000000000000000000000000000000000000000000000000000000000000000000bf0000003f00000000000080bf00000000000080bf0000000000000000000080bf000000000000803f0000000000000000000000000000000000000000000000000000000000000000000000c0000000bf0000000000000000000080bf00000000000080bf0000000000000000000080bf000000400000003f00000000000000000000000000000000000000000000000000000000000000000000a0c00000404000000000000000000000803f000000000000803f0000000000000000000080bf0000f4410000003f00000000000000000000000000000000000000000000000000000000000000000000a0c0000040400000003f000000000000803f000000000000803f0000000000000000000080bf0000f4410000803f000000000000000000000000000000000000000000000000000000000000000000000ec20000404000000000000000000000803f000000000000803f0000000000000000000080bf000000000000003f000000000000000000000000000000000000000000000000000000000000000000000ec2000040400000003f000000000000803f000000000000803f0000000000000000000080bf000000000000803f00000000000000000000000000000000000000000000000000000000000000000000a0c0000000bf0000003f00000000000080bf00000000000080bf0000000000000000000080bf0000a0400000803f00000000000000000000000000000000000000000000000000000000000000000000a0c0000000bf0000000000000000000080bf00000000000080bf0000000000000000000080bf0000a0400000003f000000000000000000000000000000000000000000000000000000000000000000000ec2000000bf0000003f00000000000080bf00000000000080bf0000000000000000000080bf00000e420000803f000000000000000000000000000000000000000000000000000000000000000000000ec2000000bf0000000000000000000080bf00000000000080bf0000000000000000000080bf00000e420000003f000000000000000000000000000000000000000000000000000000000000000000000000000000bf0000003f0000803f000000000000000000000000000000000000803f000080bf0000003f000020c0000000000000000000000000000000000000000000000000000000000000000000000000000000bf000000000000803f000000000000000000000000000000000000803f000080bf00000000000020c000000000000000000000000000000000000000000000000000000000000000000000000000002040000000000000803f000000000000000000000000000000000000803f000080bf000000000000003f000000000000000000000000000000000000000000000000000000000000000000000000000020400000003f0000803f000000000000000000000000000000000000803f000080bf0000003f0000003f00000000000000000000000000000000000000000000000000000000000000000000000000004040000000000000803f000000000000000000000000000000000000803f000080bf000000000000803f000000000000000000000000000000000000000000000000000000000000000000000000000040400000003f0000803f000000000000000000000000000000000000803f000080bf0000003f0000803f000000000000000000000000000000000000000000000000000000000000000000000ec20000204000000000000080bf00000000000000000000000000000000000080bf000080bf0000003f0000003f000000000000000000000000000000000000000000000000000000000000000000000ec2000000bf0000003f000080bf00000000000000000000000000000000000080bf000080bf00000000000020c0000000000000000000000000000000000000000000000000000000000000000000000ec2000020400000003f000080bf00000000000000000000000000000000000080bf000080bf000000000000003f000000000000000000000000000000000000000000000000000000000000000000000ec2000000bf00000000000080bf00000000000000000000000000000000000080bf000080bf0000003f000020c0000000000000000000000000000000000000000000000000000000000000000000000ec20000404000000000000080bf00000000000000000000000000000000000080bf000080bf0000003f0000803f000000000000000000000000000000000000000000000000000000000000000000000ec2000040400000003f000080bf00000000000000000000000000000000000080bf000080bf000000000000803f0000000000000000000000000000000000000000000000000000000000000000000000c0000000bf0000003f00000000000000000000803f000080bf0000000000000000000080bf00000040000020c0000000000000000000000000000000000000000000000000000000000000000000000000000000bf0000003f00000000000000000000803f000080bf0000000000000000000080bf00000000000020c0000000000000000000000000000000000000000000000000000000000000000000000000000020400000003f00000000000000000000803f000080bf0000000000000000000080bf000000000000003f0000000000000000000000000000000000000000000000000000000000000000000000c0000020400000003f00000000000000000000803f000080bf0000000000000000000080bf000000400000003f000000000000000000000000000000000000000000000000000000000000000000000000000040400000003f00000000000000000000803f000080bf0000000000000000000080bf000000000000803f0000000000000000000000000000000000000000000000000000000000000000000000c0000040400000003f00000000000000000000803f000080bf0000000000000000000080bf000000400000803f00000000000000000000000000000000000000000000000000000000000000000000000000002040000000000000000000000000000080bf0000803f0000000000000000000080bf00000e420000003f0000000000000000000000000000000000000000000000000000000000000000000000c0000000bf000000000000000000000000000080bf0000803f0000000000000000000080bf00000642000020c00000000000000000000000000000000000000000000000000000000000000000000000c000002040000000000000000000000000000080bf0000803f0000000000000000000080bf000006420000003f000000000000000000000000000000000000000000000000000000000000000000000000000000bf000000000000000000000000000080bf0000803f0000000000000000000080bf00000e42000020c000000000000000000000000000000000000000000000000000000000000000000000000000004040000000000000000000000000000080bf0000803f0000000000000000000080bf00000e420000803f0000000000000000000000000000000000000000000000000000000000000000000000c000004040000000000000000000000000000080bf0000803f0000000000000000000080bf000006420000803f000000000000000000000000000000000000000000000000000000000000000000000ec2000000bf0000003f00000000000000000000803f000080bf0000000000000000000080bf00000e42000020c000000000000000000000000000000000000000000000000000000000000000000000a0c0000000bf0000003f00000000000000000000803f000080bf0000000000000000000080bf0000a040000020c000000000000000000000000000000000000000000000000000000000000000000000a0c0000020400000003f00000000000000000000803f000080bf0000000000000000000080bf0000a0400000003f000000000000000000000000000000000000000000000000000000000000000000000ec2000020400000003f00000000000000000000803f000080bf0000000000000000000080bf00000e420000003f00000000000000000000000000000000000000000000000000000000000000000000a0c0000040400000003f00000000000000000000803f000080bf0000000000000000000080bf0000a0400000803f000000000000000000000000000000000000000000000000000000000000000000000ec2000040400000003f00000000000000000000803f000080bf0000000000000000000080bf00000e420000803f00000000000000000000000000000000000000000000000000000000000000000000a0c000002040000000000000000000000000000080bf0000803f0000000000000000000080bf0000f4410000003f000000000000000000000000000000000000000000000000000000000000000000000ec2000000bf000000000000000000000000000080bf0000803f0000000000000000000080bf00000000000020c0000000000000000000000000000000000000000000000000000000000000000000000ec200002040000000000000000000000000000080bf0000803f0000000000000000000080bf000000000000003f00000000000000000000000000000000000000000000000000000000000000000000a0c0000000bf000000000000000000000000000080bf0000803f0000000000000000000080bf0000f441000020c000000000000000000000000000000000000000000000000000000000000000000000a0c000004040000000000000000000000000000080bf0000803f0000000000000000000080bf0000f4410000803f000000000000000000000000000000000000000000000000000000000000000000000ec200004040000000000000000000000000000080bf0000803f0000000000000000000080bf000000000000803f0000000000000000000000000000000000000000000000000000000000000000e8ff9fc0d6ff1f400000003f0000803f000000000000000000000000000000000000803f000080bf0000003f0000803f0000000000000000000000000000000000000000000000000000000000000000e8ff9fc0000000bf000000000000803f000000000000000000000000000000000000803f000080bf00000000acffffbf0000000000000000000000000000000000000000000000000000000000000000e8ff9fc0d6ff1f40000000000000803f000000000000000000000000000000000000803f000080bf000000000000803f0000000000000000000000000000000000000000000000000000000000000000e8ff9fc0000000bf0000003f0000803f000000000000000000000000000000000000803f000080bf0000003facffffbf0000000000000000000000000000000000000000000000000000000000000000300000c0d6ff1f400000003f00000000000080bf00000000000080bf0000000000000000000080bf000000000000803f0000000000000000000000000000000000000000000000000000000000000000e8ff9fc0d6ff1f400000000000000000000080bf00000000000080bf0000000000000000000080bfa0ff3f400000003f0000000000000000000000000000000000000000000000000000000000000000300000c0d6ff1f400000000000000000000080bf00000000000080bf0000000000000000000080bf000000000000003f0000000000000000000000000000000000000000000000000000000000000000e8ff9fc0d6ff1f400000003f00000000000080bf00000000000080bf0000000000000000000080bfa0ff3f400000803f0000000000000000000000000000000000000000000000000000000000000000300000c0000000bf0000003f000080bf00000000000000000000000000000000000080bf000080bf00000000acffffbf0000000000000000000000000000000000000000000000000000000000000000300000c0d6ff1f4000000000000080bf00000000000000000000000000000000000080bf000080bf0000003f0000803f0000000000000000000000000000000000000000000000000000000000000000300000c0000000bf00000000000080bf00000000000000000000000000000000000080bf000080bf0000003facffffbf0000000000000000000000000000000000000000000000000000000000000000300000c0d6ff1f400000003f000080bf00000000000000000000000000000000000080bf000080bf000000000000803f0000000000000000000000000000000000000000000000000000000000000000000000c000002040000000000000000000000000000080bf0000803f0000000000000000000080bf000040370000803f0000000000000000000000000000000000000000000000000000000000000000000000c0000000bf000000000000000000000000000080bf0000803f0000000000000000000080bf00004037000000c00000000000000000000000000000000000000000000000000000000000000000000000c0000000bf00000000000000000000000000000000000000800000803f000000000000803f000040370000003f0000000000000000000000000000000000000000000000000000000000000000000000c0000000bf0000003f000000000000000000000000000000800000803f000000000000803f000040370000803f0000000000000000000000000000000000000000000000000000000000000000000000c0000000bf0000003f00000000000000000000803f000080bf0000000000000000000080bf00000000000000c00000000000000000000000000000000000000000000000000000000000000000000000c0000020400000003f00000000000000000000803f000080bf0000000000000000000080bf000000000000803f00000000000000000000000000000000000000000000000000000000000000000000a0c0000020400000003f00000000000000000000803f000080bf0000000000000000000080bf000040400000803f00000000000000000000000000000000000000000000000000000000000000000000a0c000002040000000000000000000000000000080bf0000803f0000000000000000000080bf000000000000803f0000000000000000000000000000000000000000000000000000000000000000000000c000002040000000000000000000000000000080bf0000803f0000000000000000000080bf000040400000803f00000000000000000000000000000000000000000000000000000000000000000000a0c0000020400000003f00000000000000000000803f000080bf0000000000000000000080bf000040370000803f00000000000000000000000000000000000000000000000000000000000000000000a0c0000000bf0000003f00000000000000000000803f000080bf0000000000000000000080bf00004037000000c000000000000000000000000000000000000000000000000000000000000000000000a0c0000000bf000000000000000000000000000080bf0000803f0000000000000000000080bf00000000000000c000000000000000000000000000000000000000000000000000000000000000000000a0c0000000bf0000003f000000000000000000000000000000800000803f000000000000803f000000000000803f00000000000000000000000000000000000000000000000000000000000000000000a0c0000000bf00000000000000000000000000000000000000800000803f000000000000803f000000000000003f0000000000000000000000000000000000000000000000000000000000000000
+  m_CompressedMesh:
+    m_Vertices:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_UV:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Normals:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Tangents:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Weights:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_NormalSigns:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_TangentSigns:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_FloatColors:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_BoneIndices:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Triangles:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_UVInfo: 0
+  m_LocalAABB:
+    m_Center: {x: -17.75, y: 1.25, z: 0.25}
+    m_Extent: {x: 17.75, y: 1.75, z: 0.25}
+  m_MeshUsageFlags: 0
+  m_CookingOptions: 30
+  m_BakedConvexCollisionMesh: 
+  m_BakedTriangleCollisionMesh: 
+  'm_MeshMetrics[0]': 1
+  'm_MeshMetrics[1]': 1
+  m_MeshOptimizationFlags: 1
+  m_StreamData:
+    serializedVersion: 2
+    offset: 0
+    size: 0
+    path: 
+  m_MeshLodInfo:
+    serializedVersion: 2
+    m_LodSelectionCurve:
+      serializedVersion: 1
+      m_LodSlope: 0
+      m_LodBias: 0
+    m_NumLevels: 1
+    m_SubMeshes:
+    - serializedVersion: 2
+      m_Levels:
+      - serializedVersion: 1
+        m_IndexStart: 0
+        m_IndexCount: 0
+--- !u!43 &1750195208
+Mesh:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: pb_Mesh-44762
+  serializedVersion: 12
+  m_SubMeshes:
+  - serializedVersion: 2
+    firstByte: 0
+    indexCount: 36
+    topology: 0
+    baseVertex: 0
+    firstVertex: 0
+    vertexCount: 24
+    localAABB:
+      m_Center: {x: -0.25, y: 1.25, z: 13}
+      m_Extent: {x: 0.25, y: 1.75, z: 14}
+  m_Shapes:
+    vertices: []
+    shapes: []
+    channels: []
+    fullWeights: []
+  m_BindPose: []
+  m_BoneNameHashes: 
+  m_RootBoneNameHash: 0
+  m_BonesAABB: []
+  m_VariableBoneCountWeights:
+    m_Data: 
+  m_MeshCompression: 0
+  m_IsReadable: 1
+  m_KeepVertices: 1
+  m_KeepIndices: 1
+  m_IndexFormat: 0
+  m_IndexBuffer: 000001000200010003000200040005000600050007000600080009000a0009000b000a000c000d000e000d000f000e00100011001200110013001200140015001600150017001600
+  m_VertexData:
+    serializedVersion: 3
+    m_VertexCount: 24
+    m_Channels:
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 3
+    - stream: 0
+      offset: 12
+      format: 0
+      dimension: 3
+    - stream: 0
+      offset: 24
+      format: 0
+      dimension: 4
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 40
+      format: 0
+      dimension: 2
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    m_DataSize: 1152
+    _typelessdata: 000000bf000000bf0000d84100000000000000000000803f000080bf0000000000000000000080bf0000003f000020c000000000000000bf0000d84100000000000000000000803f000080bf0000000000000000000080bf00000000000020c0000000bf000040400000d84100000000000000000000803f000080bf0000000000000000000080bf0000003f0000803f00000000000040400000d84100000000000000000000803f000080bf0000000000000000000080bf000000000000803f00000000000000bf0000d8410000803f000000000000000000000000000000000000803f000080bf0000e041000020c000000000000000bf000080bf0000803f000000000000000000000000000000000000803f000080bf00000000000020c000000000000040400000d8410000803f000000000000000000000000000000000000803f000080bf0000e0410000803f0000000000004040000080bf0000803f000000000000000000000000000000000000803f000080bf000000000000803f00000000000000bf000080bf0000000000000000000080bf0000803f0000000000000000000080bf0000003f000020c0000000bf000000bf000080bf0000000000000000000080bf0000803f0000000000000000000080bf00000000000020c00000000000004040000080bf0000000000000000000080bf0000803f0000000000000000000080bf0000003f0000803f000000bf00004040000080bf0000000000000000000080bf0000803f0000000000000000000080bf000000000000803f000000bf000000bf000080bf000080bf00000000000000000000000000000000000080bf000080bf0000e041000020c0000000bf000000bf0000d841000080bf00000000000000000000000000000000000080bf000080bf00000000000020c0000000bf00004040000080bf000080bf00000000000000000000000000000000000080bf000080bf0000e0410000803f000000bf000040400000d841000080bf00000000000000000000000000000000000080bf000080bf000000000000803f000000bf000040400000d841000000000000803f000000000000803f0000000000000000000080bf000000000000803f00000000000040400000d841000000000000803f000000000000803f0000000000000000000080bf0000003f0000803f000000bf00004040000080bf000000000000803f000000000000803f0000000000000000000080bf000000000000d8c10000000000004040000080bf000000000000803f000000000000803f0000000000000000000080bf0000003f0000d8c1000000bf000000bf000080bf00000000000080bf00000000000080bf0000000000000000000080bf0000003f0000d8c100000000000000bf000080bf00000000000080bf00000000000080bf0000000000000000000080bf000000000000d8c1000000bf000000bf0000d84100000000000080bf00000000000080bf0000000000000000000080bf0000003f0000803f00000000000000bf0000d84100000000000080bf00000000000080bf0000000000000000000080bf000000000000803f
+  m_CompressedMesh:
+    m_Vertices:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_UV:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Normals:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Tangents:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Weights:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_NormalSigns:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_TangentSigns:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_FloatColors:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_BoneIndices:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Triangles:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_UVInfo: 0
+  m_LocalAABB:
+    m_Center: {x: -0.25, y: 1.25, z: 13}
+    m_Extent: {x: 0.25, y: 1.75, z: 14}
+  m_MeshUsageFlags: 0
+  m_CookingOptions: 30
+  m_BakedConvexCollisionMesh: 
+  m_BakedTriangleCollisionMesh: 
+  'm_MeshMetrics[0]': 1
+  'm_MeshMetrics[1]': 1
+  m_MeshOptimizationFlags: 1
+  m_StreamData:
+    serializedVersion: 2
+    offset: 0
+    size: 0
+    path: 
+  m_MeshLodInfo:
+    serializedVersion: 2
+    m_LodSelectionCurve:
+      serializedVersion: 1
+      m_LodSlope: 0
+      m_LodBias: 0
+    m_NumLevels: 1
+    m_SubMeshes:
+    - serializedVersion: 2
+      m_Levels:
+      - serializedVersion: 1
+        m_IndexStart: 0
+        m_IndexCount: 0
+--- !u!43 &1968640638
+Mesh:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: pb_Mesh-36244
+  serializedVersion: 12
+  m_SubMeshes:
+  - serializedVersion: 2
+    firstByte: 0
+    indexCount: 36
+    topology: 0
+    baseVertex: 0
+    firstVertex: 0
+    vertexCount: 24
+    localAABB:
+      m_Center: {x: -35, y: 1.25, z: -0.25}
+      m_Extent: {x: 38, y: 1.75, z: 0.25}
+  m_Shapes:
+    vertices: []
+    shapes: []
+    channels: []
+    fullWeights: []
+  m_BindPose: []
+  m_BoneNameHashes: 
+  m_RootBoneNameHash: 0
+  m_BonesAABB: []
+  m_VariableBoneCountWeights:
+    m_Data: 
+  m_MeshCompression: 0
+  m_IsReadable: 1
+  m_KeepVertices: 1
+  m_KeepIndices: 1
+  m_IndexFormat: 0
+  m_IndexBuffer: 000001000200010003000200040005000600050007000600080009000a0009000b000a000c000d000e000d000f000e00100011001200110013001200140015001600150017001600
+  m_VertexData:
+    serializedVersion: 3
+    m_VertexCount: 24
+    m_Channels:
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 3
+    - stream: 0
+      offset: 12
+      format: 0
+      dimension: 3
+    - stream: 0
+      offset: 24
+      format: 0
+      dimension: 4
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 40
+      format: 0
+      dimension: 2
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    m_DataSize: 1152
+    _typelessdata: 000092c2000000bf0000000000000000000000000000803f000080bf0000000000000000000080bf00009842000020c000004040000000bf0000000000000000000000000000803f000080bf0000000000000000000080bf00000000000020c0000092c2000040400000000000000000000000000000803f000080bf0000000000000000000080bf000098420000803f00004040000040400000000000000000000000000000803f000080bf0000000000000000000080bf000000000000803f00004040000000bf000000000000803f000000000000000000000000000000000000803f000080bf0000003f000020c000004040000000bf000000bf0000803f000000000000000000000000000000000000803f000080bf00000000000020c00000404000004040000000000000803f000000000000000000000000000000000000803f000080bf0000003f0000803f0000404000004040000000bf0000803f000000000000000000000000000000000000803f000080bf000000000000803f00004040000000bf000000bf0000000000000000000080bf0000803f0000000000000000000080bf00009842000020c0000092c2000000bf000000bf0000000000000000000080bf0000803f0000000000000000000080bf00000000000020c00000404000004040000000bf0000000000000000000080bf0000803f0000000000000000000080bf000098420000803f000092c200004040000000bf0000000000000000000080bf0000803f0000000000000000000080bf000000000000803f000092c2000000bf000000bf000080bf00000000000000000000000000000000000080bf000080bf0000003f000020c0000092c2000000bf00000000000080bf00000000000000000000000000000000000080bf000080bf00000000000020c0000092c200004040000000bf000080bf00000000000000000000000000000000000080bf000080bf0000003f0000803f000092c20000404000000000000080bf00000000000000000000000000000000000080bf000080bf000000000000803f000092c20000404000000000000000000000803f000000000000803f0000000000000000000080bf000000000000803f000040400000404000000000000000000000803f000000000000803f0000000000000000000080bf000098420000803f000092c200004040000000bf000000000000803f000000000000803f0000000000000000000080bf000000000000003f0000404000004040000000bf000000000000803f000000000000803f0000000000000000000080bf000098420000003f000092c2000000bf000000bf00000000000080bf00000000000080bf0000000000000000000080bf000098420000003f00004040000000bf000000bf00000000000080bf00000000000080bf0000000000000000000080bf000000000000003f000092c2000000bf0000000000000000000080bf00000000000080bf0000000000000000000080bf000098420000803f00004040000000bf0000000000000000000080bf00000000000080bf0000000000000000000080bf000000000000803f
+  m_CompressedMesh:
+    m_Vertices:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_UV:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Normals:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Tangents:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Weights:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_NormalSigns:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_TangentSigns:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_FloatColors:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_BoneIndices:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Triangles:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_UVInfo: 0
+  m_LocalAABB:
+    m_Center: {x: -35, y: 1.25, z: -0.25}
+    m_Extent: {x: 38, y: 1.75, z: 0.25}
+  m_MeshUsageFlags: 0
+  m_CookingOptions: 30
+  m_BakedConvexCollisionMesh: 
+  m_BakedTriangleCollisionMesh: 
+  'm_MeshMetrics[0]': 1
+  'm_MeshMetrics[1]': 1
+  m_MeshOptimizationFlags: 1
+  m_StreamData:
+    serializedVersion: 2
+    offset: 0
+    size: 0
+    path: 
+  m_MeshLodInfo:
+    serializedVersion: 2
+    m_LodSelectionCurve:
+      serializedVersion: 1
+      m_LodSlope: 0
+      m_LodBias: 0
+    m_NumLevels: 1
+    m_SubMeshes:
+    - serializedVersion: 2
+      m_Levels:
+      - serializedVersion: 1
+        m_IndexStart: 0
+        m_IndexCount: 0
+--- !u!43 &1986047675
+Mesh:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: pb_Mesh-56116
+  serializedVersion: 12
+  m_SubMeshes:
+  - serializedVersion: 2
+    firstByte: 0
+    indexCount: 138
+    topology: 0
+    baseVertex: 0
+    firstVertex: 0
+    vertexCount: 64
+    localAABB:
+      m_Center: {x: -16.75, y: 1.25, z: -0.25}
+      m_Extent: {x: 17.75, y: 1.75, z: 0.25}
+  m_Shapes:
+    vertices: []
+    shapes: []
+    channels: []
+    fullWeights: []
+  m_BindPose: []
+  m_BoneNameHashes: 
+  m_RootBoneNameHash: 0
+  m_BonesAABB: []
+  m_VariableBoneCountWeights:
+    m_Data: 
+  m_MeshCompression: 0
+  m_IsReadable: 1
+  m_KeepVertices: 1
+  m_KeepIndices: 1
+  m_IndexFormat: 0
+  m_IndexBuffer: 000001000200030000000200040005000600040007000500080009000a000b0008000a000900000003000a00090003000c000d000e000c000f000d0006000f000c00060005000f001000110012001300100012001300120014001500130014001600170018001600190017001a0018001b001a00160018001c001d001e001f001c001e001f001e00200021001f0020002200230024002200250023002600240027002600220024001e002800290020001e0029002a002b002c0028002a002c0028002c002d00290028002d002e00220026002e002f002200300031002f0030003200310033002f002e00330030002f00340035003600340037003500380039003a0038003b0039003c003d003e003c003f003d00
+  m_VertexData:
+    serializedVersion: 3
+    m_VertexCount: 64
+    m_Channels:
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 3
+    - stream: 0
+      offset: 12
+      format: 0
+      dimension: 3
+    - stream: 0
+      offset: 24
+      format: 0
+      dimension: 4
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 40
+      format: 0
+      dimension: 2
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 48
+      format: 0
+      dimension: 4
+    - stream: 0
+      offset: 64
+      format: 0
+      dimension: 4
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    m_DataSize: 5120
+    _typelessdata: 000002c200004040000000bf000000000000803f000000000000803f0000000000000000000080bf000000400000003f000000000000000000000000000000000000000000000000000000000000000000000ac200004040000000bf000000000000803f000000000000803f0000000000000000000080bf000000000000003f000000000000000000000000000000000000000000000000000000000000000000000ac20000404000000000000000000000803f000000000000803f0000000000000000000080bf000000000000803f0000000000000000000000000000000000000000000000000000000000000000000002c20000404000000000000000000000803f000000000000803f0000000000000000000080bf000000400000803f000000000000000000000000000000000000000000000000000000000000000000000ac2000000bf0000000000000000000080bf00000000000080bf0000000000000000000080bf00000e420000803f00000000000000000000000000000000000000000000000000000000000000000000e8c1000000bf000000bf00000000000080bf00000000000080bf0000000000000000000080bf0000f0410000003f00000000000000000000000000000000000000000000000000000000000000000000e8c1000000bf0000000000000000000080bf00000000000080bf0000000000000000000080bf0000f0410000803f000000000000000000000000000000000000000000000000000000000000000000000ac2000000bf000000bf00000000000080bf00000000000080bf0000000000000000000080bf00000e420000003f00000000000000000000000000000000000000000000000000000000000000000000803f00004040000000bf000000000000803f000000000000803f0000000000000000000080bf00000e420000003f00000000000000000000000000000000000000000000000000000000000000000000ecc100004040000000bf000000000000803f000000000000803f0000000000000000000080bf0000a0400000003f00000000000000000000000000000000000000000000000000000000000000000000ecc10000404000000000000000000000803f000000000000803f0000000000000000000080bf0000a0400000803f00000000000000000000000000000000000000000000000000000000000000000000803f0000404000000000000000000000803f000000000000803f0000000000000000000080bf00000e420000803f00000000000000000000000000000000000000000000000000000000000000000000d0c1000000bf0000000000000000000080bf00000000000080bf0000000000000000000080bf0000d8410000803f00000000000000000000000000000000000000000000000000000000000000000000803f000000bf000000bf00000000000080bf00000000000080bf0000000000000000000080bf000000000000003f00000000000000000000000000000000000000000000000000000000000000000000803f000000bf0000000000000000000080bf00000000000080bf0000000000000000000080bf000000000000803f00000000000000000000000000000000000000000000000000000000000000000000d0c1000000bf000000bf00000000000080bf00000000000080bf0000000000000000000080bf0000d8410000003f00000000000000000000000000000000000000000000000000000000000000000000803f000000bf000000000000803f000000000000000000000000000000000000803f000080bf0000003f000020c000000000000000000000000000000000000000000000000000000000000000000000803f000000bf000000bf0000803f000000000000000000000000000000000000803f000080bf00000000000020c000000000000000000000000000000000000000000000000000000000000000000000803f0000a03f000000bf0000803f000000000000000000000000000000000000803f000080bf00000000000040bf00000000000000000000000000000000000000000000000000000000000000000000803f0000a03f000000000000803f000000000000000000000000000000000000803f000080bf0000003f000040bf00000000000000000000000000000000000000000000000000000000000000000000803f00004040000000bf0000803f000000000000000000000000000000000000803f000080bf000000000000803f00000000000000000000000000000000000000000000000000000000000000000000803f00004040000000000000803f000000000000000000000000000000000000803f000080bf0000003f0000803f000000000000000000000000000000000000000000000000000000000000000000000ac20000a03f000000bf000080bf00000000000000000000000000000000000080bf000080bf0000003f000040bf000000000000000000000000000000000000000000000000000000000000000000000ac2000000bf00000000000080bf00000000000000000000000000000000000080bf000080bf00000000000020c0000000000000000000000000000000000000000000000000000000000000000000000ac20000a03f00000000000080bf00000000000000000000000000000000000080bf000080bf00000000000040bf000000000000000000000000000000000000000000000000000000000000000000000ac2000000bf000000bf000080bf00000000000000000000000000000000000080bf000080bf0000003f000020c0000000000000000000000000000000000000000000000000000000000000000000000ac200004040000000bf000080bf00000000000000000000000000000000000080bf000080bf0000003f0000803f000000000000000000000000000000000000000000000000000000000000000000000ac20000404000000000000080bf00000000000000000000000000000000000080bf000080bf000000000000803f000000000000000000000000000000000000000000000000000000000000000000000ac2000000bf0000000000000000000000000000803f000080bf0000000000000000000080bf00000e42000020c000000000000000000000000000000000000000000000000000000000000000000000e8c1000000bf0000000000000000000000000000803f000080bf0000000000000000000080bf0000f041000020c000000000000000000000000000000000000000000000000000000000000000000000e8c1000020400000000000000000000000000000803f000080bf0000000000000000000080bf0000f0410000003f000000000000000000000000000000000000000000000000000000000000000000000ac20000a03f0000000000000000000000000000803f000080bf0000000000000000000080bf00000e42000040bf0000000000000000000000000000000000000000000000000000000000000000000002c2000040400000000000000000000000000000803f000080bf0000000000000000000080bf000006420000803f000000000000000000000000000000000000000000000000000000000000000000000ac2000040400000000000000000000000000000803f000080bf0000000000000000000080bf00000e420000803f00000000000000000000000000000000000000000000000000000000000000000000e8c100002040000000bf0000000000000000000080bf0000803f0000000000000000000080bf0000b0400000003f000000000000000000000000000000000000000000000000000000000000000000000ac2000000bf000000bf0000000000000000000080bf0000803f0000000000000000000080bf00000000000020c0000000000000000000000000000000000000000000000000000000000000000000000ac20000a03f000000bf0000000000000000000080bf0000803f0000000000000000000080bf00000000000040bf00000000000000000000000000000000000000000000000000000000000000000000e8c1000000bf000000bf0000000000000000000080bf0000803f0000000000000000000080bf0000b040000020c00000000000000000000000000000000000000000000000000000000000000000000002c200004040000000bf0000000000000000000080bf0000803f0000000000000000000080bf000000400000803f000000000000000000000000000000000000000000000000000000000000000000000ac200004040000000bf0000000000000000000080bf0000803f0000000000000000000080bf000000000000803f00000000000000000000000000000000000000000000000000000000000000000000d0c1000020400000000000000000000000000000803f000080bf0000000000000000000080bf0000d8410000003f00000000000000000000000000000000000000000000000000000000000000000000ecc1000040400000000000000000000000000000803f000080bf0000000000000000000080bf0000f4410000803f00000000000000000000000000000000000000000000000000000000000000000000d0c1000000bf0000000000000000000000000000803f000080bf0000000000000000000080bf0000d841000020c000000000000000000000000000000000000000000000000000000000000000000000803f000000bf0000000000000000000000000000803f000080bf0000000000000000000080bf00000000000020c000000000000000000000000000000000000000000000000000000000000000000000803f0000a03f0000000000000000000000000000803f000080bf0000000000000000000080bf00000000000040bf00000000000000000000000000000000000000000000000000000000000000000000803f000040400000000000000000000000000000803f000080bf0000000000000000000080bf000000000000803f00000000000000000000000000000000000000000000000000000000000000000000ecc100004040000000bf0000000000000000000080bf0000803f0000000000000000000080bf0000a0400000803f00000000000000000000000000000000000000000000000000000000000000000000d0c100002040000000bf0000000000000000000080bf0000803f0000000000000000000080bf000008410000003f00000000000000000000000000000000000000000000000000000000000000000000803f0000a03f000000bf0000000000000000000080bf0000803f0000000000000000000080bf00000e42000040bf00000000000000000000000000000000000000000000000000000000000000000000d0c1000000bf000000bf0000000000000000000080bf0000803f0000000000000000000080bf00000841000020c000000000000000000000000000000000000000000000000000000000000000000000803f000000bf000000bf0000000000000000000080bf0000803f0000000000000000000080bf00000e42000020c000000000000000000000000000000000000000000000000000000000000000000000803f00004040000000bf0000000000000000000080bf0000803f0000000000000000000080bf00000e420000803f00000000000000000000000000000000000000000000000000000000000000000000e8c1000000bf000000bf0000803f000000000000000000000000000000000000803f000080bf00000000000000c000000000000000000000000000000000000000000000000000000000000000000000e8c100002040000000000000803f000000000000000000000000000000000000803f000080bf0000003f0000803f00000000000000000000000000000000000000000000000000000000000000000000e8c1000000bf000000000000803f000000000000000000000000000000000000803f000080bf0000003f000000c000000000000000000000000000000000000000000000000000000000000000000000e8c100002040000000bf0000803f000000000000000000000000000000000000803f000080bf000000000000803f00000000000000000000000000000000000000000000000000000000000000000000d0c1000020400000000000000000000080bf00000000000080bf0000000000000000000080bf000000000000803f00000000000000000000000000000000000000000000000000000000000000000000e8c100002040000000bf00000000000080bf00000000000080bf0000000000000000000080bf000040400000003f00000000000000000000000000000000000000000000000000000000000000000000d0c100002040000000bf00000000000080bf00000000000080bf0000000000000000000080bf000000000000003f00000000000000000000000000000000000000000000000000000000000000000000e8c1000020400000000000000000000080bf00000000000080bf0000000000000000000080bf000040400000803f00000000000000000000000000000000000000000000000000000000000000000000d0c1000000bf00000000000080bf00000000000000000000000000000000000080bf000080bf00000000000000c000000000000000000000000000000000000000000000000000000000000000000000d0c100002040000000bf000080bf00000000000000000000000000000000000080bf000080bf0000003f0000803f00000000000000000000000000000000000000000000000000000000000000000000d0c1000000bf000000bf000080bf00000000000000000000000000000000000080bf000080bf0000003f000000c000000000000000000000000000000000000000000000000000000000000000000000d0c10000204000000000000080bf00000000000000000000000000000000000080bf000080bf000000000000803f0000000000000000000000000000000000000000000000000000000000000000
+  m_CompressedMesh:
+    m_Vertices:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_UV:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Normals:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Tangents:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Weights:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_NormalSigns:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_TangentSigns:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_FloatColors:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_BoneIndices:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Triangles:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_UVInfo: 0
+  m_LocalAABB:
+    m_Center: {x: -16.75, y: 1.25, z: -0.25}
+    m_Extent: {x: 17.75, y: 1.75, z: 0.25}
+  m_MeshUsageFlags: 0
+  m_CookingOptions: 30
+  m_BakedConvexCollisionMesh: 
+  m_BakedTriangleCollisionMesh: 
+  'm_MeshMetrics[0]': 1
+  'm_MeshMetrics[1]': 1
+  m_MeshOptimizationFlags: 1
+  m_StreamData:
+    serializedVersion: 2
+    offset: 0
+    size: 0
+    path: 
+  m_MeshLodInfo:
+    serializedVersion: 2
+    m_LodSelectionCurve:
+      serializedVersion: 1
+      m_LodSlope: 0
+      m_LodBias: 0
+    m_NumLevels: 1
+    m_SubMeshes:
+    - serializedVersion: 2
+      m_Levels:
+      - serializedVersion: 1
+        m_IndexStart: 0
+        m_IndexCount: 0
+--- !u!43 &2112915595
+Mesh:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: pb_Mesh-76280
+  serializedVersion: 12
+  m_SubMeshes:
+  - serializedVersion: 2
+    firstByte: 0
+    indexCount: 36
+    topology: 0
+    baseVertex: 0
+    firstVertex: 0
+    vertexCount: 24
+    localAABB:
+      m_Center: {x: -74.5, y: 1.25, z: 0}
+      m_Extent: {x: 75, y: 1.75, z: 0.25}
+  m_Shapes:
+    vertices: []
+    shapes: []
+    channels: []
+    fullWeights: []
+  m_BindPose: []
+  m_BoneNameHashes: 
+  m_RootBoneNameHash: 0
+  m_BonesAABB: []
+  m_VariableBoneCountWeights:
+    m_Data: 
+  m_MeshCompression: 0
+  m_IsReadable: 1
+  m_KeepVertices: 1
+  m_KeepIndices: 1
+  m_IndexFormat: 0
+  m_IndexBuffer: 000001000200010003000200040005000600050007000600080009000a0009000b000a000c000d000e000d000f000e00100011001200110013001200140015001600150017001600
+  m_VertexData:
+    serializedVersion: 3
+    m_VertexCount: 24
+    m_Channels:
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 3
+    - stream: 0
+      offset: 12
+      format: 0
+      dimension: 3
+    - stream: 0
+      offset: 24
+      format: 0
+      dimension: 4
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 40
+      format: 0
+      dimension: 2
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    m_DataSize: 1152
+    _typelessdata: 008015c3000000bf0000803e00000000000000000000803f000080bf0000000000000000000080bf00001643000020c00000003f000000bf0000803e00000000000000000000803f000080bf0000000000000000000080bf00000000000020c0008015c3000040400000803e00000000000000000000803f000080bf0000000000000000000080bf000016430000803f0000003f000040400000803e00000000000000000000803f000080bf0000000000000000000080bf000000000000803f0000003f000000bf0000803e0000803f000000000000000000000000000000000000803f000080bf0000003f000020c00000003f000000bf000080be0000803f000000000000000000000000000000000000803f000080bf00000000000020c00000003f000040400000803e0000803f000000000000000000000000000000000000803f000080bf0000003f0000803f0000003f00004040000080be0000803f000000000000000000000000000000000000803f000080bf000000000000803f0000003f000000bf000080be0000000000000000000080bf0000803f0000000000000000000080bf00001643000020c0008015c3000000bf000080be0000000000000000000080bf0000803f0000000000000000000080bf00000000000020c00000003f00004040000080be0000000000000000000080bf0000803f0000000000000000000080bf000016430000803f008015c300004040000080be0000000000000000000080bf0000803f0000000000000000000080bf000000000000803f008015c3000000bf000080be000080bf00000000000000000000000000000000000080bf000080bf0000003f000020c0008015c3000000bf0000803e000080bf00000000000000000000000000000000000080bf000080bf00000000000020c0008015c300004040000080be000080bf00000000000000000000000000000000000080bf000080bf0000003f0000803f008015c3000040400000803e000080bf00000000000000000000000000000000000080bf000080bf000000000000803f008015c3000040400000803e000000000000803f000000000000803f0000000000000000000080bf000000000000803f0000003f000040400000803e000000000000803f000000000000803f0000000000000000000080bf000016430000803f008015c300004040000080be000000000000803f000000000000803f0000000000000000000080bf000000000000003f0000003f00004040000080be000000000000803f000000000000803f0000000000000000000080bf000016430000003f008015c3000000bf000080be00000000000080bf00000000000080bf0000000000000000000080bf000016430000003f0000003f000000bf000080be00000000000080bf00000000000080bf0000000000000000000080bf000000000000003f008015c3000000bf0000803e00000000000080bf00000000000080bf0000000000000000000080bf000016430000803f0000003f000000bf0000803e00000000000080bf00000000000080bf0000000000000000000080bf000000000000803f
+  m_CompressedMesh:
+    m_Vertices:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_UV:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Normals:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Tangents:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Weights:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_NormalSigns:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_TangentSigns:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_FloatColors:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_BoneIndices:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Triangles:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_UVInfo: 0
+  m_LocalAABB:
+    m_Center: {x: -74.5, y: 1.25, z: 0}
+    m_Extent: {x: 75, y: 1.75, z: 0.25}
+  m_MeshUsageFlags: 0
+  m_CookingOptions: 30
+  m_BakedConvexCollisionMesh: 
+  m_BakedTriangleCollisionMesh: 
+  'm_MeshMetrics[0]': 1
+  'm_MeshMetrics[1]': 1
+  m_MeshOptimizationFlags: 1
+  m_StreamData:
+    serializedVersion: 2
+    offset: 0
+    size: 0
+    path: 
+  m_MeshLodInfo:
+    serializedVersion: 2
+    m_LodSelectionCurve:
+      serializedVersion: 1
+      m_LodSlope: 0
+      m_LodBias: 0
+    m_NumLevels: 1
+    m_SubMeshes:
+    - serializedVersion: 2
+      m_Levels:
+      - serializedVersion: 1
+        m_IndexStart: 0
+        m_IndexCount: 0
+--- !u!1001 &5249490703889318407
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 4171676233898298, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 1257695265}
+    - target: {fileID: 4171676233898298, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+      propertyPath: m_VersionIndex
+      value: 3296
+      objectReference: {fileID: 0}
+    - target: {fileID: 277033488064684283, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 97871295}
+    - target: {fileID: 319003042803916304, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 795579827}
+    - target: {fileID: 319003042803916304, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+      propertyPath: m_VersionIndex
+      value: 1315
+      objectReference: {fileID: 0}
+    - target: {fileID: 552175895458060915, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 127582529}
+    - target: {fileID: 552175895458060915, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+      propertyPath: m_VersionIndex
+      value: 2950
+      objectReference: {fileID: 0}
+    - target: {fileID: 623710018731168607, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 783826941}
+    - target: {fileID: 623710018731168607, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+      propertyPath: m_VersionIndex
+      value: 5381
+      objectReference: {fileID: 0}
+    - target: {fileID: 663673628239498980, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 783826941}
+    - target: {fileID: 781320282044595096, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 127582529}
+    - target: {fileID: 855120566342424426, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 1968640638}
+    - target: {fileID: 948236097162308038, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 144528556}
+    - target: {fileID: 948236097162308038, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+      propertyPath: m_VersionIndex
+      value: 1501
+      objectReference: {fileID: 0}
+    - target: {fileID: 1044632286385388318, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 783826941}
+    - target: {fileID: 1225805595602842988, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 2112915595}
+    - target: {fileID: 1225805595602842988, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+      propertyPath: m_VersionIndex
+      value: 2134
+      objectReference: {fileID: 0}
+    - target: {fileID: 1268757931628777841, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 1150609836}
+    - target: {fileID: 1296829315505016702, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 1215236964}
+    - target: {fileID: 1615933157495411605, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 49
+      objectReference: {fileID: 0}
+    - target: {fileID: 1615933157495411605, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1615933157495411605, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 199.75
+      objectReference: {fileID: 0}
+    - target: {fileID: 1615933157495411605, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1615933157495411605, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1615933157495411605, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1615933157495411605, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1615933157495411605, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1615933157495411605, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1615933157495411605, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1763644315135730000, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+      propertyPath: m_Name
+      value: Prologue_Level
+      objectReference: {fileID: 0}
+    - target: {fileID: 1773093267999932046, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 965776050}
+    - target: {fileID: 1810151168738431585, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 1257695265}
+    - target: {fileID: 2017292974460206234, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 1986047675}
+    - target: {fileID: 2017292974460206234, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+      propertyPath: m_VersionIndex
+      value: 6697
+      objectReference: {fileID: 0}
+    - target: {fileID: 2101019425947242697, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 127582529}
+    - target: {fileID: 2467886511091092652, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 1750195208}
+    - target: {fileID: 3091160216668070935, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 1257695265}
+    - target: {fileID: 3222728663876774694, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 1147186181}
+    - target: {fileID: 3535865227803956362, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 97871295}
+    - target: {fileID: 3747129090927633571, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 1688240535}
+    - target: {fileID: 3747129090927633571, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+      propertyPath: m_VersionIndex
+      value: 5334
+      objectReference: {fileID: 0}
+    - target: {fileID: 3863183187458235506, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 1150609836}
+    - target: {fileID: 4004149438895214910, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 1215236964}
+    - target: {fileID: 4004149438895214910, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+      propertyPath: m_VersionIndex
+      value: 7786
+      objectReference: {fileID: 0}
+    - target: {fileID: 4147317893761995048, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 2112915595}
+    - target: {fileID: 4160811967795549576, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 965776050}
+    - target: {fileID: 4160811967795549576, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+      propertyPath: m_VersionIndex
+      value: 3803
+      objectReference: {fileID: 0}
+    - target: {fileID: 4565659932857227406, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 1750195208}
+    - target: {fileID: 4688356233576706913, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 144528556}
+    - target: {fileID: 4925665169831453882, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 1029278300}
+    - target: {fileID: 5436943622411515894, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 1968640638}
+    - target: {fileID: 5769189643331086994, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 1215236964}
+    - target: {fileID: 5851463864605331559, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 1150609836}
+    - target: {fileID: 5851463864605331559, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+      propertyPath: m_VersionIndex
+      value: 5821
+      objectReference: {fileID: 0}
+    - target: {fileID: 5852084462137285556, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 1750195208}
+    - target: {fileID: 5852084462137285556, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+      propertyPath: m_VersionIndex
+      value: 2764
+      objectReference: {fileID: 0}
+    - target: {fileID: 5868093538145849755, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 1147186181}
+    - target: {fileID: 5904775107717451271, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 1986047675}
+    - target: {fileID: 6927924151599891145, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 1688240535}
+    - target: {fileID: 7294249520959183664, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 1029278300}
+    - target: {fileID: 7314094501628815474, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 1147186181}
+    - target: {fileID: 7314094501628815474, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+      propertyPath: m_VersionIndex
+      value: 1826
+      objectReference: {fileID: 0}
+    - target: {fileID: 7374948814294627187, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 795579827}
+    - target: {fileID: 7606285041879487389, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 1688240535}
+    - target: {fileID: 7657958445740130613, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 97871295}
+    - target: {fileID: 7657958445740130613, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+      propertyPath: m_VersionIndex
+      value: 1613
+      objectReference: {fileID: 0}
+    - target: {fileID: 8179914063626293179, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 795579827}
+    - target: {fileID: 8296945236756919576, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 1986047675}
+    - target: {fileID: 8607088439573324629, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 2112915595}
+    - target: {fileID: 8834837170402450521, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 1029278300}
+    - target: {fileID: 8834837170402450521, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+      propertyPath: m_VersionIndex
+      value: 2585
+      objectReference: {fileID: 0}
+    - target: {fileID: 8894847571991422723, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 144528556}
+    - target: {fileID: 8927585404336910911, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 965776050}
+    - target: {fileID: 9160051255032077369, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 1968640638}
+    - target: {fileID: 9160051255032077369, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+      propertyPath: m_VersionIndex
+      value: 2904
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 51274b6217e3a494dad529de840e4974, type: 3}
+--- !u!1660057539 &9223372036854775807
+SceneRoots:
+  m_ObjectHideFlags: 0
+  m_Roots:
+  - {fileID: 23796150}
+  - {fileID: 1289889461}
+  - {fileID: 5249490703889318407}

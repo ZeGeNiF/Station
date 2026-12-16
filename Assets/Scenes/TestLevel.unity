@@ -2108,7 +2108,7 @@ GameObject:
   - component: {fileID: 1135984966}
   - component: {fileID: 1135984967}
   m_Layer: 0
-  m_Name: CyberSoldier
+  m_Name: Player
   m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

@@ -97,6 +97,20 @@ public class PlayerHealth : MonoBehaviour
         }
     }
 
+    // Состояние корпуса от 0 до 1: среднее по всем частям тела,
+    // но не выше торса, потому что от него зависит жизнь.
+    public float HealthPercent
+    {
+        get
+        {
+            float average = (headHealth + torsoHealth +
+                leftArmHealth + rightArmHealth +
+                leftLegHealth + rightLegHealth) / 6f;
+
+            return Mathf.Min(average, torsoHealth) / 100f;
+        }
+    }
+
     public bool HasDamage =>
         headHealth < 100f ||
         torsoHealth < 100f ||

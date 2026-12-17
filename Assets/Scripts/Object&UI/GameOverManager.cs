@@ -42,6 +42,9 @@ public class GameOverManager : MonoBehaviour
 
         gameEnded = true;
 
+        if (mainMenuController != null)
+            mainMenuController.BlockPause();
+
         if (gameplayHUD != null)
             gameplayHUD.SetActive(false);
 

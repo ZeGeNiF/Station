@@ -8,6 +8,19 @@ public class ZombieAttack : MonoBehaviour
     [SerializeField] private Transform attackPoint;
     [SerializeField] private Transform player;
 
+    private void Start()
+    {
+        // Если игрок не назначен вручную, находим его по тегу.
+        if (player == null)
+        {
+            GameObject playerObject =
+                GameObject.FindGameObjectWithTag("Player");
+
+            if (playerObject != null)
+                player = playerObject.transform;
+        }
+    }
+
     public void DealDamage()
     {
         if (attackPoint == null)
@@ -15,6 +28,9 @@ public class ZombieAttack : MonoBehaviour
             Debug.LogWarning("Не назначен Attack Point у зомби.", this);
             return;
         }
+
+        if (player == null)
+            return;
 
         Vector3 directionToPlayer =
             (player.position - transform.position).normalized;

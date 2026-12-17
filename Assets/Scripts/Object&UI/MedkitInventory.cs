@@ -15,6 +15,8 @@ public class MedkitInventory : MonoBehaviour
     [SerializeField] private PlayerHealth playerHealth;
     [SerializeField] private Key healKey = Key.H;
 
+    public bool IsFull => medkits >= maxMedkits;
+
     private void Start()
     {
         medkits = Mathf.Clamp(medkits, 0, maxMedkits);

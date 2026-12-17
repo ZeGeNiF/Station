@@ -16,6 +16,10 @@ public class MainMenuController : MonoBehaviour
     [Header("Настройки")]
     [SerializeField] private TMP_Dropdown resolutionDropdown;
 
+    [Header("Сцены (пусто — меню и игра в одной сцене)")]
+    [SerializeField] private string gameSceneName;
+    [SerializeField] private string menuSceneName;
+
     private readonly List<Resolution> availableResolutions = new List<Resolution>();
 
     private bool isPaused = false;
@@ -39,7 +43,8 @@ public class MainMenuController : MonoBehaviour
         if (pausePanel != null)
             pausePanel.SetActive(false);
 
-        if (startImmediately)
+        // В сцене уровня нет главного меню: игра начинается сразу.
+        if (startImmediately || !string.IsNullOrEmpty(menuSceneName))
         {
             startImmediately = false;
             BeginGame();
@@ -82,6 +87,13 @@ public class MainMenuController : MonoBehaviour
 
     public void NewGame()
     {
+        if (!string.IsNullOrEmpty(gameSceneName))
+        {
+            Time.timeScale = 1f;
+            SceneManager.LoadScene(gameSceneName);
+            return;
+        }
+
         RestartFromGameOver();
     }
 
@@ -180,6 +192,12 @@ public class MainMenuController : MonoBehaviour
         Time.timeScale = 0f;
     }
 
+    // Экран поражения или финала открыт: Esc больше не работает.
+    public void BlockPause()
+    {
+        gameStarted = false;
+    }
+
     // Пауза.
     public void TogglePause()
     {
@@ -210,6 +228,12 @@ public class MainMenuController : MonoBehaviour
     // Возврат в главное меню без загрузки другой сцены.
     public void ReturnToMainMenu()
     {
+        if (!string.IsNullOrEmpty(menuSceneName))
+        {
+            SceneManager.LoadScene(menuSceneName);
+            return;
+        }
+
         gameStarted = false;
         isPaused = false;
         settingsSource = SettingsSource.MainMenu;

@@ -1,0 +1,159 @@
+using UnityEngine;
+using UnityEngine.AI;
+
+// Враг, привязанный к своей комнате:
+// игрок вошёл — враг сразу идёт к нему,
+// игрок вышел — враг забывает о нём и возвращается на место.
+public class RoomEnemy : MonoBehaviour
+{
+    private enum State
+    {
+        Idle,
+        Chase,
+        Return
+    }
+
+    [Header("Комната")]
+    [SerializeField] private EnemyRoom room;
+
+    [Header("Атака")]
+    [SerializeField] private float attackDistance = 0.9f;
+    [SerializeField] private float attackCooldown = 1.5f;
+    [SerializeField] private float turnSpeed = 360f;
+
+    [Header("Анимация")]
+    [SerializeField] private float animationSpeed = 1f;
+
+    private NavMeshAgent agent;
+    private Animator animator;
+    private ZombieHealth health;
+    private PlayerHealth playerHealth;
+
+    private State currentState = State.Idle;
+    private Vector3 homePosition;
+    private Quaternion homeRotation;
+    private float nextAttackTime = 0f;
+
+    private void Awake()
+    {
+        agent = GetComponent<NavMeshAgent>();
+        animator = GetComponentInChildren<Animator>();
+        health = GetComponent<ZombieHealth>();
+
+        // Комнату можно не назначать вручную,
+        // если враг лежит внутри её объекта.
+        if (room == null)
+            room = GetComponentInParent<EnemyRoom>();
+
+        if (animator != null)
+            animator.speed = animationSpeed;
+
+        homePosition = transform.position;
+        homeRotation = transform.rotation;
+    }
+
+    private void Start()
+    {
+        if (room == null)
+            Debug.LogWarning("У врага не назначена комната.", this);
+    }
+
+    private void Update()
+    {
+        if (health != null && (health.IsDead || health.IsKnockedBack))
+            return;
+
+        if (agent == null || !agent.enabled || !agent.isOnNavMesh)
+            return;
+
+        UpdateState();
+
+        switch (currentState)
+        {
+            case State.Idle:
+                Idle();
+                break;
+
+            case State.Chase:
+                Chase();
+                break;
+
+            case State.Return:
+                Return();
+                break;
+        }
+
+        if (animator != null)
+            animator.SetFloat("Speed", agent.velocity.magnitude);
+    }
+
+    private void UpdateState()
+    {
+        if (CanSeePlayer())
+            currentState = State.Chase;
+        else if (currentState == State.Chase)
+            currentState = State.Return;
+    }
+
+    private bool CanSeePlayer()
+    {
+        if (room == null || !room.PlayerInside)
+            return false;
+
+        if (playerHealth == null)
+            playerHealth = room.Player.GetComponent<PlayerHealth>();
+
+        return playerHealth == null || !playerHealth.IsDead;
+    }
+
+    private void Idle()
+    {
+        agent.isStopped = true;
+
+        transform.rotation = Quaternion.RotateTowards(
+            transform.rotation, homeRotation, turnSpeed * Time.deltaTime);
+    }
+
+    private void Chase()
+    {
+        Vector3 toPlayer = room.Player.position - transform.position;
+        toPlayer.y = 0f;
+
+        if (toPlayer.magnitude > attackDistance)
+        {
+            agent.isStopped = false;
+            agent.stoppingDistance = attackDistance * 0.8f;
+            agent.SetDestination(room.Player.position);
+            return;
+        }
+
+        agent.isStopped = true;
+
+        // Агент стоит, поэтому поворачиваемся к игроку сами.
+        if (toPlayer.sqrMagnitude > 0.001f)
+        {
+            transform.rotation = Quaternion.RotateTowards(
+                transform.rotation,
+                Quaternion.LookRotation(toPlayer),
+                turnSpeed * Time.deltaTime);
+        }
+
+        if (Time.time >= nextAttackTime)
+        {
+            nextAttackTime = Time.time + attackCooldown;
+
+            if (animator != null)
+                animator.SetTrigger("Attack");
+        }
+    }
+
+    private void Return()
+    {
+        agent.isStopped = false;
+        agent.stoppingDistance = 0.1f;
+        agent.SetDestination(homePosition);
+
+        if (!agent.pathPending && agent.remainingDistance <= 0.2f)
+            currentState = State.Idle;
+    }
+}

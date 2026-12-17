@@ -21,8 +21,14 @@ public class RoomEnemy : MonoBehaviour
     [SerializeField] private float attackCooldown = 1.5f;
     [SerializeField] private float turnSpeed = 360f;
 
+    [Header("Движение")]
+    [Tooltip("Как часто враг заново ищет путь, в секундах.")]
+    [SerializeField] private float pathInterval = 0.2f;
+
     [Header("Анимация")]
     [SerializeField] private float animationSpeed = 1f;
+
+    private static readonly int SpeedParameter = Animator.StringToHash("Speed");
 
     private NavMeshAgent agent;
     private Animator animator;
@@ -34,6 +40,7 @@ public class RoomEnemy : MonoBehaviour
     private Vector3 homePosition;
     private Quaternion homeRotation;
     private float nextAttackTime = 0f;
+    private float nextPathTime = 0f;
 
     // Враг жив и идёт к игроку или дерётся с ним.
     public bool IsChasing =>
@@ -90,7 +97,7 @@ public class RoomEnemy : MonoBehaviour
         }
 
         if (animator != null)
-            animator.SetFloat("Speed", agent.velocity.magnitude);
+            animator.SetFloat(SpeedParameter, agent.velocity.magnitude);
     }
 
     private void UpdateState()
@@ -100,10 +107,32 @@ public class RoomEnemy : MonoBehaviour
             if (currentState != State.Chase && voice != null)
                 voice.Notice();
 
-            currentState = State.Chase;
+            SetState(State.Chase);
         }
         else if (currentState == State.Chase)
-            currentState = State.Return;
+            SetState(State.Return);
+    }
+
+    private void SetState(State state)
+    {
+        if (currentState == state)
+            return;
+
+        currentState = state;
+        nextPathTime = 0f;
+    }
+
+    // Новый путь нужен не в каждом кадре. Случайная добавка не даёт
+    // всем врагам искать его одновременно.
+    private void MoveTo(Vector3 point)
+    {
+        bool noPath = !agent.hasPath && !agent.pathPending;
+
+        if (!noPath && Time.time < nextPathTime)
+            return;
+
+        nextPathTime = Time.time + pathInterval * Random.Range(0.8f, 1.2f);
+        agent.SetDestination(point);
     }
 
     private bool CanSeePlayer()
@@ -134,7 +163,7 @@ public class RoomEnemy : MonoBehaviour
         {
             agent.isStopped = false;
             agent.stoppingDistance = attackDistance * 0.8f;
-            agent.SetDestination(room.Player.position);
+            MoveTo(room.Player.position);
             return;
         }
 
@@ -165,7 +194,7 @@ public class RoomEnemy : MonoBehaviour
     {
         agent.isStopped = false;
         agent.stoppingDistance = 0.1f;
-        agent.SetDestination(homePosition);
+        MoveTo(homePosition);
 
         if (!agent.pathPending && agent.remainingDistance <= 0.2f)
             currentState = State.Idle;

@@ -3,6 +3,7 @@ using UnityEngine.Rendering;
 
 // Плавно показывает и прячет объект целиком, со всеми его частями.
 // Тень объекта остаётся на месте, даже когда он стал прозрачным.
+// Update работает только во время перехода, потом компонент засыпает.
 public class FadeObject : MonoBehaviour
 {
     [Tooltip("Насколько видна стена, за которой находится комната игрока.")]
@@ -52,12 +53,14 @@ public class FadeObject : MonoBehaviour
             fadedMaterials[i] = FadeMaterials.Get(renderers[i].sharedMaterial, isWall);
             shadowModes[i] = renderers[i].shadowCastingMode;
         }
+
+        enabled = false;
     }
 
     // Комната объекта видна или скрыта.
     public void SetVisible(bool value, bool instantly = false)
     {
-        visible = value;
+        Change(ref visible, value);
 
         if (instantly)
         {
@@ -69,7 +72,7 @@ public class FadeObject : MonoBehaviour
     // Стена стоит между камерой и комнатой игрока.
     public void SetSeeThrough(bool value, bool instantly = false)
     {
-        seeThrough = value;
+        Change(ref seeThrough, value);
 
         if (instantly)
         {
@@ -81,24 +84,43 @@ public class FadeObject : MonoBehaviour
     // Предмет закрывает самого игрока.
     public void SetBlocking(bool value)
     {
-        blocking = value;
+        Change(ref blocking, value);
+    }
+
+    // Будит компонент, только если состояние действительно изменилось.
+    private void Change(ref bool state, bool value)
+    {
+        if (state == value)
+            return;
+
+        state = value;
+        enabled = true;
     }
 
     private void Update()
     {
         float step = Time.deltaTime / RoomVisibility.FadeTime;
 
-        visibleProgress = Mathf.MoveTowards(
-            visibleProgress, visible ? 1f : 0f, step);
-        throughProgress = Mathf.MoveTowards(
-            throughProgress, seeThrough ? 1f : 0f, step);
-        blockingProgress = Mathf.MoveTowards(
-            blockingProgress, blocking ? 1f : 0f, step);
+        bool finished = Move(ref visibleProgress, visible, step) &
+                        Move(ref throughProgress, seeThrough, step) &
+                        Move(ref blockingProgress, blocking, step);
 
         float alpha = GetAlpha();
 
         if (!Mathf.Approximately(alpha, appliedAlpha))
             Apply(alpha);
+
+        if (finished)
+            enabled = false;
+    }
+
+    // Двигает переход к цели и сообщает, дошёл ли он до конца.
+    private static bool Move(ref float progress, bool state, float step)
+    {
+        float goal = state ? 1f : 0f;
+        progress = Mathf.MoveTowards(progress, goal, step);
+
+        return progress == goal;
     }
 
     private float GetAlpha()

@@ -28,17 +28,23 @@ public class RoomEnemy : MonoBehaviour
     private Animator animator;
     private ZombieHealth health;
     private PlayerHealth playerHealth;
+    private EnemyVoice voice;
 
     private State currentState = State.Idle;
     private Vector3 homePosition;
     private Quaternion homeRotation;
     private float nextAttackTime = 0f;
 
+    // Враг жив и идёт к игроку или дерётся с ним.
+    public bool IsChasing =>
+        currentState == State.Chase && (health == null || !health.IsDead);
+
     private void Awake()
     {
         agent = GetComponent<NavMeshAgent>();
         animator = GetComponentInChildren<Animator>();
         health = GetComponent<ZombieHealth>();
+        voice = GetComponent<EnemyVoice>();
 
         // Комнату можно не назначать вручную,
         // если враг лежит внутри её объекта.
@@ -90,7 +96,12 @@ public class RoomEnemy : MonoBehaviour
     private void UpdateState()
     {
         if (CanSeePlayer())
+        {
+            if (currentState != State.Chase && voice != null)
+                voice.Notice();
+
             currentState = State.Chase;
+        }
         else if (currentState == State.Chase)
             currentState = State.Return;
     }
@@ -144,6 +155,9 @@ public class RoomEnemy : MonoBehaviour
 
             if (animator != null)
                 animator.SetTrigger("Attack");
+
+            if (voice != null)
+                voice.Attack();
         }
     }
 

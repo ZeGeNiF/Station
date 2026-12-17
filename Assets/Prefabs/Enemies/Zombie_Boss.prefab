@@ -1353,6 +1353,7 @@ GameObject:
   - component: {fileID: 6976142854356974333}
   - component: {fileID: 1290050873038542247}
   - component: {fileID: 3991651476421727912}
+  - component: {fileID: 1959295134595099252}
   m_Layer: 0
   m_Name: Zombie_Boss
   m_TagString: Untagged
@@ -1568,6 +1569,19 @@ MonoBehaviour:
   blockingAlpha: 0.3
   fadeWhenBlocking: 0
   keepShadow: 0
+--- !u!114 &1959295134595099252
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5316874975929104162}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53b99c442c7de104cbbca12bbeb01852, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyVoice
+  pitch: 0.65
 --- !u!1 &5380667841787189771
 GameObject:
   m_ObjectHideFlags: 0

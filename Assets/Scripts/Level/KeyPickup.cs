@@ -17,6 +17,7 @@ public class KeyPickup : MonoBehaviour
 
         playerKeys.AddKey(key);
         LevelMessages.Show("Найдена " + PlayerKeys.GetName(key));
+        GameSounds.Play(SoundType.KeyPickup);
         Destroy(gameObject);
     }
 }

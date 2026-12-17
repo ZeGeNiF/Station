@@ -56,6 +56,9 @@ public class RoomEncounter : MonoBehaviour
         foreach (Door door in doorsToSeal)
             door.Seal(true);
 
+        if (doorsToSeal.Length > 0)
+            GameSounds.Play(SoundType.Alarm);
+
         LevelMessages.Show(startMessage);
     }
 

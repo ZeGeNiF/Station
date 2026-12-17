@@ -41,6 +41,7 @@ public class GameOverManager : MonoBehaviour
             return;
 
         gameEnded = true;
+        GameSounds.Play(SoundType.GameOver);
 
         if (mainMenuController != null)
             mainMenuController.BlockPause();

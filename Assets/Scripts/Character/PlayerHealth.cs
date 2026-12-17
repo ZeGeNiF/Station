@@ -74,6 +74,7 @@ public class PlayerHealth : MonoBehaviour
         }
 
         UpdatePartColor(partName);
+        GameSounds.Play(SoundType.PlayerHurt);
 
         Debug.Log(
             "Попадание: " + partName +

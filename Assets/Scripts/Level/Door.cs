@@ -30,6 +30,7 @@ public class Door : MonoBehaviour
     private Vector3 closedPosition;
     private bool keyUsed;
     private bool isSealed;
+    private bool wasOpen;
     private PlayerKeys playerNearby;
 
     public bool IsLocked =>
@@ -59,6 +60,12 @@ public class Door : MonoBehaviour
     {
         bool open = playerNearby != null && !IsLocked;
 
+        if (open != wasOpen)
+        {
+            wasOpen = open;
+            PlaySound(open ? SoundType.DoorOpen : SoundType.DoorClose);
+        }
+
         panel.localPosition = Vector3.MoveTowards(
             panel.localPosition,
             open ? closedPosition + openOffset : closedPosition,
@@ -77,6 +84,7 @@ public class Door : MonoBehaviour
     {
         lockedByEvent = false;
         UpdateIndicators();
+        GameSounds.Play(SoundType.DoorUnlocked);
     }
 
     private void OnTriggerEnter(Collider other)
@@ -92,6 +100,7 @@ public class Door : MonoBehaviour
         if (isSealed || lockedByEvent)
         {
             LevelMessages.Show(lockedMessage);
+            PlaySound(SoundType.DoorLocked);
             return;
         }
 
@@ -101,10 +110,12 @@ public class Door : MonoBehaviour
             playerNearby.UseKey(requiredKey);
             UpdateIndicators();
             LevelMessages.Show("Дверь открыта, ключ-карта использована");
+            PlaySound(SoundType.DoorUnlocked);
         }
         else
         {
             LevelMessages.Show("Нужна " + PlayerKeys.GetName(requiredKey));
+            PlaySound(SoundType.DoorLocked);
         }
     }
 
@@ -112,6 +123,11 @@ public class Door : MonoBehaviour
     {
         if (other.CompareTag("Player"))
             playerNearby = null;
+    }
+
+    private void PlaySound(SoundType type)
+    {
+        GameSounds.PlayAt(type, transform.position + Vector3.up);
     }
 
     private void UpdateIndicators()

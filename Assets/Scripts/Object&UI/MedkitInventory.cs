@@ -70,6 +70,8 @@ public class MedkitInventory : MonoBehaviour
             return;
         }
 
+        GameSounds.Play(SoundType.Repair);
+
         medkits--;
         UpdateUI();
 

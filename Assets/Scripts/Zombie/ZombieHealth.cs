@@ -51,6 +51,9 @@ public class ZombieHealth : MonoBehaviour
             $"Зомби получил {damage} урона. HP: {currentHealth}/{maxHealth}"
         );
 
+        GameSounds.PlayAt(
+            SoundType.EnemyHit, transform.position + Vector3.up);
+
         if (currentHealth <= 0f)
             Die();
     }
@@ -163,6 +166,9 @@ public class ZombieHealth : MonoBehaviour
 
         IsDead = true;
         IsKnockedBack = false;
+
+        if (TryGetComponent(out EnemyVoice voice))
+            voice.Death();
 
         if (knockbackCoroutine != null)
         {

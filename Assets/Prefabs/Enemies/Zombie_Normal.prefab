@@ -1066,6 +1066,7 @@ GameObject:
   - component: {fileID: 1679970237153183116}
   - component: {fileID: 6136906934417838266}
   - component: {fileID: 1610971960403953510}
+  - component: {fileID: 339327715706460858}
   m_Layer: 0
   m_Name: Zombie_Normal
   m_TagString: Untagged
@@ -1281,6 +1282,19 @@ MonoBehaviour:
   blockingAlpha: 0.3
   fadeWhenBlocking: 0
   keepShadow: 0
+--- !u!114 &339327715706460858
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4986041111408773185}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53b99c442c7de104cbbca12bbeb01852, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyVoice
+  pitch: 1
 --- !u!1 &5019071360347310454
 GameObject:
   m_ObjectHideFlags: 0

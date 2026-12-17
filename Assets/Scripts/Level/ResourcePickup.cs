@@ -42,9 +42,14 @@ public class ResourcePickup : MonoBehaviour
             return;
 
         if (TryPickUp(other))
+        {
+            GameSounds.Play(SoundType.Pickup);
             Destroy(gameObject);
+        }
         else
+        {
             target = null;
+        }
     }
 
     private bool TryPickUp(Collider player)

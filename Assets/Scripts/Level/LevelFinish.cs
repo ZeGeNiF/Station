@@ -22,6 +22,7 @@ public class LevelFinish : MonoBehaviour
             return;
 
         finished = true;
+        GameSounds.Play(SoundType.Finish);
 
         int seconds = Mathf.RoundToInt(Time.timeSinceLevelLoad);
         ResourceInventory resources = other.GetComponent<ResourceInventory>();

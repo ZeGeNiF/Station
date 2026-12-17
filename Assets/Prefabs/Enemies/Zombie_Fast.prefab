@@ -243,6 +243,7 @@ GameObject:
   - component: {fileID: 2347442611809575346}
   - component: {fileID: 4075733014357581575}
   - component: {fileID: 4434291347122297903}
+  - component: {fileID: 911276772168756252}
   m_Layer: 0
   m_Name: Zombie_Fast
   m_TagString: Untagged
@@ -458,6 +459,19 @@ MonoBehaviour:
   blockingAlpha: 0.3
   fadeWhenBlocking: 0
   keepShadow: 0
+--- !u!114 &911276772168756252
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1685249255139952424}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53b99c442c7de104cbbca12bbeb01852, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyVoice
+  pitch: 1.25
 --- !u!1 &1696554011419819848
 GameObject:
   m_ObjectHideFlags: 0

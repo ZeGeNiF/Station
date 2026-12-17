@@ -13,6 +13,8 @@ public class WallHider : MonoBehaviour
 
     private static readonly float[] CheckHeights = { 0.15f, 1f, 1.75f };
 
+    // Общий массив для всех лучей: память не выделяется в каждом кадре.
+    private readonly RaycastHit[] hits = new RaycastHit[32];
     private readonly HashSet<FadeObject> hidden = new HashSet<FadeObject>();
     private readonly HashSet<FadeObject> blocking = new HashSet<FadeObject>();
 
@@ -51,13 +53,14 @@ public class WallHider : MonoBehaviour
 
     private void FindBlocking(Vector3 from)
     {
-        RaycastHit[] hits = Physics.RaycastAll(
-            from, -transform.forward, checkDistance, ~0,
+        int count = Physics.RaycastNonAlloc(
+            from, -transform.forward, hits, checkDistance, ~0,
             QueryTriggerInteraction.Ignore);
 
-        foreach (RaycastHit hit in hits)
+        for (int i = 0; i < count; i++)
         {
-            FadeObject item = hit.collider.GetComponentInParent<FadeObject>();
+            FadeObject item =
+                hits[i].collider.GetComponentInParent<FadeObject>();
 
             if (item != null && item.FadeWhenBlocking)
                 blocking.Add(item);

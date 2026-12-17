@@ -51,4 +51,10 @@ public class RoomArea : MonoBehaviour
         item.SetVisible(showAtOnce && IsVisible, true);
         item.SetVisible(IsVisible);
     }
+
+    // Предмет подобран и вернулся в пул.
+    public void Remove(FadeObject item)
+    {
+        contents.Remove(item);
+    }
 }

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Pool;
 using TMPro;
 
 // Процедурная расстановка ресурсов.
@@ -51,6 +52,10 @@ public class ResourceSpawner : MonoBehaviour
     private PlayerHealth playerHealth;
     private MedkitInventory medkits;
     private System.Random lootRandom;
+
+    // Подобранные предметы не удаляются, а ждут здесь следующего появления.
+    private readonly Dictionary<GameObject, ObjectPool<ResourcePickup>> pools =
+        new Dictionary<GameObject, ObjectPool<ResourcePickup>>();
 
     public int UsedSeed { get; private set; }
 
@@ -220,13 +225,39 @@ public class ResourceSpawner : MonoBehaviour
     private ResourcePickup Spawn(GameObject prefab, Vector3 position,
         float angle, RoomArea room, bool showAtOnce)
     {
-        GameObject item = Instantiate(prefab, position,
-            Quaternion.Euler(0f, angle, 0f), transform);
+        ObjectPool<ResourcePickup> pool = GetPool(prefab);
+        ResourcePickup item = pool.Get();
+        FadeObject fade = item.GetComponent<FadeObject>();
+
+        item.transform.SetPositionAndRotation(
+            position, Quaternion.Euler(0f, angle, 0f));
+        item.gameObject.SetActive(true);
+
+        item.Prepare(picked =>
+        {
+            if (room != null)
+                room.Remove(fade);
+
+            pool.Release(picked);
+        });
 
         if (room != null)
-            room.Add(item.GetComponent<FadeObject>(), showAtOnce);
+            room.Add(fade, showAtOnce);
 
-        return item.GetComponent<ResourcePickup>();
+        return item;
+    }
+
+    private ObjectPool<ResourcePickup> GetPool(GameObject prefab)
+    {
+        if (pools.TryGetValue(prefab, out ObjectPool<ResourcePickup> pool))
+            return pool;
+
+        pool = new ObjectPool<ResourcePickup>(
+            () => Instantiate(prefab, transform).GetComponent<ResourcePickup>(),
+            actionOnRelease: item => item.gameObject.SetActive(false));
+
+        pools[prefab] = pool;
+        return pool;
     }
 
     private void OnDrawGizmos()

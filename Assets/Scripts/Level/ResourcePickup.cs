@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public enum ResourceType
@@ -20,6 +21,14 @@ public class ResourcePickup : MonoBehaviour
 
     private Transform target;
     private float flyTime;
+    private Action<ResourcePickup> returnToPool;
+
+    // Предмет взят из пула: забываем прошлый полёт.
+    public void Prepare(Action<ResourcePickup> onPickedUp)
+    {
+        target = null;
+        returnToPool = onPickedUp;
+    }
 
     public void FlyTo(Transform player)
     {
@@ -38,13 +47,18 @@ public class ResourcePickup : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (!other.CompareTag("Player"))
+        if (!gameObject.activeSelf || !other.CompareTag("Player"))
             return;
 
         if (TryPickUp(other))
         {
             GameSounds.Play(SoundType.Pickup);
-            Destroy(gameObject);
+
+            // Предметы, которые стоят на уровне заранее, в пул не входят.
+            if (returnToPool != null)
+                returnToPool(this);
+            else
+                Destroy(gameObject);
         }
         else
         {

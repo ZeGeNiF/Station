@@ -34,7 +34,13 @@ AudioMixerController:
     name: EffectsVolume
   - guid: 4f836a905911d0f47b67fe029d07e281
     name: MusicVolume
-  m_AudioMixerGroupViews: []
+  m_AudioMixerGroupViews:
+  - guids:
+    - 689bb89cbc9883445a8ef23695f22a0d
+    - 6ebf6e78b972cef47aa3673dfc48462c
+    - cbd67fb5c1b089240a124967d83f2717
+    - 4f38113dfba9f26449380de1b734c771
+    name: View
   m_CurrentViewIndex: 0
   m_TargetSnapshot: {fileID: 24500006}
 --- !u!243 &24300002

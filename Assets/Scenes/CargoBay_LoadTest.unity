@@ -699,7 +699,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -1328,14 +1328,14 @@ MonoBehaviour:
   - {fileID: 6716626388495026427, guid: b00d658fc13619f4d83718db62db43e7, type: 3}
   - {fileID: 89915471837171313, guid: c2f97feb1e18d2348b48159abd0332ca, type: 3}
   - {fileID: 667128869885663327, guid: a8b0704a9011d0c48a9d0881ecbf29df, type: 3}
-  cargoCount: 4600
+  cargoCount: 3600
   cargoStep: 2.1
   arenaHalfSize: 11
   enemyPrefabs:
   - {fileID: 4986041111408773185, guid: cc2aa72ab8f9c2947a5e2f099a7b3d81, type: 3}
   - {fileID: 1685249255139952424, guid: d6fcf027433bdcb459b259ff82b09dae, type: 3}
   - {fileID: 3434758921717266041, guid: b787f6ef2f0d4764693d217955d4feab, type: 3}
-  enemyCount: 260
+  enemyCount: 220
   enemyParent: {fileID: 829773225}
   lightCount: 36
   lightRange: 13

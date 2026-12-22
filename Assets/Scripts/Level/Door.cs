@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.AI;
 
 // Раздвижная дверь. Зелёная открывается сама, когда игрок рядом.
 // Красная закрыта: ей нужен ключ или событие уровня.
@@ -32,6 +33,7 @@ public class Door : MonoBehaviour
     private bool isSealed;
     private bool wasOpen;
     private PlayerKeys playerNearby;
+    private NavMeshObstacle blocker;
 
     public bool IsLocked =>
         isSealed || lockedByEvent || (requiredKey != KeyType.None && !keyUsed);
@@ -53,6 +55,14 @@ public class Door : MonoBehaviour
     private void Awake()
     {
         closedPosition = panel.localPosition;
+
+        // Запертая дверь вырезает проём из NavMesh: враги не ходят и не таранят сквозь неё.
+        blocker = gameObject.AddComponent<NavMeshObstacle>();
+        blocker.shape = NavMeshObstacleShape.Box;
+        blocker.center = new Vector3(0f, 1.5f, 0f);
+        blocker.size = new Vector3(doorwayWidth + 0.4f, 3f, 0.6f);
+        blocker.carving = true;
+        blocker.carveOnlyStationary = false;
         UpdateIndicators();
     }
 
@@ -137,5 +147,8 @@ public class Door : MonoBehaviour
 
         foreach (GameObject item in lockedLights)
             item.SetActive(IsLocked);
+
+        if (blocker != null)
+            blocker.enabled = IsLocked;
     }
 }

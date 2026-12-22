@@ -39,6 +39,15 @@ public class FadeObject : MonoBehaviour
 
     private void Awake()
     {
+        Init();
+        enabled = false;
+    }
+
+    // Объект мог быть выключен до своего Awake (узник камеры), поэтому готовимся по требованию.
+    private void Init()
+    {
+        if (renderers != null)
+            return;
         bool isWall = GetComponent<RoomWall>() != null;
 
         block = new MaterialPropertyBlock();
@@ -53,13 +62,12 @@ public class FadeObject : MonoBehaviour
             fadedMaterials[i] = FadeMaterials.Get(renderers[i].sharedMaterial, isWall);
             shadowModes[i] = renderers[i].shadowCastingMode;
         }
-
-        enabled = false;
     }
 
     // Комната объекта видна или скрыта.
     public void SetVisible(bool value, bool instantly = false)
     {
+        Init();
         Change(ref visible, value);
 
         if (instantly)
@@ -72,6 +80,7 @@ public class FadeObject : MonoBehaviour
     // Стена стоит между камерой и комнатой игрока.
     public void SetSeeThrough(bool value, bool instantly = false)
     {
+        Init();
         Change(ref seeThrough, value);
 
         if (instantly)
@@ -84,6 +93,7 @@ public class FadeObject : MonoBehaviour
     // Предмет закрывает самого игрока.
     public void SetBlocking(bool value)
     {
+        Init();
         Change(ref blocking, value);
     }
 

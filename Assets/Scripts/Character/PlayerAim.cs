@@ -186,6 +186,10 @@ public class PlayerAim : MonoBehaviour
 
     private void RotateTowardsTarget()
     {
+        // Клещ на ноге поворачивается вместе с роботом: поворот к нему крутил бы робота без конца.
+        if (OnRobot(currentTarget))
+            return;
+
         Vector3 direction =
             currentTarget.transform.position - transform.position;
 
@@ -202,6 +206,12 @@ public class PlayerAim : MonoBehaviour
             targetRotation,
             rotationSpeed * Time.deltaTime
         );
+    }
+
+    // Враг висит на самом роботе (Клещ на ноге).
+    public static bool OnRobot(ZombieHealth enemy)
+    {
+        return enemy != null && enemy.TryGetComponent(out TickAttacks tick) && tick.IsLatched;
     }
 
     private void StopAiming()

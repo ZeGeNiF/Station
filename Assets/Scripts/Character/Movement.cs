@@ -76,11 +76,14 @@ public class Movement : MonoBehaviour
         block = GetComponent<PlayerBlock>();
         dodge = GetComponent<PlayerDodge>();
         grab = GetComponent<PlayerGrab>();
+        knockdown = GetComponent<PlayerKnockdown>();
         legGrab = GetComponent<PlayerLegGrab>();
     }
 
     bool IsBlocking => block != null && block.IsBlocking;
-    bool IsStunned => (block != null && block.IsStunned) || (grab != null && grab.IsGrabbed);
+    PlayerKnockdown knockdown;
+    bool IsStunned => (block != null && block.IsStunned) || (grab != null && grab.IsGrabbed) ||
+        (knockdown != null && knockdown.IsHelpless);
     bool IsDodging => dodge != null && dodge.IsDodging;
 
     // Чем меньше ног осталось, тем медленнее робот.

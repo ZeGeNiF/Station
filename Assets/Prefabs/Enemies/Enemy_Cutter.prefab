@@ -253,6 +253,16 @@ MonoBehaviour:
   deathTrigger: Die
   deathAnimationDuration: 2.4
   desroyAfterDearh: 1
+  hitState: Hit
+  flinchTime: 0
+  deathState: Death
+  maxStuns: 2
+  stunResetDelay: 2
+  canBeInterruptedByKick: 0
+  usesPoiseBar: 1
+  maxPoise: 70
+  poiseBreakTime: 1.2
+  bossArmor: 0
   knockbackImpulse: 3
   knockbackDuration: 0.25
   navMeshSearchRadius: 5
@@ -404,7 +414,8 @@ MonoBehaviour:
   dashWindup: 0.5
   dashSpeed: 9.4
   dashOvershoot: 1.5
-  dashHitRadius: 1.3
+  dashHitRadius: 0.7
+  dashHalfWidth: 0.6
   dashDamage: 30
   dashPush: 2.5
   dashBlockKnockback: 2

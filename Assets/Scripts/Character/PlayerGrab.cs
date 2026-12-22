@@ -20,6 +20,8 @@ public class PlayerGrab : MonoBehaviour
     private Rigidbody body;
     private Transform holder;
     private float holdDistance;
+    private float lift;
+    private float groundY;
     private int pressesNeeded;
     private float progress;
     private Action onEscape;
@@ -40,13 +42,20 @@ public class PlayerGrab : MonoBehaviour
     }
 
     // Возвращает false, если схватить нельзя (уже схвачен, мёртв).
-    public bool TryGrab(Transform by, float distance, int presses, Action escaped)
+    // lift — на сколько метров враг поднимает робота над полом.
+    public bool TryGrab(Transform by, float distance, int presses, Action escaped, float lift = 0f)
     {
         if (IsGrabbed || health.IsDead || by == null)
             return false;
 
+        // Схватили целиком — Клещи с ног отваливаются.
+        if (TryGetComponent(out PlayerLegGrab legGrab))
+            legGrab.DropAll();
+
         holder = by;
         holdDistance = distance;
+        this.lift = lift;
+        groundY = body != null ? body.position.y : transform.position.y;
         pressesNeeded = Mathf.Max(1, presses);
         progress = 0f;
         onEscape = escaped;
@@ -105,7 +114,7 @@ public class PlayerGrab : MonoBehaviour
         forward.Normalize();
 
         Vector3 target = holder.position + forward * holdDistance;
-        target.y = body != null ? body.position.y : transform.position.y;
+        target.y = lift > 0f ? groundY + lift : (body != null ? body.position.y : transform.position.y);
 
         if (body != null)
         {

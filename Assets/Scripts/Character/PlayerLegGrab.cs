@@ -58,6 +58,9 @@ public class PlayerLegGrab : MonoBehaviour
     {
         if (health.IsDead || !health.HasPart(leg) || holders.ContainsKey(leg))
             return false;
+        // Робота держит Сборщик или босс — за ноги не ухватиться.
+        if (TryGetComponent(out PlayerGrab grab) && grab.IsGrabbed)
+            return false;
 
         holders[leg] = onDropped;
         UpdateHud();
@@ -68,6 +71,13 @@ public class PlayerLegGrab : MonoBehaviour
     {
         if (holders.Remove(leg))
             UpdateHud();
+    }
+
+    // Все Клещи отпадают (робота схватили целиком).
+    public void DropAll()
+    {
+        foreach (BodyPart leg in new List<BodyPart>(holders.Keys))
+            Drop(leg);
     }
 
     private void Drop(BodyPart leg)

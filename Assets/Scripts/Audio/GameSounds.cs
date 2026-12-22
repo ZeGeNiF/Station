@@ -22,7 +22,10 @@ public enum SoundType
     Alarm,
     GameOver,
     Finish,
-    Explosion
+    Explosion,
+    BossRoar,
+    // Удар по броне босса (звука пока нет).
+    ArmorHit
 }
 
 // Все звуковые эффекты игры в одном месте.

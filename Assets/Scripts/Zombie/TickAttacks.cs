@@ -43,6 +43,20 @@ public class TickAttacks : MonoBehaviour, IEnemyAttacks
     [SerializeField] private float biteChance = 0.5f;
     [SerializeField] private HitWeights biteWeights = new HitWeights(0f, 15f, 5f, 80f);
 
+    [Header("Притворная смерть")]
+    [Tooltip("Притворяется мёртвым один раз, когда здоровья остаётся меньше этой доли.")]
+    [SerializeField, Range(0f, 1f)] private float fakeDeathBelow = 0.4f;
+    [SerializeField] private Vector2 fakeTime = new Vector2(2.5f, 4.5f);
+    [Tooltip("Робот подошёл ближе — Клещ вскакивает и бросается.")]
+    [SerializeField] private float wakeDistance = 1.8f;
+    [SerializeField] private float reviveTime = 1.0f;
+    [SerializeField] private string fakeDeathState = "FakeDeath";
+    [SerializeField] private string reviveState = "Revive";
+    [Tooltip("Перед тем как притвориться мёртвым (и в ответ на серию ударов) Клещ быстро отскакивает назад.")]
+    [SerializeField] private float hopDistance = 2.2f;
+    [SerializeField] private float hopTime = 0.28f;
+    [SerializeField] private float hopHeight = 0.35f;
+
     [Header("Анимация")]
     [SerializeField] private string crouchTrigger = "Crouch";
     [SerializeField] private string leapTrigger = "Leap";
@@ -65,8 +79,17 @@ public class TickAttacks : MonoBehaviour, IEnemyAttacks
     private BodyPart heldLeg;
     private bool kicked;
     private bool dropped;
+    private bool fakeUsed;
+    private bool faking;
+    private bool woken;
+
+    public bool IsFaking => faking;
 
     public bool Busy => running != null;
+    public bool HasAttackArmor => windup;
+    public bool Countering => countering;
+    private bool windup;
+    private bool countering;
     public bool IsLatched => heldBy != null;
 
     private void Awake()
@@ -77,6 +100,7 @@ public class TickAttacks : MonoBehaviour, IEnemyAttacks
         colliders = GetComponents<Collider>();
         animator = GetComponentInChildren<Animator>();
         nextLeapTime = Time.time + 1f;
+        health.Damaged += OnDamaged;
     }
 
     private bool Interrupted => health.IsDead || health.IsKnockedBack || health.IsStunned;
@@ -93,8 +117,113 @@ public class TickAttacks : MonoBehaviour, IEnemyAttacks
         if (distance <= biteReach && Random.value < biteChance)
             running = StartCoroutine(BiteRoutine(player));
         else
-            running = StartCoroutine(CircleAndLeap(player, Time.time >= nextLeapTime));
+            // Обе ноги уже заняты другими Клещами — не прыгает, а кружит рядом.
+            running = StartCoroutine(CircleAndLeap(player, Time.time >= nextLeapTime && LegFree(player)));
         return true;
+    }
+
+    private static bool LegFree(PlayerHealth player)
+    {
+        // Робота держат целиком — прыгать на ноги незачем.
+        if (player.TryGetComponent(out PlayerGrab grab) && grab.IsGrabbed)
+            return false;
+        var legGrab = player.GetComponent<PlayerLegGrab>();
+        if (legGrab == null)
+            return true;
+        return (player.HasPart(BodyPart.LeftLeg) && !legGrab.IsHeld(BodyPart.LeftLeg)) ||
+               (player.HasPart(BodyPart.RightLeg) && !legGrab.IsHeld(BodyPart.RightLeg));
+    }
+
+    // ---------- Притворная смерть ----------
+
+    private void OnDamaged(float amount)
+    {
+        if (faking)
+        {
+            woken = true;
+            return;
+        }
+        if (fakeUsed || health.IsDead || IsLatched || physicsOff ||
+            health.Health > health.MaxHealth * fakeDeathBelow)
+            return;
+
+        fakeUsed = true;
+        if (running != null)
+            StopCoroutine(running);
+        running = StartCoroutine(FakeDeathRoutine());
+    }
+
+    // Падает как мёртвый, лежит и вскакивает, когда робот подойдёт или ударит.
+    private IEnumerator FakeDeathRoutine()
+    {
+        faking = true;
+        woken = false;
+        if (agent != null)
+            agent.updateRotation = true;
+        var player = FindAnyObjectByType<PlayerHealth>();
+        // Сначала быстрый отскок от робота, потом падает.
+        yield return HopBack(player != null ? player.transform.position : transform.position + transform.forward);
+        if (health.IsDead)
+        {
+            faking = false;
+            running = null;
+            yield break;
+        }
+        woken = false;
+        if (AgentReady)
+        {
+            agent.isStopped = true;
+            agent.velocity = Vector3.zero;
+        }
+        SetSpeed(0f);
+        Play(fakeDeathState);
+        if (TryGetComponent(out EnemyVoice voice))
+            voice.Death();
+
+        float lie = Random.Range(fakeTime.x, fakeTime.y);
+        float t = 0f;
+        while (t < lie && !health.IsDead && !woken)
+        {
+            if (t > 0.8f && player != null && !player.IsDead &&
+                Vector3.Distance(player.transform.position, transform.position) <= wakeDistance)
+                break;
+            t += Time.deltaTime;
+            yield return null;
+        }
+
+        if (health.IsDead)
+        {
+            faking = false;
+            running = null;
+            yield break;
+        }
+
+        Play(reviveState);
+        t = 0f;
+        while (t < reviveTime && !health.IsDead)
+        {
+            if (player != null)
+                Face(player.transform.position);
+            t += Time.deltaTime;
+            yield return null;
+        }
+        faking = false;
+
+        // Сразу бросается на робота, если до него допрыгнуть.
+        if (player != null && !player.IsDead && !health.IsDead && LegFree(player) &&
+            Vector3.Distance(player.transform.position, transform.position) <= leapMaxDistance)
+        {
+            nextLeapTime = Time.time + leapCooldown;
+            yield return LeapRoutine(player);
+            yield break;
+        }
+        running = null;
+    }
+
+    private void Play(string state)
+    {
+        if (animator != null && animator.HasState(0, Animator.StringToHash(state)))
+            animator.CrossFadeInFixedTime(state, 0.1f, 0, 0f);
     }
 
     // ---------- Укус ----------
@@ -170,12 +299,14 @@ public class TickAttacks : MonoBehaviour, IEnemyAttacks
         // Приседание — видно, что сейчас прыгнет.
         agent.isStopped = true;
         SetSpeed(0f);
+        windup = true;
         Trigger(crouchTrigger, true);
         t = 0f;
         while (t < crouchTime)
         {
             if (Interrupted)
             {
+                windup = false;
                 running = null;
                 yield break;
             }
@@ -184,6 +315,7 @@ public class TickAttacks : MonoBehaviour, IEnemyAttacks
             yield return null;
         }
 
+        windup = false;
         nextLeapTime = Time.time + leapCooldown;
         yield return LeapRoutine(player);
     }
@@ -280,7 +412,7 @@ public class TickAttacks : MonoBehaviour, IEnemyAttacks
             if (held >= nextBite)
             {
                 nextBite += holdBiteInterval;
-                player.TakeDamage(heldLeg, holdBiteDamage);
+                player.TakeLightHit(heldLeg, holdBiteDamage);
             }
             held += Time.deltaTime;
             yield return null;
@@ -438,7 +570,9 @@ public class TickAttacks : MonoBehaviour, IEnemyAttacks
     {
         if (animator == null || string.IsNullOrEmpty(name))
             return;
-        if (HasParameter(name))
+        if (animator.HasState(0, Animator.StringToHash(name)))
+            animator.CrossFadeInFixedTime(name, 0.08f, 0, 0f);
+        else if (HasParameter(name))
             animator.SetTrigger(name);
         else if (fallbackToAttack && HasParameter("Attack"))
             animator.SetTrigger("Attack");
@@ -459,8 +593,102 @@ public class TickAttacks : MonoBehaviour, IEnemyAttacks
     {
     }
 
+    // На ноге и в прыжке Клещ от ударов не вздрагивает.
+    public bool Interrupt()
+    {
+        if (IsLatched || physicsOff || faking)
+            return false;
+        windup = false;
+        countering = false;
+        if (running != null)
+            StopCoroutine(running);
+        running = null;
+        if (agent != null)
+            agent.updateRotation = true;
+        return true;
+    }
+
+    // Ответ на серию ударов: отскок назад, его не сбить.
+    public bool TryCounter(PlayerHealth player)
+    {
+        if (IsLatched || physicsOff || faking || health.IsDead || !AgentReady)
+            return false;
+        if (running != null)
+            StopCoroutine(running);
+        windup = false;
+        countering = true;
+        running = StartCoroutine(CounterRoutine(player));
+        return true;
+    }
+
+    private IEnumerator CounterRoutine(PlayerHealth player)
+    {
+        yield return HopBack(player != null ? player.transform.position : transform.position + transform.forward);
+        countering = false;
+        running = null;
+    }
+
+    // Быстрый прыжок назад от точки from, лицом к ней.
+    private IEnumerator HopBack(Vector3 from)
+    {
+        if (agent != null)
+            agent.updateRotation = false;
+        Vector3 away = transform.position - from;
+        away.y = 0f;
+        away = away.sqrMagnitude > 0.001f ? away.normalized : -transform.forward;
+        float distance = hopDistance;
+        if (AgentReady && NavMesh.Raycast(transform.position, transform.position + away * distance, out NavMeshHit edge, NavMesh.AllAreas))
+            distance = Mathf.Max(0f, edge.distance - 0.2f);
+        if (AgentReady)
+        {
+            agent.isStopped = true;
+            agent.velocity = Vector3.zero;
+        }
+        SetSpeed(0f);
+        Trigger(leapTrigger, false);
+        transform.rotation = Quaternion.LookRotation(-away);
+
+        // Интерполяция кинематического тела съедает ручное движение (как у рывков).
+        RigidbodyInterpolation interpolation = body != null ? body.interpolation : RigidbodyInterpolation.None;
+        if (body != null)
+            body.interpolation = RigidbodyInterpolation.None;
+        Transform model = animator != null ? animator.transform : null;
+        float baseY = model != null ? model.localPosition.y : 0f;
+        float t = 0f, moved = 0f;
+        while (t < hopTime && !health.IsDead)
+        {
+            t += Time.deltaTime;
+            float k = Mathf.Clamp01(t / hopTime);
+            float target = distance * Mathf.Sin(k * Mathf.PI * 0.5f);
+            if (AgentReady)
+                agent.Move(away * (target - moved));
+            moved = target;
+            if (model != null)
+            {
+                Vector3 lp = model.localPosition;
+                lp.y = baseY + Mathf.Sin(k * Mathf.PI) * hopHeight;
+                model.localPosition = lp;
+            }
+            yield return null;
+        }
+        if (model != null)
+        {
+            Vector3 lp = model.localPosition;
+            lp.y = baseY;
+            model.localPosition = lp;
+        }
+        if (body != null)
+            body.interpolation = interpolation;
+        Trigger(landTrigger, false);
+        if (agent != null)
+            agent.updateRotation = true;
+    }
+
     private void OnDisable()
     {
+        faking = false;
+        windup = false;
+        countering = false;
         Unlatch();
         if (physicsOff)
             SetPhysics(true);

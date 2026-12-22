@@ -75,6 +75,7 @@ public class PlayerHealth : MonoBehaviour
     private BodyHitbox[] hitboxes;
     private PlayerBlock block;
     private PlayerDodge dodge;
+    private PlayerKnockdown knockdown;
 
     private GameOverManager gameOverManager;
     private bool isDead = false;
@@ -126,6 +127,7 @@ public class PlayerHealth : MonoBehaviour
 
         block = GetComponent<PlayerBlock>();
         dodge = GetComponent<PlayerDodge>();
+        knockdown = GetComponent<PlayerKnockdown>();
         FindLimbRenderers();
         hitboxes = GetComponentsInChildren<BodyHitbox>(true);
     }
@@ -176,7 +178,13 @@ public class PlayerHealth : MonoBehaviour
         TakeHit(part, damage, attackerPosition, knockback);
     }
 
-    private void TakeHit(BodyPart part, float damage, Vector3? attackerPosition, float knockback = 0f)
+    // Укус вцепившегося врага: урон и лёгкое вздрагивание, которое не мешает его сбросить.
+    public void TakeLightHit(BodyPart part, float damage)
+    {
+        TakeHit(part, damage, null, 0f, true);
+    }
+
+    private void TakeHit(BodyPart part, float damage, Vector3? attackerPosition, float knockback = 0f, bool light = false)
     {
         if (isDead || damage <= 0f || lost[(int)part])
             return;
@@ -202,6 +210,14 @@ public class PlayerHealth : MonoBehaviour
 
             if (armDamage > 0f)
                 ApplyDamage(arm, armDamage);
+        }
+
+        else if (knockdown != null)
+        {
+            // Не в блоке — робот вздрагивает, кадр на миг замирает.
+            knockdown.Flinch(attackerPosition, light);
+            if (!light)
+                HitStop.Do(0.05f);
         }
 
         GameSounds.Play(SoundType.PlayerHurt);

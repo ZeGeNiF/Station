@@ -34,6 +34,7 @@ public class PlayerBlock : MonoBehaviour
     private PlayerHealth health;
     private PlayerDodge dodge;
     private PlayerGrab grab;
+    private PlayerKnockdown knockdown;
     private Animator animator;
     private Transform spine;
     private Transform chest;
@@ -74,6 +75,7 @@ public class PlayerBlock : MonoBehaviour
         health = GetComponent<PlayerHealth>();
         dodge = GetComponent<PlayerDodge>();
         grab = GetComponent<PlayerGrab>();
+        knockdown = GetComponent<PlayerKnockdown>();
         animator = GetComponent<Animator>();
 
         if (animator != null)
@@ -163,7 +165,8 @@ public class PlayerBlock : MonoBehaviour
 
         // Во время стана блок нельзя опустить.
         blocking = (held || (blocking && IsStunned)) && !health.IsDead && ArmCount > 0 &&
-            (dodge == null || !dodge.IsDodging) && (grab == null || !grab.IsGrabbed);
+            (dodge == null || !dodge.IsDodging) && (grab == null || !grab.IsGrabbed) &&
+            (knockdown == null || !knockdown.IsHelpless);
 
         if (layerIndex >= 0)
         {

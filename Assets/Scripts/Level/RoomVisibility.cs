@@ -55,14 +55,14 @@ public class RoomVisibility : MonoBehaviour
                 shownRooms.Add(room);
         }
 
-        // Игрок между комнатами: оставляем всё как было.
-        if (shownRooms.Count == 0)
-            return;
-
-        foreach (RoomArea room in rooms)
-            room.SetVisible(shownRooms.Contains(room), instantly);
+        // Игрок между комнатами (или в пристройке): комнаты оставляем как были.
+        if (shownRooms.Count > 0)
+        {
+            foreach (RoomArea room in rooms)
+                room.SetVisible(shownRooms.Contains(room), instantly);
+        }
 
         foreach (RoomWall wall in walls)
-            wall.Refresh(instantly);
+            wall.Refresh(instantly, player.position);
     }
 }

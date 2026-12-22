@@ -1,7 +1,7 @@
 using UnityEngine;
 
 // Решает, какая музыка нужна сейчас.
-// Враг заметил игрока — бой, рядом живой босс — музыка босса,
+// Враг заметил игрока — бой, идёт бой с боссом — музыка босса до его конца,
 // иначе спокойный слой сцены.
 public class SceneMusic : MonoBehaviour
 {
@@ -11,11 +11,14 @@ public class SceneMusic : MonoBehaviour
     [SerializeField] private float calmDelay = 2f;
 
     private RoomEnemy[] enemies;
+    private RoomEncounter bossRoom;
     private float calmTime;
 
     private void Start()
     {
         enemies = FindObjectsByType<RoomEnemy>(FindObjectsSortMode.None);
+        if (boss != null)
+            bossRoom = boss.GetComponentInParent<RoomEncounter>();
     }
 
     private void Update()
@@ -36,6 +39,10 @@ public class SceneMusic : MonoBehaviour
     private MusicState ChooseState()
     {
         if (boss != null && boss.IsChasing)
+            return MusicState.Boss;
+
+        // Босс пал, но его подмога ещё жива — музыка босса до конца боя.
+        if (bossRoom != null && bossRoom.IsStarted && !bossRoom.IsCleared)
             return MusicState.Boss;
 
         foreach (RoomEnemy enemy in enemies)

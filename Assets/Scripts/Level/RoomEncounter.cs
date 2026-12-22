@@ -28,6 +28,7 @@ public class RoomEncounter : MonoBehaviour
     private bool hasBoss;
 
     public bool IsCleared { get; private set; }
+    public bool IsStarted => started;
 
     private void Awake()
     {
@@ -78,7 +79,18 @@ public class RoomEncounter : MonoBehaviour
     private bool IsFightWon()
     {
         if (hasBoss)
-            return boss == null || boss.IsDead;
+        {
+            if (boss != null && !boss.IsDead)
+                return false;
+
+            // После босса добить и тех, кто пришёл ему на подмогу.
+            foreach (ZombieHealth enemy in GetComponentsInChildren<ZombieHealth>())
+            {
+                if (!enemy.IsDead)
+                    return false;
+            }
+            return true;
+        }
 
         foreach (ZombieHealth enemy in enemies)
         {

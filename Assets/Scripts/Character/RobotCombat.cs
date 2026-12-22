@@ -46,6 +46,25 @@ public class RobotCombat : MonoBehaviour
     [Tooltip("Плавность выхода из удара в боевую стойку, с.")]
     [SerializeField] private float blendOut = 0.2f;
     [SerializeField] private string stanceState = "CombatStance";
+    [Tooltip("Стойка левой стороны (зеркальная).")]
+    [SerializeField] private string leftStanceState = "CombatStance_L";
+    [Tooltip("Плавность смены стойки при смене стороны, с.")]
+    [SerializeField] private float sideSwitchBlend = 0.2f;
+
+    [Tooltip("Удар без направления (WASD не нажаты) идёт в ближайшего врага не дальше этого, м.")]
+    [SerializeField] private float autoFaceRange = 4f;
+
+    [Header("Серия и оглушение")]
+    [Tooltip("Третий удар серии — добивание: во сколько раз сильнее.")]
+    [SerializeField] private float finisherDamage = 1.25f;
+    [Tooltip("Сила отлёта врага от добивания (1 — обычный толчок).")]
+    [SerializeField] private float finisherKnockback = 1.6f;
+    [Tooltip("Урон по стойкости элиты и боссов: доля от урона за удар рукой и ногой, и множитель добивания.")]
+    [SerializeField] private float armPoise = 1f;
+    [SerializeField] private float kickPoise = 1.3f;
+    [SerializeField] private float finisherPoise = 2.5f;
+    [Tooltip("Стоп-кадр от добивания, с (обычный — hitStopTime).")]
+    [SerializeField] private float finisherHitStop = 0.1f;
 
     [Header("Молот")]
     [Tooltip("Во сколько раз молот бьёт сильнее обычной конечности.")]
@@ -70,6 +89,30 @@ public class RobotCombat : MonoBehaviour
     [SerializeField] private float sawLingerTime = 0.35f;
     [Tooltip("Насколько стан переживает последний тик пилы, с.")]
     [SerializeField] private float sawStunExtra = 0.4f;
+
+    [Tooltip("Пила не берёт броню: удар отскакивает, робота отталкивает на столько метров.")]
+    [SerializeField] private float sawBounceRecoil = 0.6f;
+    [Tooltip("Отбрасывание врага, если кнопку отпустили раньше: за короткое и за почти полное пиление (сила толчка).")]
+    [SerializeField] private float sawPushShort = 0.4f;
+    [SerializeField] private float sawPushLong = 1f;
+    [Tooltip("Отбрасывание после полного пиления (sawMaxTime).")]
+    [SerializeField] private float sawPushFull = 3f;
+    [Tooltip("После полного пиления робот возвращается в стойку и не может сразу бить, с.")]
+    [SerializeField] private float sawFullRecovery = 0.55f;
+
+    [Header("Попадание по касанию")]
+    [Tooltip("За сколько секунд до момента удара конечность уже может задеть врага.")]
+    [SerializeField] private float contactLead = 0.05f;
+    [Tooltip("Сколько секунд после момента удара она ещё может задеть.")]
+    [SerializeField] private float contactTail = 0.12f;
+    [Tooltip("Толщина кончика руки и ноги, м.")]
+    [SerializeField] private float armRadius = 0.2f;
+    [SerializeField] private float legRadius = 0.24f;
+    [Tooltip("Насколько молот и пила длиннее кисти, м.")]
+    [SerializeField] private float hammerReach = 0.25f;
+    [SerializeField] private float sawReach = 0.3f;
+    [Tooltip("Заморозка кадра при попадании, с.")]
+    [SerializeField] private float hitStopTime = 0.06f;
 
     [Header("Взрывная модификация")]
     [Tooltip("Урон холодной модификации (обычные удары слабые).")]
@@ -100,6 +143,7 @@ public class RobotCombat : MonoBehaviour
     private PlayerBlock block;
     private PlayerDodge dodge;
     private PlayerGrab grab;
+    private PlayerKnockdown knockdown;
     private PlayerLegGrab legGrab;
     private PlayerInput playerInput;
     private InputAction moveAction;
@@ -117,10 +161,14 @@ public class RobotCombat : MonoBehaviour
     private float strikeSpeed = 1f;
 
     private readonly HashSet<ZombieHealth> hitEnemies = new();
+    private readonly HashSet<ZombieHealth> sawVictims = new();
+    private Vector3 lastTip;
+    private Vector3 lastTip2;
+    private bool tipValid;
 
     // Пиление: удар пилой с зажатой кнопкой останавливается в момент попадания,
     // и пила режет всех, кто рядом с ней, держа их в стане.
-    private enum SawState { None, Sawing, Linger }
+    private enum SawState { None, Sawing, Linger, Recover }
     private SawState sawState;
     private float sawTime;
     private float sawTickTimer;
@@ -155,6 +203,7 @@ public class RobotCombat : MonoBehaviour
         block = GetComponent<PlayerBlock>();
         dodge = GetComponent<PlayerDodge>();
         grab = GetComponent<PlayerGrab>();
+        knockdown = GetComponent<PlayerKnockdown>();
         legGrab = GetComponent<PlayerLegGrab>();
     }
 
@@ -170,7 +219,10 @@ public class RobotCombat : MonoBehaviour
     private void Update()
     {
         // Схваченный робот не бьёт: ЛКМ и ПКМ идут на вырывание.
-        if (grab != null && grab.IsGrabbed)
+        // Пока на ноге висит Клещ, вздрагивание не мешает пнуть его другой ногой.
+        bool helpless = knockdown != null && (knockdown.IsDown ||
+            (knockdown.IsHelpless && (legGrab == null || !legGrab.AnyHeld)));
+        if ((grab != null && grab.IsGrabbed) || helpless)
         {
             if (attacking)
                 CancelStrike();
@@ -201,6 +253,7 @@ public class RobotCombat : MonoBehaviour
             return;
 
         // Смена стороны не прерывает текущий удар: она действует со следующего.
+        Side before = side;
         switch (ControlSettings.SideMode)
         {
             case SideSwitchMode.Press:
@@ -214,6 +267,10 @@ public class RobotCombat : MonoBehaviour
                 side = GameControls.Held(GameAction.SwitchSide) ? Side.Right : Side.Left;
                 break;
         }
+
+        // Вне удара робот сразу встаёт в боевую стойку новой стороны.
+        if (side != before && !attacking)
+            animator.CrossFadeInFixedTime(Stance, sideSwitchBlend, 0);
 
         if (GameControls.Pressed(GameAction.ArmAttack))
             RequestAttack(Limb.Arm);
@@ -251,16 +308,24 @@ public class RobotCombat : MonoBehaviour
         }
 
         // Пока пила режет, новые нажатия не считаются.
-        if (sawState == SawState.Sawing)
+        if (sawState == SawState.Sawing || sawState == SawState.Recover)
             return;
 
         // Кнопку отпустили, робот ещё в позе — можно продолжить комбо.
         if (sawState == SawState.Linger)
         {
+            // После третьего удара серия не продолжается: только с начала, когда робот вернётся в стойку.
+            if (step == 2)
+                return;
             if (CanUse(requested))
                 StartStrike(requested, requested == limb ? (step + 1) % 3 : 0);
             return;
         }
+
+        // Третий удар (добивание): переход в новый удар во время завершения закрыт,
+        // нужно дождаться конца. Блок и уворот по-прежнему прерывают его.
+        if (step == 2)
+            return;
 
         // Нажатие во время удара запоминается и сработает
         // в фазе завершения, а не сразу.
@@ -283,10 +348,20 @@ public class RobotCombat : MonoBehaviour
 
         time += Time.deltaTime * strikeSpeed;
 
+        // Урон только если конечность за время удара реально прошла сквозь врага.
+        if (time >= strike.hitTime - contactLead && time <= strike.hitTime + contactTail)
+        {
+            Contact(strike);
+            if (!attacking)
+                return;
+        }
+        else
+            tipValid = false;
+
         if (!hitDone && time >= strike.hitTime)
         {
             hitDone = true;
-            DealDamage(strike);
+            StrikeLanded?.Invoke(chargePart);
 
             // Пила и кнопка всё ещё зажата — робот замирает и пилит.
             if (strikeMod == LimbMod.Saw && GameControls.Held(AttackAction(limb)))
@@ -320,12 +395,15 @@ public class RobotCombat : MonoBehaviour
             {
                 chargeState = ChargeState.Overheating;
                 animator.speed = 1f;
-                animator.CrossFadeInFixedTime(stanceState, blendOut, 0);
+                animator.CrossFadeInFixedTime(Stance, blendOut, 0);
                 return;
             }
             EndStrike();
         }
     }
+
+    private string Stance =>
+        side == Side.Left && animator.HasState(0, Animator.StringToHash(leftStanceState)) ? leftStanceState : stanceState;
 
     private Strike Current => (limb == Limb.Arm ? armStrikes : legStrikes)[step];
 
@@ -405,6 +483,7 @@ public class RobotCombat : MonoBehaviour
         sawTime = 0f;
         sawTickTimer = 0f;
         queued = false;
+        sawVictims.Clear();
         // Поза замирает в момент попадания.
         animator.speed = 0f;
     }
@@ -430,15 +509,22 @@ public class RobotCombat : MonoBehaviour
             }
 
             // Время вышло — пиление заканчивается само, комбо не продолжить.
+            // Врага отбрасывает далеко, а робот сначала возвращается в стойку:
+            // продолжить комбо нельзя, бить пока тоже.
             if (sawTime >= sawMaxTime)
             {
-                EndStrike();
+                ReleaseSawVictims();
+                sawState = SawState.Recover;
+                lingerTime = 0f;
+                animator.speed = 1f;
+                animator.CrossFadeInFixedTime(Stance, sawFullRecovery * 0.8f, 0);
                 return;
             }
 
             // Кнопку отпустили — короткая пауза в позе, можно продолжить комбо.
             if (!GameControls.Held(AttackAction(limb)))
             {
+                ReleaseSawVictims();
                 sawState = SawState.Linger;
                 lingerTime = 0f;
             }
@@ -446,27 +532,75 @@ public class RobotCombat : MonoBehaviour
         }
 
         lingerTime += Time.deltaTime;
+        if (sawState == SawState.Recover)
+        {
+            if (lingerTime >= sawFullRecovery)
+            {
+                attacking = false;
+                queued = false;
+                sawState = SawState.None;
+                step = 0;
+                strikeSpeed = 1f;
+            }
+            return;
+        }
         if (lingerTime >= sawLingerTime)
             EndStrike();
     }
 
-    // Урон и стан всем, кто у пилы: и тому, кого режут, и подошедшим.
+    // Урон всем, кто у пилы: каждый тик они вздрагивают заново. Броню пила не берёт.
     private void SawTick(Strike strike)
     {
         float damage = sawDamagePerSecond * sawTickInterval;
-        float radius = strike.radius + sawExtraRadius;
+        Vector3 tip = Tip(sawPart);
+        float radius = armRadius + 0.1f;
 
         var touched = new HashSet<ZombieHealth>();
-        foreach (Collider hit in Physics.OverlapSphere(
-                     HitCenter(strike), radius, enemyLayers, QueryTriggerInteraction.Collide))
+        foreach (Collider hit in Physics.OverlapSphere(tip, radius, enemyLayers, QueryTriggerInteraction.Collide))
         {
-            ZombieHealth enemy = hit.GetComponentInParent<ZombieHealth>();
-            if (enemy == null || enemy.IsDead || !touched.Add(enemy))
+            ZombieHealth enemy = Victim(hit);
+            if (enemy == null || !touched.Add(enemy))
                 continue;
 
-            enemy.Stun(sawTickInterval + sawStunExtra);
-            enemy.TakeDamage(damage);
+            BossBody boss = enemy.GetComponent<BossBody>();
+            Vector3 point = hit.ClosestPoint(tip);
+            if (boss != null && boss.IsArmored(boss.ZoneAt(point)))
+            {
+                SawBounce(boss, point);
+                return;
+            }
+            float dealt = boss != null ? boss.ApplyHit(damage, point, LimbMod.Saw) : damage;
+            enemy.TakeHit(dealt, HitKind.Saw, 0, dealt, transform.position, 0f);
+            sawVictims.Add(enemy);
         }
+    }
+
+    // Кнопку отпустили: всех, кого пилили, отбрасывает — чем дольше пилил, тем дальше.
+    private void ReleaseSawVictims()
+    {
+        float k = sawMaxTime > 0f ? Mathf.Clamp01(sawTime / sawMaxTime) : 1f;
+        // Далеко — только после полного пиления.
+        float push = k >= 1f ? sawPushFull : Mathf.Lerp(sawPushShort, sawPushLong, k);
+        foreach (ZombieHealth enemy in sawVictims)
+        {
+            if (enemy == null || enemy.IsDead || enemy.GetComponent<BossBody>() != null)
+                continue;
+            enemy.ApplyKnockback(enemy.transform.position - transform.position,
+                push);
+        }
+        sawVictims.Clear();
+    }
+
+    // Пила отскочила от брони: удар сорван, робота отталкивает.
+    private void SawBounce(BossBody boss, Vector3 point)
+    {
+        boss.PlayArmorHit(point);
+        sawVictims.Clear();
+        EndStrike();
+        if (block != null)
+            block.Push(boss.transform.position, sawBounceRecoil);
+        if (knockdown != null)
+            knockdown.Flinch(boss.transform.position);
     }
 
     private void StartStrike(Limb newLimb, int newStep)
@@ -482,6 +616,8 @@ public class RobotCombat : MonoBehaviour
         chargeTime = 0f;
         chargePart = PartOf(newLimb);
         hitEnemies.Clear();
+        tipValid = false;
+        lastTip2 = Vector3.zero;
 
         // Модификация берётся в начале удара: смена стороны его не меняет.
         strikeMod = health != null ? health.GetMod(PartOf(newLimb)) : LimbMod.None;
@@ -514,7 +650,7 @@ public class RobotCombat : MonoBehaviour
         step = 0;
         strikeSpeed = 1f;
         animator.speed = 1f;
-        animator.CrossFadeInFixedTime(stanceState, blendOut, 0);
+        animator.CrossFadeInFixedTime(Stance, blendOut, 0);
     }
 
     // В начале удара робот сразу поворачивается к цели прицела
@@ -525,7 +661,9 @@ public class RobotCombat : MonoBehaviour
 
         if (playerAim != null && playerAim.IsAiming && playerAim.CurrentTarget != null)
         {
-            direction = playerAim.CurrentTarget.transform.position - transform.position;
+            // Клещ на ноге — не цель для поворота.
+            if (!PlayerAim.OnRobot(playerAim.CurrentTarget))
+                direction = playerAim.CurrentTarget.transform.position - transform.position;
         }
         else if (moveAction != null && cameraTransform != null)
         {
@@ -535,6 +673,14 @@ public class RobotCombat : MonoBehaviour
             forward.y = 0f;
             right.y = 0f;
             direction = forward.normalized * input.z + right.normalized * input.x;
+
+            // Направление не выбрано, а рядом идёт бой — удар в ближайшего врага.
+            if (direction.sqrMagnitude <= 0.01f)
+            {
+                ZombieHealth nearest = NearestEnemy();
+                if (nearest != null)
+                    direction = nearest.transform.position - transform.position;
+            }
         }
 
         direction.y = 0f;
@@ -543,11 +689,103 @@ public class RobotCombat : MonoBehaviour
             transform.rotation = Quaternion.LookRotation(direction);
     }
 
-    private void DealDamage(Strike strike)
+    // Ближайший живой враг в бою рядом с роботом (Клещи на ноге не в счёт).
+    private ZombieHealth NearestEnemy()
     {
-        StrikeLanded?.Invoke(chargePart);
+        ZombieHealth best = null;
+        float bestDistance = autoFaceRange;
+        foreach (ZombieHealth enemy in FindObjectsByType<ZombieHealth>(FindObjectsSortMode.None))
+        {
+            if (enemy.IsDead || PlayerAim.OnRobot(enemy))
+                continue;
+            Vector3 to = enemy.transform.position - transform.position;
+            to.y = 0f;
+            if (to.magnitude < bestDistance)
+            {
+                bestDistance = to.magnitude;
+                best = enemy;
+            }
+        }
+        return best;
+    }
 
-        Vector3 center = HitCenter(strike);
+    // Кончик бьющей конечности сейчас: кисть (с молотом или пилой — дальше) или стопа.
+    private Vector3 Tip(BodyPart part)
+    {
+        bool right = part == BodyPart.RightArm || part == BodyPart.RightLeg;
+        bool arm = part == BodyPart.RightArm || part == BodyPart.LeftArm;
+        Transform end = animator.GetBoneTransform(arm
+            ? (right ? HumanBodyBones.RightHand : HumanBodyBones.LeftHand)
+            : (right ? HumanBodyBones.RightFoot : HumanBodyBones.LeftFoot));
+        Transform mid = animator.GetBoneTransform(arm
+            ? (right ? HumanBodyBones.RightLowerArm : HumanBodyBones.LeftLowerArm)
+            : (right ? HumanBodyBones.RightLowerLeg : HumanBodyBones.LeftLowerLeg));
+        if (end == null || mid == null)
+            return HitCenter(Current);
+
+        if (!arm)
+        {
+            Transform toes = animator.GetBoneTransform(right ? HumanBodyBones.RightToes : HumanBodyBones.LeftToes);
+            return toes != null ? Vector3.Lerp(end.position, toes.position, 0.6f) : end.position;
+        }
+
+        LimbMod mod = health != null ? health.GetMod(part) : LimbMod.None;
+        float extra = mod == LimbMod.Hammer ? hammerReach : mod == LimbMod.Saw ? sawReach : 0.08f;
+        return end.position + (end.position - mid.position).normalized * extra;
+    }
+
+    // Тело врага, которого задела конечность. У босса — только зоны тела (по форме модели).
+    private static ZombieHealth Victim(Collider hit)
+    {
+        ZombieHealth enemy = hit.GetComponentInParent<ZombieHealth>();
+        if (enemy == null || enemy.IsDead)
+            return null;
+        bool zone = hit.GetComponent<BossZone>() != null;
+        if (enemy.GetComponent<BossBody>() != null ? !zone : hit.isTrigger)
+            return null;
+        return enemy;
+    }
+
+    // Кончик конечности за этот кадр прошёл отрезок: всех, кого он задел, бьёт один раз.
+    private void Contact(Strike strike)
+    {
+        Vector3 tip = Tip(chargePart);
+        Vector3 from = tipValid ? lastTip : tip;
+        lastTip = tip;
+        tipValid = true;
+
+        float r = limb == Limb.Arm ? armRadius : legRadius;
+        if (strikeMod == LimbMod.Hammer)
+            r += 0.06f;
+
+        Vector3 tip2 = tip, from2 = from;
+        // Третий удар рукой — обеими руками сразу.
+        bool twoHands = limb == Limb.Arm && step == 2;
+        if (twoHands)
+        {
+            BodyPart other = chargePart == BodyPart.RightArm ? BodyPart.LeftArm : BodyPart.RightArm;
+            tip2 = Tip(other);
+            from2 = tipValid && lastTip2 != Vector3.zero ? lastTip2 : tip2;
+            lastTip2 = tip2;
+        }
+
+        for (int pass = 0; pass < (twoHands ? 2 : 1); pass++)
+        {
+            Vector3 a = pass == 0 ? from : from2, b = pass == 0 ? tip : tip2;
+            foreach (Collider hit in Physics.OverlapCapsule(a, b, r, enemyLayers, QueryTriggerInteraction.Collide))
+            {
+                ZombieHealth enemy = Victim(hit);
+                if (enemy == null || hitEnemies.Contains(enemy))
+                    continue;
+                DealDamage(strike, enemy, hit.ClosestPoint(b));
+                if (!attacking)
+                    return;
+            }
+        }
+    }
+
+    private void DealDamage(Strike strike, ZombieHealth target, Vector3 center)
+    {
         float radius = strike.radius;
         float damage = strike.damage;
 
@@ -570,23 +808,30 @@ public class RobotCombat : MonoBehaviour
             damage *= Mathf.Lerp(explosiveColdDamage, explosiveHotDamage, heat) * (1f + chargeBonus * charge);
         }
 
-        foreach (Collider hit in Physics.OverlapSphere(
-                     center, radius, enemyLayers, QueryTriggerInteraction.Collide))
         {
-            ZombieHealth enemy = hit.GetComponentInParent<ZombieHealth>();
-
-            if (enemy == null || enemy.IsDead)
-                continue;
-
+            ZombieHealth enemy = target;
             // Одного врага один удар задевает только раз.
-            if (!hitEnemies.Add(enemy))
-                continue;
+            hitEnemies.Add(enemy);
 
-            enemy.TakeDamage(damage);
+            // У босса урон зависит от зоны тела, в которую пришёлся удар; пила броню не берёт.
+            BossBody boss = enemy.GetComponent<BossBody>();
+            if (boss != null && strikeMod == LimbMod.Saw && boss.IsArmored(boss.ZoneAt(center)))
+            {
+                SawBounce(boss, center);
+                return;
+            }
+            bool finisher = step == 2;
+            if (finisher)
+                damage *= finisherDamage;
+            float dealt = boss != null ? boss.ApplyHit(damage, center, strikeMod) : damage;
+            float poise = dealt * (limb == Limb.Leg ? kickPoise : armPoise) * (finisher ? finisherPoise : 1f);
+            enemy.TakeHit(dealt, limb == Limb.Leg ? HitKind.Kick : HitKind.Arm, step + 1, poise,
+                transform.position, finisher ? finisherKnockback : 0f);
+            HitStop.Do(finisher ? finisherHitStop : hitStopTime);
 
             // Заряженный удар взрывной модификацией отбрасывает врага:
             // чем дольше заряд, тем дальше.
-            if (strikeMod == LimbMod.Explosive && chargeTime >= chargedMinTime && !enemy.IsDead)
+            if (strikeMod == LimbMod.Explosive && chargeTime >= chargedMinTime && !enemy.IsDead && boss == null)
             {
                 float charge = Mathf.Clamp01(chargeTime / chargeMaxTime);
                 enemy.ApplyKnockback(enemy.transform.position - transform.position,

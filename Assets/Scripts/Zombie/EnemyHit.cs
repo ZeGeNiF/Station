@@ -65,4 +65,16 @@ public static class EnemyHit
             return false;
         return to.sqrMagnitude < 0.0001f || Vector3.Angle(attacker.forward, to) <= angle;
     }
+
+    // Робот прямо на пути рывка: впереди не дальше front и не дальше halfWidth в сторону.
+    public static bool InDashPath(Vector3 attacker, Vector3 direction, Vector3 player, float front, float halfWidth)
+    {
+        Vector3 rel = player - attacker;
+        rel.y = 0f;
+        direction.y = 0f;
+        direction.Normalize();
+        float along = Vector3.Dot(rel, direction);
+        float side = (rel - direction * along).magnitude;
+        return along >= -0.1f && along <= front && side <= halfWidth;
+    }
 }

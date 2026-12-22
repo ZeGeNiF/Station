@@ -24,6 +24,7 @@ public class PlayerDodge : MonoBehaviour
     private PlayerHealth health;
     private PlayerBlock block;
     private PlayerGrab grab;
+    private PlayerKnockdown knockdown;
     private PlayerLegGrab legGrab;
     private RobotCombat combat;
     private Animator animator;
@@ -63,6 +64,7 @@ public class PlayerDodge : MonoBehaviour
         health = GetComponent<PlayerHealth>();
         block = GetComponent<PlayerBlock>();
         grab = GetComponent<PlayerGrab>();
+        knockdown = GetComponent<PlayerKnockdown>();
         legGrab = GetComponent<PlayerLegGrab>();
         combat = GetComponent<RobotCombat>();
         animator = GetComponent<Animator>();
@@ -104,6 +106,10 @@ public class PlayerDodge : MonoBehaviour
 
         // Схваченный робот не может уклониться.
         if (grab != null && grab.IsGrabbed)
+            return;
+
+        // Лёжа тоже.
+        if (knockdown != null && knockdown.IsHelpless)
             return;
 
         // С Клещом на ноге тоже.

@@ -60,7 +60,10 @@ public class CutterAttacks : MonoBehaviour, IEnemyAttacks
     [SerializeField] private float dashSpeed = 11f;
     [Tooltip("Насколько рывок пролетает дальше места, где был робот, м.")]
     [SerializeField] private float dashOvershoot = 1.5f;
-    [SerializeField] private float dashHitRadius = 1.3f;
+    [Tooltip("Насколько впереди края тела рывок задевает робота, м.")]
+    [SerializeField] private float dashHitRadius = 0.7f;
+    [Tooltip("Ширина рывка в каждую сторону от линии движения, м.")]
+    [SerializeField] private float dashHalfWidth = 0.6f;
     [SerializeField] private float dashDamage = 30f;
     [SerializeField] private float dashPush = 2.5f;
     [SerializeField] private float dashBlockKnockback = 2.0f;
@@ -77,9 +80,14 @@ public class CutterAttacks : MonoBehaviour, IEnemyAttacks
     private EnemyVoice voice;
     private Coroutine running;
     private float nextTailTime;
+    private Rigidbody rbody;
+    private RigidbodyInterpolation baseInterpolation;
+    private bool defending;
     private float nextDashTime;
 
     public bool Busy => running != null;
+    public bool HasAttackArmor => running != null;
+    public bool Countering => defending;
 
     private void Awake()
     {
@@ -88,6 +96,9 @@ public class CutterAttacks : MonoBehaviour, IEnemyAttacks
         animator = GetComponentInChildren<Animator>();
         voice = GetComponent<EnemyVoice>();
         nextDashTime = Time.time + 1.5f;
+        rbody = GetComponent<Rigidbody>();
+        if (rbody != null)
+            baseInterpolation = rbody.interpolation;
     }
 
     private bool Interrupted => health.IsDead || health.IsKnockedBack || health.IsStunned;
@@ -105,22 +116,23 @@ public class CutterAttacks : MonoBehaviour, IEnemyAttacks
 
         Swing chosen = null;
 
-        // Зашёл сбоку или сзади — хвост.
-        if (distance <= tailSweep.reach && off > behindAngle && Time.time >= nextTailTime)
-            chosen = tailSweep;
-        else if (distance <= Mathf.Max(sweep.reach, doubleStrike.reach))
+        // Хвост вокруг себя — только ответ на серию ударов (TryCounter).
+        if (distance <= Mathf.Max(sweep.reach, doubleStrike.reach))
         {
+            // Робот сбоку или сзади — сначала развернуться к нему.
+            if (off > behindAngle)
+            {
+                Face(target.position);
+                return false;
+            }
             float s = distance <= sweep.reach ? sweep.chance : 0f;
             float d = distance <= doubleStrike.reach ? doubleStrike.chance : 0f;
-            float t = Time.time >= nextTailTime && distance <= tailSweep.reach ? tailSweep.chance : 0f;
-            float r = UnityEngine.Random.value * (s + d + t);
-            chosen = r < s ? sweep : r < s + d ? doubleStrike : tailSweep;
+            float r = UnityEngine.Random.value * (s + d);
+            chosen = r < s ? sweep : doubleStrike;
         }
 
         if (chosen != null)
         {
-            if (chosen == tailSweep)
-                nextTailTime = Time.time + tailCooldown;
             running = StartCoroutine(SwingRoutine(chosen, player));
         }
         else if (distance >= dashRange.x && distance <= dashRange.y && Time.time >= nextDashTime && AgentReady)
@@ -193,6 +205,10 @@ public class CutterAttacks : MonoBehaviour, IEnemyAttacks
         transform.rotation = Quaternion.LookRotation(dir);
 
         Trigger(dashTrigger, false);
+        // Сглаживание физического тела откатывает ручное перемещение — на время рывка выключаем.
+        RigidbodyInterpolation interpolation = rbody != null ? rbody.interpolation : RigidbodyInterpolation.None;
+        if (rbody != null)
+            rbody.interpolation = RigidbodyInterpolation.None;
         bool hit = false;
         float travelled = 0f;
         while (travelled < distance && !Interrupted && AgentReady)
@@ -205,6 +221,8 @@ public class CutterAttacks : MonoBehaviour, IEnemyAttacks
             if (blocked)
                 to2 = wall.position;
             transform.position = to2;
+            if (rbody != null)
+                rbody.position = to2;
             agent.nextPosition = to2;
             float moved = Vector3.Distance(from, to2);
             travelled += step;
@@ -216,7 +234,8 @@ public class CutterAttacks : MonoBehaviour, IEnemyAttacks
                 // От края тела Резака, а не от центра.
                 float body = agent.radius * transform.lossyScale.x;
                 var dodge = player.GetComponent<PlayerDodge>();
-                if (rel.magnitude - body <= dashHitRadius && (dodge == null || !dodge.IsInvulnerable))
+                if (EnemyHit.InDashPath(transform.position, dir, target.position, body + dashHitRadius, dashHalfWidth) &&
+                    (dodge == null || !dodge.IsInvulnerable))
                 {
                     hit = true;
                     Hit(player, dashDamage, dashWeights, dashBlockKnockback, dashPush);
@@ -230,6 +249,9 @@ public class CutterAttacks : MonoBehaviour, IEnemyAttacks
 
             yield return null;
         }
+
+        if (rbody != null)
+            rbody.interpolation = interpolation;
 
         Trigger(dashEndTrigger, false);
         t = 0f;
@@ -289,7 +311,9 @@ public class CutterAttacks : MonoBehaviour, IEnemyAttacks
     {
         if (animator == null || string.IsNullOrEmpty(name))
             return;
-        if (HasParameter(name))
+        if (animator.HasState(0, Animator.StringToHash(name)))
+            animator.CrossFadeInFixedTime(name, 0.08f, 0, 0f);
+        else if (HasParameter(name))
             animator.SetTrigger(name);
         else if (fallbackToAttack && HasParameter("Attack"))
             animator.SetTrigger("Attack");
@@ -310,8 +334,53 @@ public class CutterAttacks : MonoBehaviour, IEnemyAttacks
     {
     }
 
+    // Удар по Резаку: прерывает атаку. Во время защитного хвоста не вздрагивает.
+    public bool Interrupt()
+    {
+        if (defending)
+            return false;
+        StopRunning();
+        return true;
+    }
+
+    // Стойка пробита и робот бьёт дальше — резкий выход из вздрагивания в хвост вокруг себя (гипер-армор).
+    public bool TryCounter(PlayerHealth player)
+    {
+        if (defending)
+            return true;
+        if (player == null || player.IsDead || health.IsDead)
+            return false;
+        Vector3 to = player.transform.position - transform.position;
+        to.y = 0f;
+        if (to.magnitude > tailSweep.reach)
+            return false;
+        StopRunning();
+        nextTailTime = Time.time + tailCooldown;
+        running = StartCoroutine(Defense(SwingRoutine(tailSweep, player)));
+        return true;
+    }
+
+    private IEnumerator Defense(IEnumerator move)
+    {
+        defending = true;
+        yield return move;
+        defending = false;
+        running = null;
+    }
+
+    private void StopRunning()
+    {
+        if (running != null)
+            StopCoroutine(running);
+        running = null;
+        defending = false;
+        if (rbody != null)
+            rbody.interpolation = baseInterpolation;
+    }
+
     private void OnDisable()
     {
         running = null;
+        defending = false;
     }
 }

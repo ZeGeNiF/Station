@@ -11,6 +11,19 @@ public interface IEnemyAttacks
 
     // Начать атаку, если сейчас можно. true — атака началась.
     bool TryAttack(PlayerHealth player);
+
+    // Враг вздрогнул от удара: прервать атаку. false — сейчас вздрагивать нельзя
+    // (в прыжке, на ноге робота, при смене фазы).
+    bool Interrupt();
+
+    // Враг уже замахнулся: удар рукой его не сбивает (ногой — может).
+    bool HasAttackArmor { get; }
+
+    // Идёт ответная атака с бронёй: её не сбить ничем.
+    bool Countering { get; }
+
+    // Лимит оглушений исчерпан: ответная атака с бронёй. true — начата.
+    bool TryCounter(PlayerHealth player);
 }
 
 // Сборщик: удар сверху механической рукой, удар плечом и захват.
@@ -102,6 +115,10 @@ public class CollectorAttacks : MonoBehaviour, IEnemyAttacks
     private bool escaped;
 
     public bool Busy => running != null;
+    public bool HasAttackArmor => windup;
+    public bool Countering => countering;
+    private bool windup;
+    private bool countering;
     public bool IsHolding => heldGrab != null && heldGrab.IsGrabbed;
 
     private void Awake()
@@ -163,6 +180,7 @@ public class CollectorAttacks : MonoBehaviour, IEnemyAttacks
     private IEnumerator StrikeRoutine(Attack a, PlayerHealth player)
     {
         Trigger(a.trigger, true);
+        windup = true;
         float t = 0f;
         bool hit = false;
 
@@ -177,6 +195,7 @@ public class CollectorAttacks : MonoBehaviour, IEnemyAttacks
             if (!hit && t >= a.hitTime)
             {
                 hit = true;
+                windup = false;
                 if (EnemyHit.InReach(transform, player.transform, a.reach, a.angle))
                     Hit(player, a.damage, a.weights, a.blockKnockback, a.push);
             }
@@ -185,6 +204,8 @@ public class CollectorAttacks : MonoBehaviour, IEnemyAttacks
             yield return null;
         }
 
+        windup = false;
+        countering = false;
         running = null;
     }
 
@@ -359,7 +380,9 @@ public class CollectorAttacks : MonoBehaviour, IEnemyAttacks
         if (animator == null || string.IsNullOrEmpty(name))
             return;
 
-        if (HasParameter(name))
+        if (animator.HasState(0, Animator.StringToHash(name)))
+            animator.CrossFadeInFixedTime(name, 0.08f, 0, 0f);
+        else if (HasParameter(name))
             animator.SetTrigger(name);
         else if (fallbackToAttack && HasParameter("Attack"))
             animator.SetTrigger("Attack");
@@ -378,6 +401,32 @@ public class CollectorAttacks : MonoBehaviour, IEnemyAttacks
     // Клип атаки зомби зовёт DealDamage событием. Урон Сборщик считает сам.
     public void DealDamage()
     {
+    }
+
+    public bool Interrupt()
+    {
+        if (running != null)
+            StopCoroutine(running);
+        running = null;
+        windup = false;
+        countering = false;
+        ReleaseHeld();
+        return true;
+    }
+
+    // Ответ на серию ударов: удар плечом с бронёй, если робот рядом.
+    public bool TryCounter(PlayerHealth player)
+    {
+        if (player == null || player.IsDead || health.IsDead || IsHolding)
+            return false;
+        if (!EnemyHit.InReach(transform, player.transform, shoulder.reach + 0.4f, 180f))
+            return false;
+        Interrupt();
+        countering = true;
+        running = StartCoroutine(StrikeRoutine(shoulder, player));
+        if (voice != null)
+            voice.Attack();
+        return true;
     }
 
     private void OnDisable()

@@ -11,7 +11,7 @@ using UnityEngine;
 public class ExplosiveMod : MonoBehaviour
 {
     [Header("Взрыв")]
-    [SerializeField] private float radius = 2f;
+    [SerializeField] private float radius = 3.5f;
     [SerializeField] private float enemyDamage = 70f;
     [Tooltip("Урон корпусу самого робота.")]
     [SerializeField] private float selfDamage = 8f;
@@ -21,7 +21,7 @@ public class ExplosiveMod : MonoBehaviour
     [Header("Вспышка")]
     [SerializeField] private Color flashColor = new Color(1f, 0.55f, 0.2f);
     [SerializeField] private float flashIntensity = 12f;
-    [SerializeField] private float flashRange = 6f;
+    [SerializeField] private float flashRange = 9f;
     [SerializeField] private float flashTime = 0.4f;
 
     [Header("Цвет нагрева: железо → жёлтая → оранжевая → красная")]

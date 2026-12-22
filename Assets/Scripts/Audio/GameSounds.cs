@@ -21,7 +21,8 @@ public enum SoundType
     DoorUnlocked,
     Alarm,
     GameOver,
-    Finish
+    Finish,
+    Explosion
 }
 
 // Все звуковые эффекты игры в одном месте.

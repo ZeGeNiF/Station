@@ -28,6 +28,49 @@ public class ZombieHealth : MonoBehaviour
     public bool IsDead { get; private set; }
     public bool IsKnockedBack { get; private set; }
 
+    // Стан: враг замирает на месте, не ходит и не бьёт.
+    public bool IsStunned => !IsDead && Time.time < stunnedUntil;
+    private float stunnedUntil = -1f;
+    private bool stunApplied;
+
+    public void Stun(float duration)
+    {
+        if (IsDead || duration <= 0f)
+            return;
+
+        stunnedUntil = Mathf.Max(stunnedUntil, Time.time + duration);
+
+        if (stunApplied)
+            return;
+        stunApplied = true;
+
+        if (agent != null && agent.enabled && agent.isOnNavMesh)
+        {
+            agent.isStopped = true;
+            agent.velocity = Vector3.zero;
+        }
+
+        if (animator != null)
+        {
+            // Замороженная анимация заодно не даст сработать удару по событию.
+            animator.ResetTrigger("Attack");
+            animator.SetFloat("Speed", 0f);
+            animator.speed = 0f;
+        }
+    }
+
+    private void Update()
+    {
+        if (stunApplied && !IsStunned)
+        {
+            stunApplied = false;
+            if (animator != null)
+                animator.speed = 1f;
+            if (!IsDead && agent != null && agent.enabled && agent.isOnNavMesh)
+                agent.isStopped = false;
+        }
+    }
+
     private void Awake()
     {
         currentHealth = maxHealth;
@@ -58,7 +101,8 @@ public class ZombieHealth : MonoBehaviour
             Die();
     }
 
-    public void ApplyKnockback(Vector3 direction)
+    // strength — во сколько раз сильнее обычного толчка.
+    public void ApplyKnockback(Vector3 direction, float strength = 1f)
     {
         if (IsDead || rb == null)
             return;
@@ -68,11 +112,11 @@ public class ZombieHealth : MonoBehaviour
             StopCoroutine(knockbackCoroutine);
 
         knockbackCoroutine = StartCoroutine(
-            KnockbackRoutine(direction)
+            KnockbackRoutine(direction, strength)
         );
     }
 
-    private IEnumerator KnockbackRoutine(Vector3 direction)
+    private IEnumerator KnockbackRoutine(Vector3 direction, float strength)
     {
         IsKnockedBack = true;
 
@@ -104,7 +148,7 @@ public class ZombieHealth : MonoBehaviour
             direction.Normalize();
 
             rb.AddForce(
-                direction * knockbackImpulse,
+                direction * knockbackImpulse * strength,
                 ForceMode.Impulse
             );
         }
@@ -166,6 +210,11 @@ public class ZombieHealth : MonoBehaviour
 
         IsDead = true;
         IsKnockedBack = false;
+
+        // Смерть в стане: анимация смерти должна играть.
+        stunApplied = false;
+        if (animator != null)
+            animator.speed = 1f;
 
         if (TryGetComponent(out EnemyVoice voice))
             voice.Death();

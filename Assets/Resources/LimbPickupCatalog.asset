@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 246a130493f4f144c9219241aa7ecb96, type: 3}
+  m_Name: LimbPickupCatalog
+  m_EditorClassIdentifier: Assembly-CSharp::LimbPickupCatalog
+  entries:
+  - kind: 0
+    mod: 0
+    prefab: {fileID: 8564820541998539963, guid: b013a5462c82c944f85c1b95aa2a6aab, type: 3}
+  - kind: 0
+    mod: 1
+    prefab: {fileID: 3241685571420857315, guid: 257681cb01cd4e244ac099e3b2d5167e, type: 3}
+  - kind: 1
+    mod: 0
+    prefab: {fileID: 3338688057908675381, guid: c9d952bb9b878c447a63c3e6d5962035, type: 3}
+  - kind: 1
+    mod: 1
+    prefab: {fileID: 4038095190373042238, guid: 0e69d1ab95f86534985ae3e05c3fcfe1, type: 3}
+  - kind: 0
+    mod: 2
+    prefab: {fileID: 3241685571420857315, guid: 8a60bb252ae510b47b29190ee8e3b148, type: 3}
+  - kind: 1
+    mod: 2
+    prefab: {fileID: 4038095190373042238, guid: 3c8e966ace9d6c24abd63d0a2804a865, type: 3}
+  - kind: 0
+    mod: 3
+    prefab: {fileID: 8564820541998539963, guid: 8235d00524bf977479b98448cad38a58, type: 3}
+  - kind: 1
+    mod: 3
+    prefab: {fileID: 3338688057908675381, guid: 8c0ca5681a84f4c4cbab6067a0176e28, type: 3}

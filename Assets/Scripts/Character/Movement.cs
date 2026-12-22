@@ -9,11 +9,25 @@ public class Movement : MonoBehaviour
     InputAction moveAction;
     Animator animator;
     PlayerAim playerAim;
+    RobotCombat combat;
+    PlayerHealth health;
+    PlayerBlock block;
+    PlayerDodge dodge;
+    PlayerGrab grab;
+    PlayerLegGrab legGrab;
     Rigidbody body;
     CapsuleCollider capsule;
 
     [SerializeField] float speed = 5f;
     [SerializeField] float rotationSpeed = 15f;
+
+    [Header("Без ног")]
+    [Tooltip("Доля скорости на одной ноге.")]
+    [Range(0f, 1f)][SerializeField] float oneLegSpeedFactor = 0.5f;
+    [Tooltip("Доля скорости совсем без ног (позже здесь будет ползание).")]
+    [Range(0f, 1f)][SerializeField] float noLegsSpeedFactor = 0.25f;
+    [Tooltip("Множитель скорости за каждую ногу с молотом.")]
+    [Range(0f, 1f)][SerializeField] float hammerLegSpeedFactor = 0.85f;
     [SerializeField] Transform cameraTransform;
 
     [Header("Поверхности")]
@@ -49,7 +63,7 @@ public class Movement : MonoBehaviour
         playerInput = GetComponent<PlayerInput>();
         animator = GetComponent<Animator>();
 
-        moveAction = playerInput.actions.FindAction("Move");
+        moveAction = GameControls.Move;
 
         if (cameraTransform == null && Camera.main != null)
         { 
@@ -57,7 +71,52 @@ public class Movement : MonoBehaviour
         }
 
         playerAim = GetComponent<PlayerAim>();
+        combat = GetComponent<RobotCombat>();
+        health = GetComponent<PlayerHealth>();
+        block = GetComponent<PlayerBlock>();
+        dodge = GetComponent<PlayerDodge>();
+        grab = GetComponent<PlayerGrab>();
+        legGrab = GetComponent<PlayerLegGrab>();
     }
+
+    bool IsBlocking => block != null && block.IsBlocking;
+    bool IsStunned => (block != null && block.IsStunned) || (grab != null && grab.IsGrabbed);
+    bool IsDodging => dodge != null && dodge.IsDodging;
+
+    // Чем меньше ног осталось, тем медленнее робот.
+    float SpeedFactor
+    {
+        get
+        {
+            float factor = 1f;
+
+            if (health != null)
+            {
+                switch (health.LegCount)
+                {
+                    case 2: factor = 1f; break;
+                    case 1: factor = oneLegSpeedFactor; break;
+                    default: factor = noLegsSpeedFactor; break;
+                }
+
+                factor *= Mathf.Pow(hammerLegSpeedFactor, health.HammerLegCount);
+            }
+
+            // Клещ на ноге тормозит.
+            if (legGrab != null)
+                factor *= legGrab.SpeedFactor;
+
+            // В блоке робот идёт медленно.
+            if (IsBlocking)
+                factor *= block.MoveSpeedFactor;
+
+            return factor;
+        }
+    }
+
+    // Во время удара робот не ходит от клавиш:
+    // двигает его только шаг из самой анимации удара.
+    bool IsAttacking => combat != null && combat.IsAttacking;
 
     private void FixedUpdate()
     {
@@ -87,7 +146,7 @@ public class Movement : MonoBehaviour
 
     void MovePlayer()
     {
-        Vector3 input = moveAction.ReadValue<Vector3>();
+        Vector3 input = IsAttacking || IsStunned || IsDodging ? Vector3.zero : GameControls.Move.ReadValue<Vector3>();
 
         //направление движения относильно от камеры
         Vector3 forward = cameraTransform.forward;
@@ -103,14 +162,25 @@ public class Movement : MonoBehaviour
         direction = Vector3.ClampMagnitude(direction, 1f);
 
         //Движения персонажа
-        Vector3 velocity = direction * speed + rootMotion / Time.fixedDeltaTime;
+        Vector3 velocity = direction * speed * SpeedFactor + rootMotion / Time.fixedDeltaTime;
+
+        // Сильный удар в блок отталкивает назад; стены и враги не пропускают.
+        if (block != null)
+            velocity += block.PushVelocity;
+
+        // Рывок уклонения заменяет обычный шаг.
+        if (IsDodging)
+            velocity += dodge.Velocity;
         velocity.y = 0f;
         rootMotion = Vector3.zero;
 
         ApplyVelocity(velocity);
 
         //Поворот в направления движения
-        if ((playerAim == null || !playerAim.IsAiming) 
+        // В блоке робот смотрит туда же, куда смотрел (или на цель прицела),
+        // и отходит, не поворачиваясь спиной.
+        if ((playerAim == null || !playerAim.IsAiming)
+            && !IsBlocking
             && direction.sqrMagnitude > 0.01f)
         {
             Quaternion targetRotation = Quaternion.LookRotation(direction);
@@ -260,7 +330,7 @@ public class Movement : MonoBehaviour
 
     void UpdateAnimation()
     {
-        Vector3 input = moveAction.ReadValue<Vector3>();
+        Vector3 input = IsAttacking || IsStunned || IsDodging ? Vector3.zero : GameControls.Move.ReadValue<Vector3>();
         input.y = 0f;
 
         float animationSpeed = input.sqrMagnitude > 0.01f ? 0.4f : 0f;

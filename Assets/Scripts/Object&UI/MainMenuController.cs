@@ -71,6 +71,14 @@ public class MainMenuController : MonoBehaviour
         if (!gameStarted)
             return;
 
+        // Esc при открытом меню ремонта закрывает только его.
+        if (RepairMenu.IsOpen)
+            return;
+
+        // Esc во время назначения клавиши отменяет только назначение.
+        if (ControlsPage.BlocksEscape)
+            return;
+
         if (Keyboard.current != null &&
             Keyboard.current.escapeKey.wasPressedThisFrame)
         {

@@ -1332,9 +1332,9 @@ MonoBehaviour:
   cargoStep: 2.1
   arenaHalfSize: 11
   enemyPrefabs:
-  - {fileID: 4986041111408773185, guid: cc2aa72ab8f9c2947a5e2f099a7b3d81, type: 3}
-  - {fileID: 1685249255139952424, guid: d6fcf027433bdcb459b259ff82b09dae, type: 3}
-  - {fileID: 3434758921717266041, guid: b787f6ef2f0d4764693d217955d4feab, type: 3}
+  - {fileID: 3434758921717266041, guid: 92c4f4f461e440244a228c11da700729, type: 3}
+  - {fileID: 1685249255139952424, guid: d395aab11fd37124fa8fc56e7980f0d5, type: 3}
+  - {fileID: 3434758921717266041, guid: cbfc55fe8d57ed446bd786c3bc67965c, type: 3}
   enemyCount: 220
   enemyParent: {fileID: 829773225}
   lightCount: 36

@@ -13,9 +13,16 @@ public class MedkitInventory : MonoBehaviour
 
     [Header("Лечение")]
     [SerializeField] private PlayerHealth playerHealth;
-    [SerializeField] private Key healKey = Key.H;
 
     public bool IsFull => medkits >= maxMedkits;
+    public int Count => medkits;
+
+    private RepairMenu repairMenu;
+
+    private void Awake()
+    {
+        repairMenu = GetComponent<RepairMenu>();
+    }
 
     private void Start()
     {
@@ -25,12 +32,19 @@ public class MedkitInventory : MonoBehaviour
 
     void Update()
     {
-        if (Keyboard.current == null)
-            return;
-
-        if (Keyboard.current[healKey].wasPressedThisFrame)
+        if (GameControls.Pressed(GameAction.RepairMenu))
         {
-            UseMedkit();
+            // Если есть меню ремонта, H открывает его и игрок
+            // сам выбирает часть; иначе набор чинит всё сразу.
+            if (repairMenu != null)
+            {
+                if (!RepairMenu.IsOpen)
+                    repairMenu.TryOpen();
+            }
+            else
+            {
+                UseMedkit();
+            }
         }
     }
 
@@ -47,6 +61,18 @@ public class MedkitInventory : MonoBehaviour
 
         Debug.Log("Аптечка подобрана. Колличество: " + medkits);
 
+        return true;
+    }
+
+    // Потратить один набор (для меню ремонта).
+    public bool UseOne()
+    {
+        if (medkits <= 0)
+            return false;
+
+        medkits--;
+        UpdateUI();
+        Debug.Log("Ремонтный набор использован. Осталось: " + medkits);
         return true;
     }
 

@@ -20,6 +20,8 @@ public class RoomEnemy : MonoBehaviour
     [SerializeField] private float attackDistance = 0.9f;
     [SerializeField] private float attackCooldown = 1.5f;
     [SerializeField] private float turnSpeed = 360f;
+    [Tooltip("Для врагов со своими атаками: если ни одна не достаёт, враг подходит до этого расстояния.")]
+    [SerializeField] private float closeDistance = 1.2f;
 
     [Header("Движение")]
     [Tooltip("Как часто враг заново ищет путь, в секундах.")]
@@ -35,6 +37,7 @@ public class RoomEnemy : MonoBehaviour
     private ZombieHealth health;
     private PlayerHealth playerHealth;
     private EnemyVoice voice;
+    private IEnemyAttacks attacks;
 
     private State currentState = State.Idle;
     private Vector3 homePosition;
@@ -52,6 +55,7 @@ public class RoomEnemy : MonoBehaviour
         animator = GetComponentInChildren<Animator>();
         health = GetComponent<ZombieHealth>();
         voice = GetComponent<EnemyVoice>();
+        attacks = GetComponent<IEnemyAttacks>();
 
         // Комнату можно не назначать вручную,
         // если враг лежит внутри её объекта.
@@ -73,8 +77,18 @@ public class RoomEnemy : MonoBehaviour
 
     private void Update()
     {
-        if (health != null && (health.IsDead || health.IsKnockedBack))
+        if (health != null && (health.IsDead || health.IsKnockedBack || health.IsStunned))
             return;
+
+        // Атака со своей логикой (Сборщик): пока она идёт, враг стоит.
+        if (attacks != null && attacks.Busy)
+        {
+            if (agent != null && agent.enabled && agent.isOnNavMesh)
+                agent.isStopped = true;
+            if (animator != null)
+                animator.SetFloat(SpeedParameter, 0f);
+            return;
+        }
 
         if (agent == null || !agent.enabled || !agent.isOnNavMesh)
             return;
@@ -180,6 +194,20 @@ public class RoomEnemy : MonoBehaviour
 
         if (Time.time >= nextAttackTime)
         {
+            if (attacks != null)
+            {
+                if (attacks.TryAttack(playerHealth))
+                    nextAttackTime = Time.time + attackCooldown;
+                else if (toPlayer.magnitude > closeDistance)
+                {
+                    // Ни одна атака сейчас не достаёт — подходим ближе.
+                    agent.isStopped = false;
+                    agent.stoppingDistance = closeDistance * 0.8f;
+                    MoveTo(room.Player.position);
+                }
+                return;
+            }
+
             nextAttackTime = Time.time + attackCooldown;
 
             if (animator != null)

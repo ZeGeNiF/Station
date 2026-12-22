@@ -303,6 +303,14 @@ MonoBehaviour:
     volume: 0.4
     pitchSpread: 0
     minInterval: 1
+  - type: 17
+    clips:
+    - {fileID: 8300000, guid: 63b7f896a0edc234196003c556e93f89, type: 3}
+    - {fileID: 8300000, guid: 7c4849fa440d83640a075aeb19529837, type: 3}
+    - {fileID: 8300000, guid: 27b1d6e5598dc9b4c9704c988daa2a26, type: 3}
+    volume: 0.8
+    pitchSpread: 0.08
+    minInterval: 0.1
 --- !u!114 &6413363233723935244
 MonoBehaviour:
   m_ObjectHideFlags: 0

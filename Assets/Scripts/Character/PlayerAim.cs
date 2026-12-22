@@ -19,18 +19,29 @@ public class PlayerAim : MonoBehaviour
 
     private void Update()
     {
-        if (Mouse.current == null)
-            return;
+        // Прицел (по умолчанию СКМ). По умолчанию — переключение нажатием,
+        // в настройках можно выбрать удержание.
+        bool pressed = GameControls.Pressed(GameAction.Aim);
+        bool released = GameControls.Released(GameAction.Aim);
+        bool toggleMode = ControlSettings.AimToggle;
 
-        if (Mouse.current.rightButton.wasPressedThisFrame)
+        if (pressed)
         {
-            aimButtonHeld = true;
+            if (toggleMode && aimButtonHeld)
+            {
+                aimButtonHeld = false;
+                StopAiming();
+                return;
+            }
 
             RefreshTargets();
             SetTarget(FindNearestEnemy());
+
+            // В режиме переключения без врагов рядом прицел не включается.
+            aimButtonHeld = !toggleMode || currentTarget != null;
         }
 
-        if (Mouse.current.rightButton.wasReleasedThisFrame)
+        if (released && !toggleMode)
         {
             aimButtonHeld = false;
             StopAiming();
@@ -42,9 +53,17 @@ public class PlayerAim : MonoBehaviour
 
         RefreshTargets();
 
-        if (currentTarget == null || currentTarget.IsDead)
+        if (currentTarget == null || currentTarget.IsDead || !targets.Contains(currentTarget))
         {
             SetTarget(FindNearestEnemy());
+
+            // Цели кончились (все убиты или ушли далеко) — включённый прицел гаснет сам.
+            if (toggleMode && currentTarget == null)
+            {
+                aimButtonHeld = false;
+                StopAiming();
+                return;
+            }
         }
 
         HandleScrollInput();
@@ -56,19 +75,11 @@ public class PlayerAim : MonoBehaviour
 
     private void HandleScrollInput()
     {
-        if (Keyboard.current == null)
-            return;
-
-        // X — следующая цель
-        if (Keyboard.current.xKey.wasPressedThisFrame)
-        {
+        // По умолчанию колёсико вперёд — следующая цель, назад — предыдущая.
+        if (GameControls.Pressed(GameAction.NextTarget))
             SwitchTarget(true);
-        }
-        // Z — предыдущая цель
-        else if (Keyboard.current.zKey.wasPressedThisFrame)
-        {
+        else if (GameControls.Pressed(GameAction.PrevTarget))
             SwitchTarget(false);
-        }
     }
 
 

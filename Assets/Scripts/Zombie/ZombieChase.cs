@@ -47,7 +47,7 @@ public class ZombieChase : MonoBehaviour
     private void Update()
     {
         if (zombieHealth != null &&
-            (zombieHealth.IsDead || zombieHealth.IsKnockedBack))
+            (zombieHealth.IsDead || zombieHealth.IsKnockedBack || zombieHealth.IsStunned))
             return;
 
         if (agent == null || !agent.enabled || !agent.isOnNavMesh)

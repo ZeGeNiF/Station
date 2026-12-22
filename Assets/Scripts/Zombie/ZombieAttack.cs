@@ -8,6 +8,12 @@ public class ZombieAttack : MonoBehaviour
     [SerializeField] private Transform attackPoint;
     [SerializeField] private Transform player;
 
+    [Tooltip("На сколько метров удар отталкивает игрока в блоке. 0 — обычный удар, у сильных врагов больше.")]
+    [SerializeField] private float blockKnockback = 0f;
+
+    [Tooltip("Шансы попасть по частям тела (относительные веса).")]
+    [SerializeField] private HitWeights hitWeights = new HitWeights(10f, 40f, 40f, 10f);
+
     private void Start()
     {
         // Если игрок не назначен вручную, находим его по тегу.
@@ -23,6 +29,10 @@ public class ZombieAttack : MonoBehaviour
 
     public void DealDamage()
     {
+        // Враг в стане (например, под пилой) не бьёт.
+        if (TryGetComponent(out ZombieHealth health) && health.IsStunned)
+            return;
+
         if (attackPoint == null)
         {
             Debug.LogWarning("Не назначен Attack Point у зомби.", this);
@@ -48,36 +58,24 @@ public class ZombieAttack : MonoBehaviour
             attackRadius
         );
 
-        BodyHitbox closestHitbox = null;
-        float closestDistance = float.MaxValue;
-
+        // Удар достал робота, если в зону попал хоть один его хитбокс.
+        // Какая часть пострадает — решают веса, а не близость хитбокса.
+        PlayerHealth target = null;
         foreach (Collider hit in hits)
         {
-            BodyHitbox hitbox = hit.GetComponent<BodyHitbox>();
-
-            if (hitbox == null)
-                continue;
-
-            float distance = Vector3.Distance(
-                attackPoint.position,
-                hit.ClosestPoint(attackPoint.position)
-            );
-
-            if (distance < closestDistance)
+            if (hit.GetComponent<BodyHitbox>() != null)
             {
-                closestDistance = distance;
-                closestHitbox = hitbox;
+                target = hit.GetComponentInParent<PlayerHealth>();
+                if (target != null)
+                    break;
             }
         }
 
-        if (closestHitbox != null)
-        {
-            closestHitbox.TakeHit(attackDamage);
-        }
-        else
-        {
-            Debug.Log("Атака зомби не попала по хитбоксу.");
-        }
+        if (target == null)
+            return;
+
+        BodyPart part = EnemyHit.Pick(hitWeights, target);
+        target.TakeDamage(part, attackDamage, transform.position, blockKnockback);
     }
 
     private void OnDrawGizmosSelected()

@@ -164,6 +164,9 @@ public class RegulatorAttacks : MonoBehaviour, IEnemyAttacks
     public bool Busy => running != null;
     public bool HasAttackArmor => running != null;
     public bool Countering => defending || phaseShift;
+    public bool Exposed => false;
+    // Ответный удар по полу и смену фазы не остановить и пилой.
+    public bool Halt() => Interrupt();
 
     // Окно для контратаки: кулак в полу, оглушён у стены, отшатнулся после вырывания.
     public bool IsOpen { get; private set; }
@@ -266,7 +269,9 @@ public class RegulatorAttacks : MonoBehaviour, IEnemyAttacks
             return true;
         }
 
-        if (distance >= dashRange.x && distance <= dashRange.y && Time.time >= nextDashTime && AgentReady)
+        if (distance >= dashRange.x && distance <= dashRange.y && Time.time >= nextDashTime && AgentReady &&
+            // Перед ним колонна или мебель — сначала обходит, таранит потом.
+            EnemyPath.ClearForDash(transform.position, player.transform.position, agent.radius * transform.lossyScale.x))
         {
             nextDashTime = Time.time + dashCooldown * CooldownFactor;
             running = StartCoroutine(DashRoutine(player));
@@ -539,8 +544,12 @@ public class RegulatorAttacks : MonoBehaviour, IEnemyAttacks
             float step = dashSpeed * LegFactor * Dt;
             Vector3 from = transform.position;
             Vector3 to = from + dir * step;
-            if (NavMesh.Raycast(from, to, out NavMeshHit edge, NavMesh.AllAreas))
+            // Граница комнаты — та же стена: в проём двери или камеры он не вылетает.
+            bool leaves = roomEnemy != null && roomEnemy.LeavesRoom(from, to + dir * body);
+            if (NavMesh.Raycast(from, to, out NavMeshHit edge, NavMesh.AllAreas) || leaves)
             {
+                if (leaves)
+                    edge.position = from;
                 transform.position = edge.position;
                 if (rbody != null)
                     rbody.position = edge.position;

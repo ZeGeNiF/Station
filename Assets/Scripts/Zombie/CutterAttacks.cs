@@ -49,6 +49,12 @@ public class CutterAttacks : MonoBehaviour, IEnemyAttacks
     [Tooltip("Если робот дальше этого угла от взгляда (сбоку или сзади) — бьёт хвостом.")]
     [SerializeField] private float behindAngle = 70f;
     [SerializeField] private float tailCooldown = 4f;
+    [Tooltip("Робот подошёл ближе этого — крутится хвостом и отталкивает его, м.")]
+    [SerializeField] private float closeSpinRange = 2f;
+    [Tooltip("После рывка не крутится, пока не потеряет столько здоровья.")]
+    [SerializeField] private float spinUnlockDamage = 100f;
+    [Tooltip("Если после рывка его не бьют столько секунд, хвост снова доступен.")]
+    [SerializeField] private float spinLockTime = 2f;
 
     [Header("Рывок")]
     [SerializeField] private string dashWindupTrigger = "DashWindup";
@@ -69,12 +75,13 @@ public class CutterAttacks : MonoBehaviour, IEnemyAttacks
     [SerializeField] private float dashBlockKnockback = 2.0f;
     [SerializeField] private HitWeights dashWeights = new HitWeights(10f, 50f, 40f, 0f);
     [Tooltip("Сколько Резак приходит в себя после рывка — окно для атаки, с.")]
-    [SerializeField] private float dashRecovery = 0.7f;
+    [SerializeField] private float dashRecovery = 1.2f;
     [SerializeField] private float dashCooldown = 6f;
 
     [SerializeField] private float turnSpeed = 240f;
 
     private ZombieHealth health;
+    private RoomEnemy roomEnemy;
     private NavMeshAgent agent;
     private Animator animator;
     private EnemyVoice voice;
@@ -86,12 +93,26 @@ public class CutterAttacks : MonoBehaviour, IEnemyAttacks
     private float nextDashTime;
 
     public bool Busy => running != null;
-    public bool HasAttackArmor => running != null;
+    public bool HasAttackArmor => running != null && !exposed;
     public bool Countering => defending;
+    // Приходит в себя после рывка: первый же удар оглушает.
+    public bool Exposed => exposed;
+    private bool exposed;
+
+    // Сам хвост вокруг себя пилой не остановить: он для того и нужен, чтобы отогнать робота.
+    public bool Halt()
+    {
+        if (defending)
+            return false;
+        StopRunning();
+        return true;
+    }
 
     private void Awake()
     {
         health = GetComponent<ZombieHealth>();
+        roomEnemy = GetComponent<RoomEnemy>();
+        health.Damaged += OnDamaged;
         agent = GetComponent<NavMeshAgent>();
         animator = GetComponentInChildren<Animator>();
         voice = GetComponent<EnemyVoice>();
@@ -102,6 +123,18 @@ public class CutterAttacks : MonoBehaviour, IEnemyAttacks
     }
 
     private bool Interrupted => health.IsDead || health.IsKnockedBack || health.IsStunned;
+
+    private float spinLockedUntil = -1f;
+    private float spinUnlockHealth;
+
+    // Только что был рывок: роботу дают время побить его.
+    private bool SpinLocked => Time.time < spinLockedUntil && health.Health > spinUnlockHealth;
+
+    private void OnDamaged(float amount)
+    {
+        if (SpinLocked)
+            spinLockedUntil = Mathf.Max(spinLockedUntil, Time.time + spinLockTime);
+    }
 
     public bool TryAttack(PlayerHealth player)
     {
@@ -116,7 +149,16 @@ public class CutterAttacks : MonoBehaviour, IEnemyAttacks
 
         Swing chosen = null;
 
-        // Хвост вокруг себя — только ответ на серию ударов (TryCounter).
+        // Робот вплотную — хвост вокруг себя, чтобы оттолкнуть. Его ничем не сбить.
+        if (distance <= closeSpinRange && Time.time >= nextTailTime && !SpinLocked)
+        {
+            nextTailTime = Time.time + tailCooldown;
+            running = StartCoroutine(Defense(SwingRoutine(tailSweep, player)));
+            if (voice != null)
+                voice.Attack();
+            return true;
+        }
+
         if (distance <= Mathf.Max(sweep.reach, doubleStrike.reach))
         {
             // Робот сбоку или сзади — сначала развернуться к нему.
@@ -135,7 +177,8 @@ public class CutterAttacks : MonoBehaviour, IEnemyAttacks
         {
             running = StartCoroutine(SwingRoutine(chosen, player));
         }
-        else if (distance >= dashRange.x && distance <= dashRange.y && Time.time >= nextDashTime && AgentReady)
+        else if (distance >= dashRange.x && distance <= dashRange.y && Time.time >= nextDashTime && AgentReady &&
+            EnemyPath.ClearForDash(transform.position, target.position, agent.radius * transform.lossyScale.x))
         {
             nextDashTime = Time.time + dashCooldown;
             running = StartCoroutine(DashRoutine(player));
@@ -220,6 +263,12 @@ public class CutterAttacks : MonoBehaviour, IEnemyAttacks
             bool blocked = NavMesh.Raycast(from, to2, out NavMeshHit wall, NavMesh.AllAreas);
             if (blocked)
                 to2 = wall.position;
+            // За пределы комнаты (в проём двери) рывок не выносит.
+            if (roomEnemy != null && roomEnemy.LeavesRoom(from, to2 + dir * (agent.radius * transform.lossyScale.x)))
+            {
+                blocked = true;
+                to2 = from;
+            }
             transform.position = to2;
             if (rbody != null)
                 rbody.position = to2;
@@ -254,6 +303,9 @@ public class CutterAttacks : MonoBehaviour, IEnemyAttacks
             rbody.interpolation = interpolation;
 
         Trigger(dashEndTrigger, false);
+        exposed = true;
+        spinUnlockHealth = health.Health - spinUnlockDamage;
+        spinLockedUntil = Time.time + dashRecovery + spinLockTime;
         t = 0f;
         while (t < dashRecovery && !Interrupted)
         {
@@ -261,6 +313,7 @@ public class CutterAttacks : MonoBehaviour, IEnemyAttacks
             yield return null;
         }
 
+        exposed = false;
         running = null;
     }
 
@@ -348,7 +401,7 @@ public class CutterAttacks : MonoBehaviour, IEnemyAttacks
     {
         if (defending)
             return true;
-        if (player == null || player.IsDead || health.IsDead)
+        if (player == null || player.IsDead || health.IsDead || SpinLocked)
             return false;
         Vector3 to = player.transform.position - transform.position;
         to.y = 0f;
@@ -374,6 +427,7 @@ public class CutterAttacks : MonoBehaviour, IEnemyAttacks
             StopCoroutine(running);
         running = null;
         defending = false;
+        exposed = false;
         if (rbody != null)
             rbody.interpolation = baseInterpolation;
     }
@@ -382,5 +436,6 @@ public class CutterAttacks : MonoBehaviour, IEnemyAttacks
     {
         running = null;
         defending = false;
+        exposed = false;
     }
 }

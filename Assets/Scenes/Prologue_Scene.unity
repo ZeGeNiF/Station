@@ -19467,7 +19467,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -20053,7 +20053,7 @@ Transform:
   m_GameObject: {fileID: 330585543}
   serializedVersion: 2
   m_LocalRotation: {x: 0.23911765, y: 0.3696438, z: -0.09904577, w: 0.89239913}
-  m_LocalPosition: {x: -184.12372, y: 4.7059984, z: -34.123726}
+  m_LocalPosition: {x: -9.623724, y: 5.000001, z: -10.323724}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -35224,6 +35224,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f6b9140d3adb3434e9ab34de585cc1aa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyRoom
+  chaseWholeRoom: 0
+  cells:
+  - {fileID: 1618394376}
+  - {fileID: 1728322730}
 --- !u!65 &608443664
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -50110,7 +50114,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -51067,7 +51071,7 @@ Transform:
   m_GameObject: {fileID: 904325204}
   serializedVersion: 2
   m_LocalRotation: {x: 0.23911765, y: 0.3696438, z: -0.09904577, w: 0.89239913}
-  m_LocalPosition: {x: -184.12373, y: 4.706006, z: -34.12373}
+  m_LocalPosition: {x: -9.623718, y: 5.0000014, z: -10.323717}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -67380,6 +67384,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAim
   aimRange: 8
   rotationSpeed: 8
+  leaveDelay: 0.5
 --- !u!114 &1135984967
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -67491,6 +67496,7 @@ MonoBehaviour:
   stanceState: CombatStance
   leftStanceState: CombatStance_L
   sideSwitchBlend: 0.2
+  autoFaceRange: 4
   finisherDamage: 1.25
   finisherKnockback: 1.6
   armPoise: 1
@@ -67505,6 +67511,7 @@ MonoBehaviour:
   sawDamagePerSecond: 22
   sawTickInterval: 0.2
   sawMaxTime: 2
+  sawHoldRange: 2.2
   sawLingerTime: 0.35
   sawStunExtra: 0.4
   sawBounceRecoil: 0.6
@@ -68944,6 +68951,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f6b9140d3adb3434e9ab34de585cc1aa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyRoom
+  chaseWholeRoom: 1
+  cells: []
 --- !u!65 &1155311579
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -88711,6 +88720,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f6b9140d3adb3434e9ab34de585cc1aa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyRoom
+  chaseWholeRoom: 0
+  cells: []
 --- !u!65 &1463180203
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -96292,6 +96303,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CellZone
   size: {x: 3.2, y: 4, z: 2.8}
   center: {x: 0, y: 2, z: -1.55}
+  innerLight: {fileID: 451470222}
+  fadeTime: 0.25
+  threshold: 0.5
 --- !u!114 &1618394377
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -103009,6 +103023,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CellZone
   size: {x: 3.2, y: 4, z: 2.8}
   center: {x: 0, y: 2, z: -1.55}
+  innerLight: {fileID: 1852626805}
+  fadeTime: 0.25
+  threshold: 0.5
 --- !u!1 &1729497977
 GameObject:
   m_ObjectHideFlags: 0
@@ -105499,6 +105516,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f6b9140d3adb3434e9ab34de585cc1aa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyRoom
+  chaseWholeRoom: 0
+  cells: []
 --- !u!65 &1782106361
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -108628,6 +108647,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f6b9140d3adb3434e9ab34de585cc1aa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyRoom
+  chaseWholeRoom: 0
+  cells: []
 --- !u!65 &1831988874
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -118596,7 +118617,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2

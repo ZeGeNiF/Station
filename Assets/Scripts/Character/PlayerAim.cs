@@ -8,9 +8,13 @@ public class PlayerAim : MonoBehaviour
     [Header("Настройки прицеливания")]
     [SerializeField] private float aimRange = 8f;
     [SerializeField] private float rotationSpeed = 8f;
+    [Tooltip("Через сколько секунд после выхода из комнаты врага прицел снимается.")]
+    [SerializeField] private float leaveDelay = 0.5f;
+
     private ZombieHealth currentTarget;
     private bool isAiming;
     private bool aimButtonHeld;
+    private float lostTime;
 
     private readonly List<ZombieHealth> targets = new();
 
@@ -53,11 +57,18 @@ public class PlayerAim : MonoBehaviour
 
         RefreshTargets();
 
-        if (currentTarget == null || currentTarget.IsDead || !targets.Contains(currentTarget))
-        {
-            SetTarget(FindNearestEnemy());
+        // Живая цель держится, как бы далеко робот ни отошёл: сменить или снять её
+        // может только игрок. Сама она теряется, лишь когда робот ушёл из её комнаты.
+        bool lost = currentTarget != null && !currentTarget.IsDead && !SameRoom(currentTarget);
+        lostTime = lost ? lostTime + Time.deltaTime : 0f;
 
-            // Цели кончились (все убиты или ушли далеко) — включённый прицел гаснет сам.
+        // Цель убита — прицел переходит на ближайшего из оставшихся в бою.
+        if (currentTarget == null || currentTarget.IsDead || lostTime >= leaveDelay)
+        {
+            lostTime = 0f;
+            SetTarget(lost ? null : FindNearestEnemy());
+
+            // Бой кончился или робот ушёл — включённый прицел гаснет сам.
             if (toggleMode && currentTarget == null)
             {
                 aimButtonHeld = false;
@@ -97,12 +108,24 @@ public class PlayerAim : MonoBehaviour
             if (enemy == null || enemy.IsDead)
                 continue;
 
+            // Нынешняя цель всегда в списке, иначе колёсико её бы потеряло.
+            if (enemy == currentTarget)
+            {
+                targets.Add(enemy);
+                continue;
+            }
+
+            // Врагов за стеной и в тёмной камере прицел не видит.
+            if (enemy.Covered || !SameRoom(enemy))
+                continue;
+
             float distance = Vector3.Distance(
                 transform.position,
                 enemy.transform.position
             );
 
-            if (distance <= aimRange)
+            // Кто уже дерётся с роботом, доступен на любом расстоянии.
+            if (distance <= aimRange || enemy.TryGetComponent(out RoomEnemy fighter) && fighter.IsChasing)
                 targets.Add(enemy);
         }
 
@@ -119,6 +142,9 @@ public class PlayerAim : MonoBehaviour
             return distanceA.CompareTo(distanceB);
         });
     }
+
+    private bool SameRoom(ZombieHealth enemy) =>
+        !enemy.TryGetComponent(out RoomEnemy roomEnemy) || roomEnemy.SameRoom(transform.position);
 
     private ZombieHealth FindNearestEnemy()
     {

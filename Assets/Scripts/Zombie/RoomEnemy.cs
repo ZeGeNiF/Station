@@ -49,6 +49,13 @@ public class RoomEnemy : MonoBehaviour
     public bool IsChasing =>
         currentState == State.Chase && (health == null || !health.IsDead);
 
+    // Точка в той же комнате, что и враг.
+    public bool SameRoom(Vector3 point) => room == null || room.SameRoom(point);
+
+    // Рывок из from в to вынес бы врага за пределы комнаты (например, через дверь).
+    public bool LeavesRoom(Vector3 from, Vector3 to) =>
+        room != null && room.InsideWalls(from) && !room.InsideWalls(to);
+
     private void Awake()
     {
         agent = GetComponent<NavMeshAgent>();
@@ -151,11 +158,12 @@ public class RoomEnemy : MonoBehaviour
 
     private bool CanSeePlayer()
     {
-        if (room == null || !room.PlayerInside)
+        // Уже гонится — может преследовать и дальше своей зоны.
+        if (room == null || !(currentState == State.Chase ? room.KeepChasing : room.PlayerInside))
             return false;
 
         if (playerHealth == null)
-            playerHealth = room.Player.GetComponent<PlayerHealth>();
+            playerHealth = room.Target.GetComponent<PlayerHealth>();
 
         return playerHealth == null || !playerHealth.IsDead;
     }
@@ -170,14 +178,23 @@ public class RoomEnemy : MonoBehaviour
 
     private void Chase()
     {
-        Vector3 toPlayer = room.Player.position - transform.position;
+        Vector3 toPlayer = room.Target.position - transform.position;
         toPlayer.y = 0f;
+
+        // Из тёмной камеры, где его не видно, враг не бьёт — сначала выходит.
+        if (health != null && health.Covered)
+        {
+            agent.isStopped = false;
+            agent.stoppingDistance = closeDistance * 0.8f;
+            MoveTo(room.Target.position);
+            return;
+        }
 
         if (toPlayer.magnitude > attackDistance)
         {
             agent.isStopped = false;
             agent.stoppingDistance = attackDistance * 0.8f;
-            MoveTo(room.Player.position);
+            MoveTo(room.Target.position);
             return;
         }
 
@@ -203,7 +220,7 @@ public class RoomEnemy : MonoBehaviour
                     // Ни одна атака сейчас не достаёт — подходим ближе.
                     agent.isStopped = false;
                     agent.stoppingDistance = closeDistance * 0.8f;
-                    MoveTo(room.Player.position);
+                    MoveTo(room.Target.position);
                 }
                 return;
             }

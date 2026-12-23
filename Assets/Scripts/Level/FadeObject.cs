@@ -25,6 +25,11 @@ public class FadeObject : MonoBehaviour
     private MaterialPropertyBlock block;
 
     private bool visible = true;
+    // Стоит в тёмной камере, куда игрок не заглядывает.
+    private bool covered;
+    private const float CoverTime = 0.2f;
+    private float ownFadeTime;
+    private bool coverChanged;
     private bool seeThrough;
     private bool blocking;
 
@@ -40,8 +45,28 @@ public class FadeObject : MonoBehaviour
     private void Awake()
     {
         Init();
-        enabled = false;
+        // Узник камеры получает команду «появись», пока ещё выключен. Awake приходит позже,
+        // и засыпать посреди перехода нельзя: враг так и остался бы невидимым.
+        enabled = InTransition;
     }
+
+    private bool Shown => visible && !covered;
+
+    // Своя длительность появления вместо общей.
+    public void SetFadeTime(float seconds) => ownFadeTime = seconds;
+
+    public void SetCovered(bool value)
+    {
+        Init();
+        if (covered != value)
+            coverChanged = true;
+        Change(ref covered, value);
+    }
+
+    private bool InTransition =>
+        visibleProgress != (Shown ? 1f : 0f) ||
+        throughProgress != (seeThrough ? 1f : 0f) ||
+        blockingProgress != (blocking ? 1f : 0f);
 
     // Объект мог быть выключен до своего Awake (узник камеры), поэтому готовимся по требованию.
     private void Init()
@@ -72,7 +97,7 @@ public class FadeObject : MonoBehaviour
 
         if (instantly)
         {
-            visibleProgress = value ? 1f : 0f;
+            visibleProgress = Shown ? 1f : 0f;
             Apply(GetAlpha());
         }
     }
@@ -110,8 +135,10 @@ public class FadeObject : MonoBehaviour
     private void Update()
     {
         float step = Time.deltaTime / RoomVisibility.FadeTime;
+        float showStep = coverChanged ? Time.deltaTime / CoverTime
+            : ownFadeTime > 0f ? Time.deltaTime / ownFadeTime : step;
 
-        bool finished = Move(ref visibleProgress, visible, step) &
+        bool finished = Move(ref visibleProgress, Shown, showStep) &
                         Move(ref throughProgress, seeThrough, step) &
                         Move(ref blockingProgress, blocking, step);
 
@@ -121,7 +148,10 @@ public class FadeObject : MonoBehaviour
             Apply(alpha);
 
         if (finished)
+        {
+            coverChanged = false;
             enabled = false;
+        }
     }
 
     // Двигает переход к цели и сообщает, дошёл ли он до конца.

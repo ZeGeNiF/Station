@@ -88,6 +88,9 @@ public class TickAttacks : MonoBehaviour, IEnemyAttacks
     public bool Busy => running != null;
     public bool HasAttackArmor => windup;
     public bool Countering => countering;
+    public bool Exposed => false;
+    // Начатый отскок докручивается до конца (0,3 с), иначе Клещ зависнет в воздухе.
+    public bool Halt() => !countering && Interrupt();
     private bool windup;
     private bool countering;
     public bool IsLatched => heldBy != null;
@@ -143,7 +146,8 @@ public class TickAttacks : MonoBehaviour, IEnemyAttacks
             woken = true;
             return;
         }
-        if (fakeUsed || health.IsDead || IsLatched || physicsOff ||
+        // Под пилой не притворяется: держат крепко.
+        if (fakeUsed || health.HeldBySaw || health.IsDead || IsLatched || physicsOff ||
             health.Health > health.MaxHealth * fakeDeathBelow)
             return;
 
@@ -331,6 +335,10 @@ public class TickAttacks : MonoBehaviour, IEnemyAttacks
         // Прыгаем туда, где робот был в момент прыжка: уворот спасает.
         Vector3 end = start + forward * Mathf.Max(0f, distance - 0.35f);
         end.y = target.position.y;
+        // Стена или закрытая дверь на пути: прыжок кончается перед ней.
+        clearFrom = start;
+        if (EnemyPath.Blocked(start, end, 0f, 0.4f, out float free))
+            end = start + forward * Mathf.Max(0f, free - 0.35f);
 
         Trigger(leapTrigger, false);
         SetPhysics(false);
@@ -420,6 +428,7 @@ public class TickAttacks : MonoBehaviour, IEnemyAttacks
 
         Vector3 away = transform.position - player.transform.position;
         away.y = 0f;
+        clearFrom = player.transform.position;
         Unlatch();
         Land();
 
@@ -509,11 +518,18 @@ public class TickAttacks : MonoBehaviour, IEnemyAttacks
         }
     }
 
+    // Точка по нашу сторону стен: отсюда прыгали или здесь стоял робот.
+    private Vector3 clearFrom;
+
     private void Land()
     {
         Vector3 p = transform.position;
         if (NavMesh.SamplePosition(p, out NavMeshHit hit, 2f, NavMesh.AllAreas))
             p = hit.position;
+        // Ближайший пол оказался за стеной — приземляемся со своей стороны.
+        if (EnemyPath.Blocked(clearFrom, p, 0f, 0.4f, out _) &&
+            NavMesh.SamplePosition(clearFrom, out NavMeshHit near, 2f, NavMesh.AllAreas))
+            p = near.position;
         transform.position = p;
         transform.rotation = Quaternion.Euler(0f, transform.eulerAngles.y, 0f);
         SetPhysics(true);
@@ -639,6 +655,8 @@ public class TickAttacks : MonoBehaviour, IEnemyAttacks
         float distance = hopDistance;
         if (AgentReady && NavMesh.Raycast(transform.position, transform.position + away * distance, out NavMeshHit edge, NavMesh.AllAreas))
             distance = Mathf.Max(0f, edge.distance - 0.2f);
+        if (EnemyPath.Blocked(transform.position, transform.position + away * distance, 0f, 0.4f, out float free))
+            distance = Mathf.Max(0f, free - 0.4f);
         if (AgentReady)
         {
             agent.isStopped = true;

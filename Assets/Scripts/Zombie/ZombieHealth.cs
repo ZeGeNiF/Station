@@ -35,10 +35,16 @@ public class ZombieHealth : MonoBehaviour
     [SerializeField] private float poiseBreakTime = 1.2f;
     [Tooltip("Постоянная броня босса: добивание не отбрасывает и не оглушает сверх стойки.")]
     [SerializeField] private bool bossArmor = false;
+    [Tooltip("Сколько секунд терпит пилу, потом отвечает атакой с бронёй. 0 — пила держит до конца.")]
+    [SerializeField] private float sawPatience = 0f;
 
     [Header("Отталкивание от выстрелов")]
     [SerializeField] private float knockbackImpulse = 3f;
     [SerializeField] private float knockbackDuration = 0.25f;
+    [Tooltip("Какая доля толчка доходит до врага: 1 — весь, у тяжёлых меньше.")]
+    [SerializeField, Range(0f, 1f)] private float knockbackScale = 1f;
+    [Tooltip("Какую долю своей силы отлетевший враг передаёт тому, в кого врезался.")]
+    [SerializeField, Range(0f, 1f)] private float bumpTransfer = 0.6f;
     [SerializeField] private float navMeshSearchRadius = 5f;
 
     private float currentHealth;
@@ -48,6 +54,33 @@ public class ZombieHealth : MonoBehaviour
     private ZombieChase zombieChase;
     private ZombieAttack zombieAttack;
     private Coroutine knockbackCoroutine;
+
+    // Дольше промежутка между тиками пилы, чтобы стан не прерывался.
+    private const float sawHoldTime = 0.45f;
+    // Слабее этого толчок дальше не передаётся.
+    private const float minBump = 0.15f;
+    private static readonly System.Collections.Generic.List<ZombieHealth> all =
+        new System.Collections.Generic.List<ZombieHealth>();
+
+    public static System.Collections.Generic.IReadOnlyList<ZombieHealth> All => all;
+
+    // Стоит в тёмной камере содержания, игроку его не видно.
+    public bool Covered { get; private set; }
+    private FadeObject fade;
+
+    public void SetCovered(bool value)
+    {
+        if (Covered == value)
+            return;
+        Covered = value;
+        if (fade == null)
+            fade = GetComponentInChildren<FadeObject>(true);
+        if (fade != null)
+            fade.SetCovered(value);
+    }
+
+    private void OnEnable() => all.Add(this);
+    private void OnDisable() => all.Remove(this);
 
     public bool IsDead { get; private set; }
     public float Health => currentHealth;
@@ -59,6 +92,12 @@ public class ZombieHealth : MonoBehaviour
     // Сколько урона пришло (уже после всех множителей).
     public event System.Action<float> Damaged;
     public bool IsKnockedBack { get; private set; }
+
+    // Прямо сейчас его держит пила.
+    public bool HeldBySaw => Time.time < sawHeldUntil;
+    private float sawHeldUntil = -1f;
+    private float lastSawTime = -100f;
+    private float sawnFor;
 
     // Стан: враг замирает на месте, не ходит и не бьёт.
     public bool IsStunned => !IsDead && (Time.time < stunnedUntil || Time.time < flinchUntil);
@@ -144,6 +183,10 @@ public class ZombieHealth : MonoBehaviour
         animator = GetComponentInChildren<Animator>();
         agent = GetComponent<NavMeshAgent>();
         rb = GetComponent<Rigidbody>();
+        // Сглаживание нужно только в полёте от удара: при ходьбе оно откатывает
+        // шаги навигации, и враг идёт вдвое медленнее своей скорости.
+        if (rb != null)
+            rb.interpolation = RigidbodyInterpolation.None;
         zombieChase = GetComponent<ZombieChase>();
         zombieAttack = GetComponent<ZombieAttack>();
         attacks = GetComponent<IEnemyAttacks>();
@@ -163,6 +206,9 @@ public class ZombieHealth : MonoBehaviour
     {
         if (IsDead || damage <= 0f || Invulnerable)
             return;
+
+        if (kind == HitKind.Saw)
+            sawHeldUntil = Time.time + sawHoldTime;
 
         currentHealth -= damage;
         currentHealth = Mathf.Max(currentHealth, 0f);
@@ -192,10 +238,31 @@ public class ZombieHealth : MonoBehaviour
         {
             stunCount = 0;
             currentPoise = maxPoise;
+            sawnFor = 0f;
         }
+        float sinceSaw = Time.time - lastSawTime;
         lastHitTime = Time.time;
 
         Feedback();
+
+        // Пила держит врага всё время, пока режет: ни замах, ни стойка не спасают.
+        if (kind == HitKind.Saw)
+        {
+            lastSawTime = Time.time;
+            if (sawPatience > 0f && (attacks == null || !attacks.Countering))
+            {
+                // Босс долго терпеть не станет: вырывается ударом по полу вокруг себя.
+                sawnFor += Mathf.Min(sinceSaw, 0.3f);
+                if (sawnFor >= sawPatience && Counter())
+                {
+                    sawnFor = 0f;
+                    return;
+                }
+            }
+            if (attacks == null || attacks.Halt())
+                Flinch(Mathf.Max(flinchTime, sawHoldTime));
+            return;
+        }
 
         // Ответная атака с бронёй: её не сбить ничем.
         if (attacks != null && attacks.Countering)
@@ -205,6 +272,16 @@ public class ZombieHealth : MonoBehaviour
 
         if (usesPoiseBar)
         {
+            // Попался после своего рывка: оглушён сразу, и вся серия ударов проходит.
+            if (attacks != null && attacks.Exposed && attacks.Interrupt())
+            {
+                currentPoise = maxPoise;
+                stunCount = 0;
+                Flinch(poiseBreakTime);
+                staggered = true;
+                return;
+            }
+
             // Стойка пробита — враг шатается, каждый удар запускает Hit заново.
             // Слишком много ударов подряд — резко выходит в ответную атаку.
             if (staggered && IsFlinching)
@@ -229,13 +306,6 @@ public class ZombieHealth : MonoBehaviour
             staggered = true;
             if (comboStep == 3 && !bossArmor && knockback > 0f)
                 ApplyKnockback(away, knockback);
-            return;
-        }
-
-        // Пила держит врага, пока режет: тики не считаются новыми оглушениями.
-        if (kind == HitKind.Saw && IsFlinching)
-        {
-            Flinch();
             return;
         }
 
@@ -344,7 +414,12 @@ public class ZombieHealth : MonoBehaviour
     // strength — во сколько раз сильнее обычного толчка.
     public void ApplyKnockback(Vector3 direction, float strength = 1f)
     {
-        if (IsDead || rb == null)
+        strength *= knockbackScale;
+        if (IsDead || rb == null || strength <= 0f)
+            return;
+
+        // Ответную атаку толчком не сорвать, а босса не сбить ни с какой атаки.
+        if (attacks != null && (attacks.Countering || bossArmor && attacks.Busy))
             return;
 
         // Если враг уже отталкивается, перезапускаем реакцию.
@@ -378,6 +453,7 @@ public class ZombieHealth : MonoBehaviour
         // Временно разрешаем физическое движение.
         rb.useGravity = false;
         rb.isKinematic = false;
+        rb.interpolation = RigidbodyInterpolation.Interpolate;
         rb.linearVelocity = Vector3.zero;
 
         // Отталкиваем только по горизонтали.
@@ -396,7 +472,15 @@ public class ZombieHealth : MonoBehaviour
         if (animator != null)
             animator.SetFloat("Speed", 0f);
 
-        yield return new WaitForSeconds(knockbackDuration);
+        // Летит, пока не кончится толчок или пока не врежется в другого врага.
+        direction.Normalize();
+        var step = new WaitForFixedUpdate();
+        for (float t = 0f; t < knockbackDuration; t += Time.fixedDeltaTime)
+        {
+            if (Bump(direction, strength))
+                break;
+            yield return step;
+        }
 
         if (IsDead)
             yield break;
@@ -414,6 +498,7 @@ public class ZombieHealth : MonoBehaviour
         // Возвращаем объект к управлению ИИ.
         rb.linearVelocity = Vector3.zero;
         rb.isKinematic = true;
+        rb.interpolation = RigidbodyInterpolation.None;
         rb.constraints &= ~RigidbodyConstraints.FreezeRotation;
 
         if (foundNavMesh)
@@ -442,6 +527,30 @@ public class ZombieHealth : MonoBehaviour
         IsKnockedBack = false;
         knockbackCoroutine = null;
     }
+
+    // Врезался в другого врага: тому достаётся часть силы, а этот останавливается.
+    private bool Bump(Vector3 direction, float strength)
+    {
+        bool bumped = false;
+        for (int i = all.Count - 1; i >= 0; i--)
+        {
+            ZombieHealth other = all[i];
+            if (other == this || other.IsDead || other.IsKnockedBack || PlayerAim.OnRobot(other))
+                continue;
+            Vector3 to = other.transform.position - rb.position;
+            if (Mathf.Abs(to.y) > 1.5f)
+                continue;
+            to.y = 0f;
+            if (to.magnitude > BodyRadius + other.BodyRadius + 0.2f || Vector3.Dot(to.normalized, direction) < 0.4f)
+                continue;
+            bumped = true;
+            if (strength * bumpTransfer >= minBump)
+                other.ApplyKnockback(to.normalized + direction, strength * bumpTransfer);
+        }
+        return bumped;
+    }
+
+    private float BodyRadius => agent != null ? agent.radius * transform.lossyScale.x : 0.5f;
 
     private void Die()
     {

@@ -189,7 +189,7 @@ Rigidbody:
   m_ImplicitTensor: 1
   m_UseGravity: 0
   m_IsKinematic: 1
-  m_Interpolate: 1
+  m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
 --- !u!136 &9067301825255861442
@@ -263,8 +263,11 @@ MonoBehaviour:
   maxPoise: 70
   poiseBreakTime: 1.2
   bossArmor: 0
+  sawPatience: 0
   knockbackImpulse: 3
   knockbackDuration: 0.25
+  knockbackScale: 0.4
+  bumpTransfer: 0.6
   navMeshSearchRadius: 5
 --- !u!114 &6436710725462438289
 MonoBehaviour:
@@ -398,7 +401,7 @@ MonoBehaviour:
     angle: 180
     damage: 20
     blockKnockback: 0.8
-    push: 1.2
+    push: 2
     weights:
       head: 0
       torso: 25
@@ -407,6 +410,9 @@ MonoBehaviour:
     chance: 0.3
   behindAngle: 70
   tailCooldown: 4
+  closeSpinRange: 2
+  spinUnlockDamage: 100
+  spinLockTime: 2
   dashWindupTrigger: DashWindup
   dashTrigger: Dash
   dashEndTrigger: DashEnd
@@ -424,7 +430,7 @@ MonoBehaviour:
     torso: 50
     arms: 40
     legs: 0
-  dashRecovery: 0.8
+  dashRecovery: 1.2
   dashCooldown: 6
   turnSpeed: 240
   walkClipSpeed: 1.15

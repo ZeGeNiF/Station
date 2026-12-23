@@ -24,6 +24,12 @@ public interface IEnemyAttacks
 
     // Лимит оглушений исчерпан: ответная атака с бронёй. true — начата.
     bool TryCounter(PlayerHealth player);
+
+    // Пила держит врага: прервать всё, даже ответную атаку. false — держать нельзя.
+    bool Halt();
+
+    // Враг открыт после своего рывка: любой удар его оглушает.
+    bool Exposed { get; }
 }
 
 // Сборщик: удар сверху механической рукой, удар плечом и захват.
@@ -117,6 +123,8 @@ public class CollectorAttacks : MonoBehaviour, IEnemyAttacks
     public bool Busy => running != null;
     public bool HasAttackArmor => windup;
     public bool Countering => countering;
+    public bool Exposed => false;
+    public bool Halt() => Interrupt();
     private bool windup;
     private bool countering;
     public bool IsHolding => heldGrab != null && heldGrab.IsGrabbed;

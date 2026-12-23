@@ -16,6 +16,7 @@ public class RoomVisibility : MonoBehaviour
     private RoomArea[] rooms;
     private RoomWall[] walls;
     private Door[] doors;
+    private CellZone[] cells;
 
     private void Awake()
     {
@@ -24,6 +25,7 @@ public class RoomVisibility : MonoBehaviour
         rooms = FindObjectsByType<RoomArea>(FindObjectsSortMode.None);
         walls = FindObjectsByType<RoomWall>(FindObjectsSortMode.None);
         doors = FindObjectsByType<Door>(FindObjectsSortMode.None);
+        cells = FindObjectsByType<CellZone>(FindObjectsSortMode.None);
     }
 
     private void Start()
@@ -64,5 +66,14 @@ public class RoomVisibility : MonoBehaviour
 
         foreach (RoomWall wall in walls)
             wall.Refresh(instantly, player.position);
+
+        // Враги внутри камеры видны, только если игрок тоже в ней.
+        foreach (ZombieHealth enemy in ZombieHealth.All)
+        {
+            bool covered = false;
+            foreach (CellZone cell in cells)
+                covered |= cell.Hides(enemy.transform.position) && !cell.Contains(player.position);
+            enemy.SetCovered(covered);
+        }
     }
 }

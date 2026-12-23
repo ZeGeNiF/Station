@@ -11,12 +11,13 @@ public class RoomWall : MonoBehaviour
     [Tooltip("Комната за стеной: стена для неё становится прозрачной. Может быть пусто.")]
     [SerializeField] private RoomArea roomBehind;
 
-    [Tooltip("Часть пристройки: пока игрок внутри неё, стена видна целиком.")]
+    [Tooltip("Часть пристройки: видна, только пока игрок внутри неё.")]
     [SerializeField] private CellZone cell;
     [Tooltip("Ближняя к камере стена пристройки: изнутри остаётся прозрачной.")]
     [SerializeField] private bool nearSide;
 
     private FadeObject fade;
+    private bool wasInside;
 
     private void Awake()
     {
@@ -30,10 +31,18 @@ public class RoomWall : MonoBehaviour
         bool visible = frontVisible || behindVisible;
         bool through = behindVisible;
 
-        if (cell != null && cell.Contains(player))
+        // Пристройку видно только изнутри, и появляется она быстро, но плавно.
+        if (cell != null)
         {
-            visible = true;
-            through = nearSide;
+            bool inside = cell.Contains(player);
+            if (inside == wasInside && !instantly)
+                return;
+            wasInside = inside;
+            cell.SetLit(inside);
+            fade.SetFadeTime(cell.FadeTime);
+            fade.SetVisible(inside, instantly);
+            fade.SetSeeThrough(nearSide, true);
+            return;
         }
 
         fade.SetVisible(visible, instantly);
